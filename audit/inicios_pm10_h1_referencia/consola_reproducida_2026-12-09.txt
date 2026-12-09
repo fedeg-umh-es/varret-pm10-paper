@@ -1,0 +1,3 @@
+h=1, tres estaciones × tres modelos: 857 orígenes; primero 2020-01-28, último 2024-12-29. Con las seis observaciones de contexto: 857.
+gt | fechas objetivo únicas con inicio: 23 | exactamente 1 estación: 19 | 2: 3 | 3: 1 | inicios locales en fechas compartidas: 9/28 (32.14%)
+ge | fechas objetivo únicas con inicio: 29 | exactamente 1 estación: 26 | 2: 2 | 3: 1 | inicios locales en fechas compartidas: 7/33 (21.21%)

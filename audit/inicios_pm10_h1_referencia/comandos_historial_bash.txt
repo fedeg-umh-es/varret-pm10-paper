@@ -1,0 +1,2 @@
+git show origin/audit/inicios-pm10-h1:scripts/auditoria_inicios_pm10.py > /tmp/auditoria_inicios_pm10.py && python3 /tmp/auditoria_inicios_pm10.py --repo . --salida ~/auditoria_inicios_h1_v2.csv
+cat ~/auditoria_inicios_h1_v2.csv
