@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Detection of local PM\(_{10}\) onsets in a retrospective evaluation of archived one-day-ahead predictions.}
+\label{tab:pm10_onset_alerts_h1}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.08\linewidth}p{.16\linewidth}p{.23\linewidth}p{.22\linewidth}p{.10\linewidth}p{.11\linewidth}@{}}
+\toprule
+\parbox[t]{\linewidth}{\raggedright Model} & \parbox[t]{\linewidth}{\raggedright All onsets detected (n/28)} & \parbox[t]{\linewidth}{\raggedright Detected without prior exceedance elsewhere (n/23)} & \parbox[t]{\linewidth}{\raggedright Detected with prior exceedance elsewhere (n/5)} & \parbox[t]{\linewidth}{\raggedright False alarms (n)} & \parbox[t]{\linewidth}{\raggedright Total alerts (n)} \\
+\midrule
+Ridge & 0/28 & 0/23 & 0/5 & 0 & 0 \\
+HGB & 1/28 & 1/23 & 0/5 & 0 & 1 \\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize
+\textit{Note.} The evaluation unit is the target station and target date. A station--date was eligible when observed PM\(_{10}\) at the target station was \(\leq 45\,\mu\mathrm{g}\,\mathrm{m}^{-3}\) on both context days, \(t-1\) and \(t\). An onset was an observation above that threshold on \(t+1\), and an alert was an archived prediction above the same threshold. Prior exceedance elsewhere means that another station exceeded the threshold on either context day. False alarms and total alerts are counts across all 2,500 eligible station--dates.
+\end{minipage}
+\end{table}

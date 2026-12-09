@@ -32,6 +32,7 @@ MODELS = {"persistence", "ridge_direct", "hgb_direct"}
 RULES = {"gt": operator.gt, "ge": operator.ge}
 STRATA = ("sin_superacion_previa", "con_superacion_previa")
 DAY = timedelta(days=1)
+THRESHOLD = 45
 
 
 def records(path, required):
@@ -64,8 +65,8 @@ def read_observations(path):
     return observations
 
 
-def read_origins(path, dataset, observations):
-    models_by_origin = defaultdict(set)
+def read_predictions(path, dataset, observations):
+    models_by_origin = defaultdict(dict)
     seen = set()
     required = {"dataset", "model", "origin_date", "horizon", "date", "y_pred", "y_true"}
     for row in records(path, required):
@@ -84,43 +85,64 @@ def read_origins(path, dataset, observations):
         seen.add(key)
         observed = observations.get(target)
         archived = number(row["y_true"])
-        if observed is None or archived is None or number(row["y_pred"]) is None:
+        predicted = number(row["y_pred"])
+        if observed is None or archived is None or predicted is None:
             continue
         if observed != archived:
             raise ValueError(f"{path}: y_true y PM10 bruto difieren en {target}")
-        models_by_origin[origin].add(model)
-    return {t for t, models in models_by_origin.items() if models == MODELS}
+        models_by_origin[origin][model] = predicted
+    return {t: models for t, models in models_by_origin.items() if models.keys() == MODELS}
 
 
-def audit(repo):
+def read_origins(path, dataset, observations):
+    return set(read_predictions(path, dataset, observations))
+
+
+def load_common_support(repo):
     obs = {}
-    supports = []
+    predictions = {}
     for station, (raw, prediction, dataset) in FILES.items():
         obs[station] = read_observations(repo / "data/raw" / raw)
-        supports.append(read_origins(repo / "outputs/metrics" / prediction, dataset, obs[station]))
-    common = set.intersection(*supports)
+        predictions[station] = read_predictions(
+            repo / "outputs/metrics" / prediction, dataset, obs[station]
+        )
+    common = set.intersection(*(set(series) for series in predictions.values()))
     if not common:
         raise ValueError("No hay orígenes válidos simultáneos para los tres modelos y estaciones.")
 
-    eligible = Counter()
-    starts = Counter()
-    by_target = {rule: Counter() for rule in RULES}
-    full = 0
+    return obs, predictions, common
+
+
+def complete_contexts(obs, common):
     for t in sorted(common):
         context = {s: (series.get(t - DAY), series.get(t)) for s, series in obs.items()}
         if any(value is None for pair in context.values() for value in pair):
             continue
+        yield t, context
+
+
+def eligible_stations(context, exceeds):
+    active = {s for s, pair in context.items() if any(exceeds(v, THRESHOLD) for v in pair)}
+    stratum = STRATA[1] if active else STRATA[0]
+    for station in FILES:
+        if station not in active:
+            yield station, stratum
+
+
+def audit(repo):
+    obs, _, common = load_common_support(repo)
+    eligible = Counter()
+    starts = Counter()
+    by_target = {rule: Counter() for rule in RULES}
+    full = 0
+    for t, context in complete_contexts(obs, common):
         full += 1
+        target = t + DAY
         for rule, exceeds in RULES.items():
-            active = {s for s, pair in context.items() if any(exceeds(v, 45) for v in pair)}
-            for station in FILES:
-                if station in active:
-                    continue
-                stratum = STRATA[1] if active else STRATA[0]
+            for station, stratum in eligible_stations(context, exceeds):
                 key = (rule, station, stratum)
                 eligible[key] += 1
-                target = t + DAY
-                if exceeds(obs[station][target], 45):
+                if exceeds(obs[station][target], THRESHOLD):
                     starts[key] += 1
                     by_target[rule][target] += 1
 

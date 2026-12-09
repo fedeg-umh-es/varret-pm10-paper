@@ -1,0 +1,13 @@
+model,station,stratum,eligible_days,observed_onsets,alerts,TP,FP,FN,TN
+ridge_direct,Elche,sin_superacion_previa,808,10,0,0,0,10,798
+ridge_direct,Elche,con_superacion_previa,21,2,0,0,0,2,19
+ridge_direct,València-Vivers,sin_superacion_previa,808,9,0,0,0,9,799
+ridge_direct,València-Vivers,con_superacion_previa,20,3,0,0,0,3,17
+ridge_direct,Zarra,sin_superacion_previa,808,4,0,0,0,4,804
+ridge_direct,Zarra,con_superacion_previa,35,0,0,0,0,0,35
+hgb_direct,Elche,sin_superacion_previa,808,10,0,0,0,10,798
+hgb_direct,Elche,con_superacion_previa,21,2,0,0,0,2,19
+hgb_direct,València-Vivers,sin_superacion_previa,808,9,0,0,0,9,799
+hgb_direct,València-Vivers,con_superacion_previa,20,3,0,0,0,3,17
+hgb_direct,Zarra,sin_superacion_previa,808,4,1,1,0,3,804
+hgb_direct,Zarra,con_superacion_previa,35,0,0,0,0,0,35

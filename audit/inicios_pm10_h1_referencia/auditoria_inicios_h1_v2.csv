@@ -1,0 +1,7 @@
+estacion,estrato,dias_elegibles,inicios,dias_sin_inicio,tasa_base_inicio,delta_inicios_ge45_menos_gt45,dias_elegibles_ge45,inicios_ge45,dias_sin_inicio_ge45,tasa_base_inicio_ge45,cambio_absoluto_inicios_pct_sobre_gt45
+Elche,sin_superacion_previa,808,10,798,0.012376,3,800,13,787,0.016250,30.000000
+Elche,con_superacion_previa,21,2,19,0.095238,0,23,2,21,0.086957,0.000000
+València-Vivers,sin_superacion_previa,808,9,799,0.011139,1,800,10,790,0.012500,11.111111
+València-Vivers,con_superacion_previa,20,3,17,0.150000,1,24,4,20,0.166667,33.333333
+Zarra,sin_superacion_previa,808,4,804,0.004950,0,800,4,796,0.005000,0.000000
+Zarra,con_superacion_previa,35,0,35,0.000000,0,43,0,43,0.000000,
