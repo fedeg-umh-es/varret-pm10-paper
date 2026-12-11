@@ -1,6 +1,7 @@
-# Cover Letter for Submission to Environmental Modelling & Software
+# Draft cover letter for Environmental Modelling & Software
 
-**Date:** July 27, 2026  
+**Draft pending author review and approval**
+
 **To:** The Editor-in-Chief and Editorial Board, *Environmental Modelling & Software*  
 **Subject:** Submission of Research Paper: "Variance Retention: A Forecast-Verification Diagnostic for Skilful-but-Smoothed Point Forecasts of Daily PM10"
 
@@ -8,22 +9,18 @@ Dear Editors,
 
 We submit our manuscript entitled **"Variance Retention: A Forecast-Verification Diagnostic for Skilful-but-Smoothed Point Forecasts of Daily PM10"** for consideration as a Research Paper in *Environmental Modelling & Software*.
 
-### Context & Novelty
-Deterministic point forecasts of atmospheric pollutants are routinely verified using mean-squared error (RMSE) or persistence-relative skill scores. However, a model can achieve positive RMSE skill while severely over-smoothing point trajectories, flattening peak concentrations critical for public health advisories and episode detection.
+### Study context
 
-In this work, we formalise **variance retention** $\alpha(h) = \operatorname{Var}(\hat{y}_h)/\operatorname{Var}(y_h)$ as a lightweight, post-evaluation verification diagnostic. Across a rolling-origin evaluation of 17 heterogeneous monitoring stations from the Spanish MITECO national network, 5 model families, and 7 forecast horizons ($h=1,\dots,7$), we demonstrate that:
-1. Direct machine-learning forecasters (HGB and Ridge) attain positive RMSE skill in 100% of station-horizon cells but exhibit near-universal variance collapse ($\alpha < 0.5$) in 99.2% of cells.
-2. Classical statistical baselines (SARIMA) reproduce this variance collapse (92.4% of cells), whereas variance-preserving decomposition approaches (STL+Ridge) preserve amplitude at the expense of severe error penalties and high false-alarm rates.
-3. Exceedance diagnostics confirm that over-smoothed ML forecasts suffer a drastic drop in episode recall (falling below 10% for $h \ge 3$ at P90).
+Air-quality point forecasts are often evaluated by RMSE relative to persistence. We also evaluate variance retention and threshold exceedances to describe how those forecasts behave when episode detection matters. The analysis covers four comparators and persistence across 17 Spanish MITECO stations and seven forecast horizons.
+
+HGB and Ridge have positive RMSE skill in all 119 cells each, and their forecast variance is below half the observed variance in 118 of those cells. On its own verification support, SARIMA is below that threshold in 110 of 119 cells. The P90 results report recall alongside the frequency with which each series issues alarms.
 
 ### Alignment with Journal Scope
 Our contribution is specifically framed as a **post-evaluation diagnostic methodology for environmental software and forecast verification practice**. We provide a reproducible, open-source workflow and distil minimum reporting practices for deterministic air-quality model verification, directly aligning with *Environmental Modelling & Software*'s core focus on transparent, reproducible, and operationally relevant environmental software tools.
 
-### Declarations
-- This manuscript represents original work and has not been published previously, nor is it under consideration for publication elsewhere.
-- All authors have approved the final manuscript and agree with its submission to *Environmental Modelling & Software*.
-- The authors declare no competing financial or personal interests.
-- Complete code, execution scripts, and evidence packages are publicly available at: \url{https://github.com/fedeg-umh-es/varret-pm10-paper}.
+### Declarations pending author confirmation
+
+The authors will confirm approval of the revised manuscript, its submission status and the final declarations before this letter is used. The historical code and evidence and the four-comparator derivation are documented in the [Paper A repository](https://github.com/fedeg-umh-es/varret-pm10-paper).
 
 Thank you for considering our manuscript. We look forward to receiving the reviewers' feedback.
 
