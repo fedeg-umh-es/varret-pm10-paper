@@ -1,5 +1,5 @@
-Formalises variance retention alpha(h) to expose amplitude collapse in forecasts.
-Evaluates 17 MITECO stations, 5 model families, and lead times h=1 to 7.
-ML models achieve positive RMSE skill in 119/119 cells but collapse in 118/119.
-Episode exceedance recall drops below 10% for over-smoothed ML models at h>=3.
-Provides a post-evaluation diagnostic layer for air-quality forecast verification.
+Evaluates four comparators at 17 PM10 stations over seven forecast horizons.
+HGB and Ridge have positive RMSE skill in 119 cells each and low variance.
+Seasonal naive retains variance and has slightly negative median RMSE skill.
+Reports P90 recall alongside the frequency of alarms on each model's support.
+Pairs RMSE skill with variance retention and threshold exceedance diagnostics.

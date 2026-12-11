@@ -1,0 +1,54 @@
+{
+  "base_commit": "4a49b08b041c578ec5981dc1472125b2af0a4d59",
+  "included_models": [
+    "hgb_direct",
+    "ridge_direct",
+    "sarima",
+    "seasonal_naive"
+  ],
+  "additional_reference": "persistence",
+  "source_sha256_relative_to_evidence_paper_a": {
+    "aggregates/variance_retention_all_stations.csv": "5cb0c3a4240962b2fbe3a9ba11ebaf2e633fe7bca95ade32a506c0a34a28318d",
+    "aggregates/dm_significance_all_stations.csv": "ce4e16085a658ba89d5fe366ba3e472c27a6c2e6854b07f244c93e5fbc5d611c",
+    "aggregates/exceedance_all_stations.csv": "4be164b72ee8332a9ae379d0179368efb04238cd78d22383d9844a2063a349dd",
+    "aggregates/murphy_decomposition_all_stations.csv": "4c5d891ec857fef21326df88f6121cb782f96d36f21e7e02f3347719b989166a"
+  },
+  "derived_rows": {
+    "variance_retention_all_stations.csv": 476,
+    "dm_significance_all_stations.csv": 476,
+    "exceedance_all_stations.csv": 1785,
+    "murphy_decomposition_all_stations.csv": 595
+  },
+  "dm_adjustment": "Post hoc BH by dataset across finite raw p-values from four retained models. Original p, q, DM statistics and pair counts are retained.",
+  "figure_sources_relative_to_derived_directory": {
+    "figure3_skill_profiles.pdf": "horizon_profiles.csv (skill)",
+    "figure4_alpha_profiles.pdf": "horizon_profiles.csv (alpha)",
+    "figure5_scatter_skill_alpha.pdf": "graphical_abstract_source.csv",
+    "figure_threshold_sensitivity.pdf": "threshold_sensitivity.csv",
+    "figure_exceedance_recall.pdf": "exceedance_summary.csv (recall and flag rate)",
+    "figure_murphy_decomposition.pdf": "murphy_summary.csv (from murphy_cell_shares.csv)",
+    "graphical_abstract.pdf": "graphical_abstract_source.csv",
+    "graphical_abstract.png": "graphical_abstract_source.csv"
+  },
+  "generator": "scripts/build_paper_a_four_models.py",
+  "versions": {
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "numpy": "2.4.2"
+  },
+  "derived_csv_sha256": {
+    "dm_significance_all_stations.csv": "79de6b9cefe6af275c087c7839a200fc591f01846f435bb31de095f8d6085299",
+    "dm_significance_changes.csv": "4dfc2e26633998f4bb2e366c5dc2c43f24b934531276093716464ee9382e103f",
+    "exceedance_all_stations.csv": "41beb68e80fbb7dbdcd222dded2b04583361942da7fcb8a76a82ce0c39958e49",
+    "exceedance_summary.csv": "529cbf9d86bf7f0dd0a7fe1e46b545054124be128537e6db853b63c45a6dd92c",
+    "four_model_diagnostic_summary.csv": "204d5e9155e6f66a9bca9fd9c8da24b92cfb19a581fe145facb7bf8a6e72e563",
+    "graphical_abstract_source.csv": "c6f052543f819f90a1f3c1f780d4d307d66894b7faaa3480b7071aee0a33115e",
+    "horizon_profiles.csv": "aafccd231058477840ab4c6359243d0361b39a7b92d7fcc767e0ed0e9264c09b",
+    "murphy_cell_shares.csv": "a9f03d62d92bea6c5e6538dba0b48dae06d4e0d556fe38bdeb0c130a24cde329",
+    "murphy_decomposition_all_stations.csv": "a00776fc6583b7334af449c023f9d5276b17e7068362a336df27c83f453567ef",
+    "murphy_summary.csv": "3bea663b12652b634338e8540174299260255f702b813353d585ddebaa5e60d3",
+    "station_map_ml_only_counts.csv": "b884201302f435fd5e0fc1a19384a50c39e814e1d6188ea5f7fdce2c6fc6d5df",
+    "threshold_sensitivity.csv": "1624f1d1260d2312890168a3b3f4eb40a068811d502fa646e33321d95c9931ba",
+    "variance_retention_all_stations.csv": "d43102af86dd20424f5050227cea6e59ee58a6571aea13dff4363f63fc095e2d"
+  }
+}
