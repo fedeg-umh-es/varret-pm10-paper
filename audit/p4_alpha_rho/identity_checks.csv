@@ -1,0 +1,5 @@
+check,max_abs_error
+alpha == (std_pred/std_true)^2,1.3322676295501878e-15
+cond_bias_sq == delta^2 * std_true^2,1.1368683772161603e-13
+mse == bias_sq + cond_bias_sq + irreducible_sq,5.968558980384842e-13
+irreducible_sq == std_true^2 * (1 - rho^2),8.526512829121202e-14
