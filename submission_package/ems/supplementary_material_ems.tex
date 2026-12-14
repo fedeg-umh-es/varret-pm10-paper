@@ -47,3 +47,35 @@ ES2017A & Alcanar Llar de Jubilats & Rural Near-city/Industrial & 7 & 93.6 \\
 \hline
 \end{tabular}
 \end{table}
+
+\subsection*{S3. Forecast and verification specifications}
+\newcommand{\PaperASource}[2]{\href{https://github.com/fedeg-umh-es/varret-pm10-paper/blob/#1}{#2}}
+The source links point to the revisions used for verification. The principal models and parameters are listed here so the role of each observation in model fitting and evaluation is explicit.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Code sources for the retained forecasting and post-evaluation procedures.}
+\label{tab:code-sources}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.35\linewidth}p{0.28\linewidth}@{}}
+\toprule
+Procedure & Settings and support & Source \\
+\midrule
+Direct origin schedule, lags and fitting
+& 2020--2024, origin step one observed date, calendar lags 0--6, at least 365 complete training examples, target date through origin
+& \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L47-L49}{Lags and history}, \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L145-L163}{eligibility}, \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L275-L286}{origin schedule} \\
+Direct model parameters and seasonal references
+& Ridge penalty 1 with standardisation, HGB 100 iterations, learning rate 0.05, 15 leaves and seed 42, weekly repeat and persistence
+& \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L95-L114}{Fitting and seasonal naive}, \PaperASource{4a49b08/src/models/seasonal_persistence.py\#L14-L25}{weekly repeat}, \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L161-L175}{persistence} \\
+SARIMA
+& $(1,0,1)(1,0,1)_7$, every 14th observed origin, at least 365 observed days, no deterministic trend, stationarity or invertibility constraints
+& \PaperASource{4a49b08/scripts/02_generate_sarima_predictions.py\#L57-L95}{Target and order}, \PaperASource{4a49b08/scripts/02_generate_sarima_predictions.py\#L168-L179}{origin step}, \PaperASource{4a49b08/src/models/sarima_model.py\#L27-L59}{estimation wrapper} \\
+Climatology
+& History reconstructed from persistence, origins from 2021, trailing 365 days and minimum 180 observations, current origin included
+& \PaperASource{2ae2955/scripts/16_climatology_baseline.py\#L44-L47}{Eligibility}, \PaperASource{2ae2955/scripts/16_climatology_baseline.py\#L74-L103}{history and rolling mean} \\
+Verification
+& Squared-loss differential, autocovariance lag through $h-1$, bilateral HLN, station-wise BH, strict exceedances
+& \PaperASource{4a49b08/scripts/05_dm_significance.py\#L17-L45}{DM and HLN}, \PaperASource{4a49b08/scripts/05_dm_significance.py\#L48-L59}{BH}, \PaperASource{4a49b08/scripts/03_exceedance_analysis.py\#L13-L28}{exceedance metrics} \\
+\bottomrule
+\end{tabular}
+\end{table}

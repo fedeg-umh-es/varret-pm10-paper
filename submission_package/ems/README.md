@@ -1,51 +1,17 @@
-# Submission Package for Environmental Modelling & Software
+# Paper A · EMS author-review package
 
-This folder contains the complete, ready-to-upload submission package for **Paper A** adapted for *Environmental Modelling & Software* (Elsevier).
+Title: *When persistence-relative skill approaches climatology: Variance retention in daily PM10 forecasts.*
 
-## Package Contents
+- `paper_a_ems.pdf` and `paper_a_ems.tex` are the review manuscript and editable source. The root and EMS source files are identical.
+- `supplementary_material_ems.pdf` contains the reporting audit, station details and versioned links to the forecast and evaluation settings. The standalone wrapper imports the same source included in the manuscript.
+- `highlights.txt` contains four highlights. The graphical abstract is a Matplotlib plot rendered from `graphical_abstract_source.csv` for author review. Confirm its form and reporting against the journal's artwork instructions before submission.
+- `cover_letter_draft.md` is a draft for the corresponding author. Availability statements distinguish the published historical prediction file from the current local revision.
+- `file_manifest.csv` records size and SHA-256 for the package files. The research outputs have their own provenance manifest at `outputs/p4_phase1/provenance_manifest.json`.
 
-1. **Manuscript Source & PDF:**
-   - `paper_a_ems.tex`: Canonical LaTeX manuscript source using `elsarticle.cls`.
-   - `paper_a_ems.pdf`: Cleanly compiled 17-page manuscript PDF.
-   - `references.bib`: BibTeX bibliography database (18 entries).
+## Editorial verification
 
-2. **Mandatory Elsevier Submission Items:**
-   - `highlights.txt`: 5 bullet points (68–82 characters each).
-   - `graphical_abstract.pdf` / `graphical_abstract.png`: Vector and raster graphical abstract.
-   - `cover_letter_draft.md`: Customized cover letter for *Environmental Modelling & Software*.
+The historical GitHub release was confirmed as published with its 77,080,400-byte prediction CSV. This package uses the unchanged asset. A permanent public identifier for the revised tables and code remains pending author review.
 
-3. **Mandatory Declarations & Statements:**
-   - `credit_author_statement.txt`: CRediT roles for all co-authors.
-   - `declaration_of_competing_interest.txt`: Conflict of interest declaration.
-   - `data_availability_statement.txt`: Public data repositories (MITECO) statement.
-   - `code_availability_statement.txt`: GitHub code repository statement.
-   - `funding_statement.txt`: Grant placeholder text.
+The [EMS Guide for Authors](https://www.sciencedirect.com/journal/environmental-modelling-and-software/publish/guide-for-authors) returned HTTP 403 to a direct check. Journal-specific wording on software/data availability and length remains to be verified. The highlights and graphical abstract dimensions were checked against [Elsevier's general highlights instructions](https://www.elsevier.com/researcher/author/tools-and-resources/highlights) and [graphical abstract specifications](https://www.elsevier.com/en-gb/researcher/author/tools-and-resources/graphical-abstract). The graphical abstract is for review. The [publisher's artwork policy](https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals) distinguishes dedicated scientific illustration tools from general-purpose generative image tools.
 
-4. **Supplementary Materials:**
-   - `supplementary_material_ems.tex`: Supplementary material LaTeX source.
-   - `supplementary_material_ems.pdf`: Compiled 2-page supplementary material PDF.
-
-5. **Figure Files:**
-   - All 11 PDF figure files (`figure1_*.pdf` through `station_map_*.pdf`).
-
-## P3-12R consolidation note (2026-07-28)
-
-- `figure5_scatter_skill_alpha.pdf` and `figure_skill_alpha_five_models.pdf`
-  were regenerated from the validated, recovered 17-station evidence
-  (`evidence/paper_a/aggregates/`); the only visual change is the x-axis
-  label, corrected from an SD/SD notation to the canonical
-  `alpha = Var(y_hat)/Var(y)`. See `outputs/p3_12r_artifact_consolidation/figure5_regeneration_audit.csv`.
-- `model_family_diagnostic_summary.tex` was added to this folder (it is
-  `\input` by `paper_a_ems.tex` but was missing from the package).
-- The `\input{supplementary_material.tex}` reference in `paper_a_ems.tex` was
-  corrected to `\input{supplementary_material_ems.tex}` to match the actual
-  filename present in this folder (mechanical fix, no content change).
-- `data_availability_statement.txt` and `code_availability_statement.txt`
-  (and the matching section in `paper_a_ems.tex`) were updated to precisely
-  distinguish raw data, processed data, aggregate diagnostics, row-level
-  predictions, and code, per `outputs/p3_12r_artifact_consolidation/data_availability_audit.csv`.
-- `file_manifest.csv` was regenerated to cover all 34 files actually present
-  in this folder (the previous manifest only listed 15).
-- Row-level predictions (`predictions_all_stations.csv`, 895,737 rows) are
-  **not** included in this editorial package; see the Data Availability
-  Statement for their location.
+Author and coauthor review and the final decision on submission are pending.
