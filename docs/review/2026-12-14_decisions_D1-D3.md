@@ -1,0 +1,15 @@
+# Paper A (EMS) — Registro de decisiones D1–D3
+
+Fecha: 2026-12-14. Decisor: Federico García Crespi (autor de correspondencia).
+Contexto: plan de preparación para el envío a EMS, Fase 0 completada (`docs/review/2026-12-14_phase0_verification.md`, PR #26).
+Confirmadas por el autor el 2026-12-14, en la sesión de trabajo, sobre las recomendaciones del plan.
+
+| Decisión | Opción elegida | Fundamento (resumen) |
+|---|---|---|
+| D1. Mensaje central | (b) La skill frente a persistencia puede certificar pronósticos que han convergido a la climatología, y α lo hace visible. | α ≈ ρ² en HGB y Ridge (corr 0,97; sesgo condicional ≤ 3 % del MSE): el colapso es la consecuencia esperable de minimizar el MSE con poca predictibilidad. La persistencia es peor que la climatología en h ≥ 2. |
+| D2. STL+Ridge | Corregir y reejecutar. | El defecto está localizado (`src/models/stl_ridge.py:57,100`, el nivel se cuenta dos veces). Las series brutas están disponibles y verificadas (17/17). |
+| D3. SARIMA | Restringir la comparación a fechas comunes y declararlo como limitación. | Es viable con datos row-level y no cambia la conclusión cualitativa (colapso 113/119 en fechas comunes). Reejecutar SARIMA queda como opción no elegida. |
+
+Punto de control vigente (del plan): si en 1.1 HGB y Ridge quedan con skill mediana ≤ 0 frente a la climatología en h ≥ 4, se para y se revisa D1 con el autor.
+
+Restricción vigente: el manuscrito no se modifica hasta que el autor apruebe los resultados de la Fase 1.
