@@ -1,6 +1,10 @@
 # P33 — Variance Retention and Diagnostic Skill Adjustment in Multi-Horizon PM10 Forecasting Under Rolling-Origin Evaluation
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20185328.svg)](https://doi.org/10.5281/zenodo.20185328)
 
+## Paper A daily multi-station revision
+
+The four-comparator results and reproducible post-evaluation command are in [the derived evidence directory](evidence/paper_a/four_model_revision/README.md). The [EMS working package](submission_package/ems/README.md) is pending author review. The [implementation audit](audit/paper_a_four_models/README.md) documents the historical exclusion and preserves the original manuscript passages.
+
 This repository is a paper-first research codebase for P33. It is designed to support a reproducible analysis of whether positive multi-horizon forecasting skill for daily PM10 under rolling-origin evaluation reflects credible operational value or instead coincides with variance collapse and plausible ghost skill.
 
 ## Current Work Package
