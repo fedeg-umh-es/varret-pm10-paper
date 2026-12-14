@@ -110,6 +110,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--predictions", type=Path, required=True)
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    ap.add_argument("--override", type=Path, help="predictions CSV whose models replace v1 rows (task 1.4)")
     args = ap.parse_args()
     if _sha256(args.predictions) != EXPECTED_SHA256:
         raise SystemExit("Row-level predictions hash mismatch")
@@ -117,6 +118,11 @@ def main() -> None:
     dm = _load_dm_module()
 
     pred = pd.read_csv(args.predictions, parse_dates=["origin_date", "date"])
+    source = "v1"
+    if args.override:
+        ov = pd.read_csv(args.override, parse_dates=["origin_date", "date"])
+        pred = pd.concat([pred[~pred.model.isin(set(ov.model))], ov[pred.columns]], ignore_index=True)
+        source = f"v1+override({','.join(sorted(set(ov.model)))};sha256={_sha256(args.override)[:12]})"
     if sorted(pred.dataset.unique()) != DATASETS:
         raise SystemExit("Dataset set differs from src/data/paper_a_series.DATASETS")
     df = attach_climatology(pred)
@@ -125,6 +131,7 @@ def main() -> None:
     hist = df.groupby("dataset").n_hist.min()
 
     main_tab = pd.concat([score(df, "clim_mean", dm), score(df, "clim_month", dm)], ignore_index=True)
+    main_tab["source"] = source
     main_tab.to_csv(args.out_dir / "climatology_skill_dm.csv", index=False)
 
     # Row-level-only variant vs raw-series C1, both evaluated on origins >= 2021.
@@ -151,6 +158,7 @@ def main() -> None:
     trig = {b: all(v <= 0 for v in d.values()) for b, d in checkpoint.items()}
     var_diff = (var_w["clim_mean"] - var_w["clim_mean_rowlevel"]).abs()
     summary = {
+        "source": source,
         "min_history_days_at_first_origin_by_dataset": hist.astype(int).to_dict(),
         "median_skill_clim_by_horizon": {f"{b}|{m}": r.dropna().to_dict() for (b, m), r in med.iterrows()},
         "h_ge_4_summary": {f"{b}|{m}": r.to_dict() for (b, m), r in h4_sum.iterrows()},

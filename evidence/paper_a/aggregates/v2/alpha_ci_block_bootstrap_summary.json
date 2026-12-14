@@ -1,0 +1,68 @@
+{
+  "source": "v1+override(stl_ridge_direct;sha256=825026255490)",
+  "iid_ci_max_abs_diff_vs_v1_master": 4.440892098500626e-16,
+  "collapse_point_estimate": {
+    "hgb_direct": 118,
+    "ridge_direct": 118,
+    "sarima": 110,
+    "seasonal_naive": 0,
+    "stl_ridge_direct": 83
+  },
+  "entirely_below_0.5": {
+    "iid": {
+      "hgb_direct": 109,
+      "ridge_direct": 109,
+      "sarima": 101,
+      "seasonal_naive": 0,
+      "stl_ridge_direct": 55
+    },
+    "block": {
+      "hgb_direct": 108,
+      "ridge_direct": 114,
+      "sarima": 103,
+      "seasonal_naive": 0,
+      "stl_ridge_direct": 54
+    },
+    "block30": {
+      "hgb_direct": 108,
+      "ridge_direct": 115,
+      "sarima": 104,
+      "seasonal_naive": 0,
+      "stl_ridge_direct": 55
+    }
+  },
+  "crosses_0.5": {
+    "iid": {
+      "hgb_direct": 10,
+      "ridge_direct": 10,
+      "sarima": 16,
+      "seasonal_naive": 1,
+      "stl_ridge_direct": 48
+    },
+    "block": {
+      "hgb_direct": 10,
+      "ridge_direct": 5,
+      "sarima": 15,
+      "seasonal_naive": 1,
+      "stl_ridge_direct": 49
+    },
+    "block30": {
+      "hgb_direct": 10,
+      "ridge_direct": 4,
+      "sarima": 14,
+      "seasonal_naive": 0,
+      "stl_ridge_direct": 46
+    }
+  },
+  "median_width_ratio_block_vs_iid": {
+    "hgb_direct": 1.182,
+    "ridge_direct": 0.968,
+    "sarima": 1.061,
+    "seasonal_naive": 0.92,
+    "stl_ridge_direct": 1.056
+  },
+  "block_length_range": [
+    5,
+    12
+  ]
+}
