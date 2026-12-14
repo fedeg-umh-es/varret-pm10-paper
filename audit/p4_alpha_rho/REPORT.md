@@ -10,7 +10,7 @@ A partir de la descomposición de Murphy:
 
 - δ²σ_o² es exactamente el término de sesgo condicional de Murphy.
 - β = ρ/√α es la pendiente de la regresión de y sobre ŷ (fiabilidad).
-- Un pronóstico condicionalmente insesgado (δ = 0, β = 1), como el óptimo en MSE, tiene α = ρ². Por tanto α < 0,5 es inevitable para él cuando ρ < 0,707.
+- Un pronóstico condicionalmente insesgado (δ = 0, β = 1), como el óptimo en MSE, tiene α = ρ². Por tanto, bajo esa condición, α < 0,5 cuando ρ² < 0,5.
 
 HECHO: las cuatro identidades se cumplen con error ≤ 6·10⁻¹³ (`identity_checks.csv`). El término `irreducible_sq` es exactamente σ_o²(1−ρ²), es decir, el término de falta de asociación, no un error irreducible.
 
@@ -33,7 +33,7 @@ Figura: `figure_alpha_vs_rho2.pdf` / `.png`.
 
 ## Interpretación
 
-1. INFERENCIA: en Ridge y SARIMA, α es prácticamente ρ² más un pequeño término. El "colapso" es la firma esperable de un pronóstico próximo al óptimo en MSE con correlación baja. Ninguna celda de ningún modelo alcanza ρ² ≥ 0,5, así que un pronóstico condicionalmente insesgado con esa correlación colapsaría en todas.
+1. INFERENCIA: en Ridge y SARIMA, α es prácticamente ρ² más un pequeño término. El "colapso" es la firma esperable de un pronóstico próximo al óptimo en MSE con correlación baja. En 592 de 595 celdas, ρ² < 0,5. Las tres excepciones corresponden a SARIMA en h=1 (08019028_10_M, 22125001_10_M y Zarra EMEP). Bajo α = ρ², el umbral de colapso se alcanzaría en esas 592 celdas.
 2. INFERENCIA: HGB retiene más varianza de la que justifica su correlación (β ≈ 0,4–0,6 en h ≥ 3). Esa varianza adicional no es señal: es sobredispersión que penaliza el MSE. Concuerda con la tarea 1.1, donde HGB queda por debajo de la climatología en h ≥ 4 y Ridge ligeramente por encima. Consecuencia para el artículo: α por sí sola no distingue entre varianza útil y ruido, y debe leerse junto a ρ (o β).
 3. INFERENCIA: los modelos que conservan varianza (persistencia, seasonal naive, STL+Ridge) lo consiguen con β ≈ 0,16–0,20. Su varianza es en gran medida no condicionada a la observación, de ahí sus FAR altas.
 4. RECOMENDACIÓN para la Fase 2:
