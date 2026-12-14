@@ -1,0 +1,39 @@
+{
+  "hgb_direct": {
+    "corr_alpha_rho2": 0.9707,
+    "median_abs_alpha_minus_rho2": 0.0959,
+    "median_delta": 0.1617,
+    "share_cells_delta_gt_0": 0.9916
+  },
+  "persistence": {
+    "corr_alpha_rho2": 0.0915,
+    "median_abs_alpha_minus_rho2": 0.9442,
+    "median_delta": 0.7869,
+    "share_cells_delta_gt_0": 1.0
+  },
+  "ridge_direct": {
+    "corr_alpha_rho2": 0.9701,
+    "median_abs_alpha_minus_rho2": 0.0255,
+    "median_delta": 0.0498,
+    "share_cells_delta_gt_0": 0.916
+  },
+  "sarima": {
+    "corr_alpha_rho2": 0.8172,
+    "median_abs_alpha_minus_rho2": 0.045,
+    "median_delta": 0.0814,
+    "share_cells_delta_gt_0": 0.7983
+  },
+  "seasonal_naive": {
+    "corr_alpha_rho2": -0.2169,
+    "median_abs_alpha_minus_rho2": 0.9686,
+    "median_delta": 0.8355,
+    "share_cells_delta_gt_0": 1.0
+  },
+  "stl_ridge_direct": {
+    "corr_alpha_rho2": 0.668,
+    "median_abs_alpha_minus_rho2": 1.3608,
+    "median_delta": 0.9783,
+    "share_cells_delta_gt_0": 1.0
+  },
+  "_identity_max_abs_err": 8.881784197001252e-16
+}
