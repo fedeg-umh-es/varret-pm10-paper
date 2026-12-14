@@ -1,0 +1,4 @@
+dataset,n_common_dates,max_abs_diff,raw_first_date
+e1_rr_daily,1523,0.0,2017-01-01
+e1_rr_valencia_vivers,1623,0.0,2017-01-01
+e1_rr_zarra_emep,1704,0.0,2017-01-01
