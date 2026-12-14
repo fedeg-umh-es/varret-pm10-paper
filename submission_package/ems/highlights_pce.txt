@@ -1,0 +1,5 @@
+Daily PM10 forecasts were verified at 17 Spanish stations for leads of 1 to 7 days.
+At 4 to 7 days, the choice of baseline changes the apparent gain in RMSE.
+Ridge has lower RMSE than the trailing 365-day mean in 60 of 68 cells.
+Low variance can be expected in point forecasts of the conditional mean.
+At P90, the direct models issue fewer alarms and detect fewer exceedances.
