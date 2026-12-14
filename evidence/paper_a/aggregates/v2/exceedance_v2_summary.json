@@ -1,0 +1,279 @@
+{
+  "source": "v1+override(stl_ridge_direct;sha256=825026255490)",
+  "v1_reproduction_max_abs_diff_recall": 9.71445146547012e-17,
+  "v1_reproduction_rows_compared": 1785,
+  "by_threshold_model": {
+    "abs_50|hgb_direct": {
+      "mean_recall": 0.0069,
+      "mean_precision": 0.2184,
+      "median_far": 0.75,
+      "mean_base_rate": 0.0171,
+      "mean_flag_rate": 0.0005,
+      "median_threshold": 50.0
+    },
+    "abs_50|persistence": {
+      "mean_recall": 0.0773,
+      "mean_precision": 0.077,
+      "median_far": 0.9524,
+      "mean_base_rate": 0.0171,
+      "mean_flag_rate": 0.0173,
+      "median_threshold": 50.0
+    },
+    "abs_50|ridge_direct": {
+      "mean_recall": 0.0172,
+      "mean_precision": 0.1661,
+      "median_far": 1.0,
+      "mean_base_rate": 0.0171,
+      "mean_flag_rate": 0.001,
+      "median_threshold": 50.0
+    },
+    "abs_50|sarima": {
+      "mean_recall": 0.0208,
+      "mean_precision": 0.3667,
+      "median_far": 0.75,
+      "mean_base_rate": 0.0162,
+      "mean_flag_rate": 0.0009,
+      "median_threshold": 50.0
+    },
+    "abs_50|seasonal_naive": {
+      "mean_recall": 0.0294,
+      "mean_precision": 0.0295,
+      "median_far": 1.0,
+      "mean_base_rate": 0.0171,
+      "mean_flag_rate": 0.0171,
+      "median_threshold": 50.0
+    },
+    "abs_50|stl_ridge_direct": {
+      "mean_recall": 0.0263,
+      "mean_precision": 0.0639,
+      "median_far": 1.0,
+      "mean_base_rate": 0.0171,
+      "mean_flag_rate": 0.0056,
+      "median_threshold": 50.0
+    },
+    "p75_train|hgb_direct": {
+      "mean_recall": 0.2458,
+      "mean_precision": 0.4007,
+      "median_far": 0.6265,
+      "mean_base_rate": 0.218,
+      "mean_flag_rate": 0.1304,
+      "median_threshold": 25.2839
+    },
+    "p75_train|persistence": {
+      "mean_recall": 0.3836,
+      "mean_precision": 0.3873,
+      "median_far": 0.643,
+      "mean_base_rate": 0.218,
+      "mean_flag_rate": 0.2158,
+      "median_threshold": 25.2839
+    },
+    "p75_train|ridge_direct": {
+      "mean_recall": 0.1865,
+      "mean_precision": 0.4503,
+      "median_far": 0.5541,
+      "mean_base_rate": 0.218,
+      "mean_flag_rate": 0.0855,
+      "median_threshold": 25.2839
+    },
+    "p75_train|sarima": {
+      "mean_recall": 0.1349,
+      "mean_precision": 0.4516,
+      "median_far": 0.5,
+      "mean_base_rate": 0.2135,
+      "mean_flag_rate": 0.0575,
+      "median_threshold": 25.3843
+    },
+    "p75_train|seasonal_naive": {
+      "mean_recall": 0.3112,
+      "mean_precision": 0.3154,
+      "median_far": 0.6875,
+      "mean_base_rate": 0.218,
+      "mean_flag_rate": 0.2153,
+      "median_threshold": 25.2839
+    },
+    "p75_train|stl_ridge_direct": {
+      "mean_recall": 0.2774,
+      "mean_precision": 0.3238,
+      "median_far": 0.6875,
+      "mean_base_rate": 0.218,
+      "mean_flag_rate": 0.1847,
+      "median_threshold": 25.2839
+    },
+    "p75_v1|hgb_direct": {
+      "mean_recall": 0.2688,
+      "mean_precision": 0.4141,
+      "median_far": 0.6111,
+      "mean_base_rate": 0.2321,
+      "mean_flag_rate": 0.1473,
+      "median_threshold": 25.1352
+    },
+    "p75_v1|persistence": {
+      "mean_recall": 0.4003,
+      "mean_precision": 0.4046,
+      "median_far": 0.6287,
+      "mean_base_rate": 0.2321,
+      "mean_flag_rate": 0.2295,
+      "median_threshold": 25.1352
+    },
+    "p75_v1|ridge_direct": {
+      "mean_recall": 0.2097,
+      "mean_precision": 0.4684,
+      "median_far": 0.541,
+      "mean_base_rate": 0.2321,
+      "mean_flag_rate": 0.0993,
+      "median_threshold": 25.1352
+    },
+    "p75_v1|sarima": {
+      "mean_recall": 0.1559,
+      "mean_precision": 0.526,
+      "median_far": 0.5,
+      "mean_base_rate": 0.2339,
+      "mean_flag_rate": 0.0713,
+      "median_threshold": 25.2063
+    },
+    "p75_v1|seasonal_naive": {
+      "mean_recall": 0.3262,
+      "mean_precision": 0.3315,
+      "median_far": 0.6716,
+      "mean_base_rate": 0.2321,
+      "mean_flag_rate": 0.2285,
+      "median_threshold": 25.1352
+    },
+    "p75_v1|stl_ridge_direct": {
+      "mean_recall": 0.2966,
+      "mean_precision": 0.3352,
+      "median_far": 0.6787,
+      "mean_base_rate": 0.2321,
+      "mean_flag_rate": 0.203,
+      "median_threshold": 25.1352
+    },
+    "p90_train|hgb_direct": {
+      "mean_recall": 0.0677,
+      "mean_precision": 0.2169,
+      "median_far": 0.8,
+      "mean_base_rate": 0.089,
+      "mean_flag_rate": 0.0188,
+      "median_threshold": 31.5832
+    },
+    "p90_train|persistence": {
+      "mean_recall": 0.2279,
+      "mean_precision": 0.2304,
+      "median_far": 0.7955,
+      "mean_base_rate": 0.089,
+      "mean_flag_rate": 0.0878,
+      "median_threshold": 31.5832
+    },
+    "p90_train|ridge_direct": {
+      "mean_recall": 0.0518,
+      "mean_precision": 0.2691,
+      "median_far": 0.75,
+      "mean_base_rate": 0.089,
+      "mean_flag_rate": 0.0127,
+      "median_threshold": 31.5832
+    },
+    "p90_train|sarima": {
+      "mean_recall": 0.0497,
+      "mean_precision": 0.3905,
+      "median_far": 0.5,
+      "mean_base_rate": 0.0858,
+      "mean_flag_rate": 0.0089,
+      "median_threshold": 31.5322
+    },
+    "p90_train|seasonal_naive": {
+      "mean_recall": 0.1562,
+      "mean_precision": 0.1587,
+      "median_far": 0.837,
+      "mean_base_rate": 0.089,
+      "mean_flag_rate": 0.0877,
+      "median_threshold": 31.5832
+    },
+    "p90_train|stl_ridge_direct": {
+      "mean_recall": 0.1085,
+      "mean_precision": 0.187,
+      "median_far": 0.8116,
+      "mean_base_rate": 0.089,
+      "mean_flag_rate": 0.0497,
+      "median_threshold": 31.5832
+    },
+    "p90_v1|hgb_direct": {
+      "mean_recall": 0.0743,
+      "mean_precision": 0.245,
+      "median_far": 0.7619,
+      "mean_base_rate": 0.0957,
+      "mean_flag_rate": 0.0213,
+      "median_threshold": 31.983
+    },
+    "p90_v1|persistence": {
+      "mean_recall": 0.2382,
+      "mean_precision": 0.2434,
+      "median_far": 0.7857,
+      "mean_base_rate": 0.0957,
+      "mean_flag_rate": 0.0933,
+      "median_threshold": 31.983
+    },
+    "p90_v1|ridge_direct": {
+      "mean_recall": 0.0557,
+      "mean_precision": 0.2877,
+      "median_far": 0.7143,
+      "mean_base_rate": 0.0957,
+      "mean_flag_rate": 0.0138,
+      "median_threshold": 31.983
+    },
+    "p90_v1|sarima": {
+      "mean_recall": 0.0686,
+      "mean_precision": 0.5329,
+      "median_far": 0.5,
+      "mean_base_rate": 0.099,
+      "mean_flag_rate": 0.013,
+      "median_threshold": 31.9636
+    },
+    "p90_v1|seasonal_naive": {
+      "mean_recall": 0.1636,
+      "mean_precision": 0.169,
+      "median_far": 0.8227,
+      "mean_base_rate": 0.0957,
+      "mean_flag_rate": 0.0927,
+      "median_threshold": 31.983
+    },
+    "p90_v1|stl_ridge_direct": {
+      "mean_recall": 0.1133,
+      "mean_precision": 0.1932,
+      "median_far": 0.8077,
+      "mean_base_rate": 0.0957,
+      "mean_flag_rate": 0.0539,
+      "median_threshold": 31.983
+    }
+  },
+  "mean_recall_h_ge_3": {
+    "abs_50|hgb_direct": 0.0003,
+    "abs_50|persistence": 0.0382,
+    "abs_50|ridge_direct": 0.0006,
+    "abs_50|sarima": 0.0,
+    "abs_50|seasonal_naive": 0.0295,
+    "abs_50|stl_ridge_direct": 0.0123,
+    "p75_train|hgb_direct": 0.1815,
+    "p75_train|persistence": 0.3342,
+    "p75_train|ridge_direct": 0.1135,
+    "p75_train|sarima": 0.0488,
+    "p75_train|seasonal_naive": 0.3123,
+    "p75_train|stl_ridge_direct": 0.2418,
+    "p75_v1|hgb_direct": 0.206,
+    "p75_v1|persistence": 0.3514,
+    "p75_v1|ridge_direct": 0.1353,
+    "p75_v1|sarima": 0.0656,
+    "p75_v1|seasonal_naive": 0.3272,
+    "p75_v1|stl_ridge_direct": 0.2617,
+    "p90_train|hgb_direct": 0.0182,
+    "p90_train|persistence": 0.1746,
+    "p90_train|ridge_direct": 0.0112,
+    "p90_train|sarima": 0.0084,
+    "p90_train|seasonal_naive": 0.1566,
+    "p90_train|stl_ridge_direct": 0.0818,
+    "p90_v1|hgb_direct": 0.0226,
+    "p90_v1|persistence": 0.1847,
+    "p90_v1|ridge_direct": 0.0133,
+    "p90_v1|sarima": 0.019,
+    "p90_v1|seasonal_naive": 0.1644,
+    "p90_v1|stl_ridge_direct": 0.0855
+  }
+}
