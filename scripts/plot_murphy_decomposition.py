@@ -16,7 +16,7 @@ MODEL_ORDER = ["hgb_direct", "ridge_direct", "stl_ridge_direct", "sarima", "seas
 COMPONENTS = [
     ("bias_sq", "Bias", "#8dd3c7"),
     ("cond_bias_sq", "Conditional bias", "#fb8072"),
-    ("irreducible_sq", "Irreducible", "#80b1d3"),
+    ("residual_sq", "Residual (1 - rho^2) var", "#80b1d3"),
 ]
 
 
@@ -27,6 +27,8 @@ def main() -> None:
     args = parser.parse_args()
 
     df = pd.read_csv(args.input)
+    if "irreducible_sq" in df.columns and "residual_sq" not in df.columns:  # v1 tables
+        df = df.rename(columns={"irreducible_sq": "residual_sq"})
     models = [m for m in MODEL_ORDER if m in set(df["model"])]
     if not models:
         models = sorted(df["model"].unique())

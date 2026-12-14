@@ -43,8 +43,11 @@ def build_murphy_table(predictions: pd.DataFrame) -> pd.DataFrame:
         mse = float(np.mean((y_pred - y_true) ** 2))
         bias_sq = (mean_pred - mean_true) ** 2
         cond_bias_sq = (std_pred - rho * std_true) ** 2
-        irreducible_sq = (1 - rho**2) * var_true
-        mse_total = bias_sq + cond_bias_sq + irreducible_sq
+        # (1 - rho^2) var_true: the part of the MSE not removable by a linear
+        # recalibration of this forecast. It is NOT irreducible error: better
+        # information (higher rho) reduces it. Named ``residual_sq`` from v2.
+        residual_sq = (1 - rho**2) * var_true
+        mse_total = bias_sq + cond_bias_sq + residual_sq
         if abs(mse_total - mse) > TOL * max(1.0, mse):
             raise ValueError(
                 f"Murphy decomposition mismatch for {dataset}/{model}/h={horizon}: "
@@ -59,7 +62,7 @@ def build_murphy_table(predictions: pd.DataFrame) -> pd.DataFrame:
                 "mse": mse,
                 "bias_sq": bias_sq,
                 "cond_bias_sq": cond_bias_sq,
-                "irreducible_sq": irreducible_sq,
+                "residual_sq": residual_sq,
                 "rho": rho,
                 "std_pred_ug": std_pred,
                 "std_true_ug": std_true,
