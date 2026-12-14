@@ -308,5 +308,13 @@ def write_report() -> None:
 
 
 if __name__ == "__main__":
+    import argparse
+
+    _ap = argparse.ArgumentParser(description="Audit manuscript/output consistency.")
+    _ap.add_argument("--table", type=Path, default=TABLE_PATH, help="variance/master table (default: v1 outputs/tables path)")
+    _ap.add_argument("--report", type=Path, default=REPORT_PATH)
+    _args = _ap.parse_args()
+    TABLE_PATH = _args.table.resolve()
+    REPORT_PATH = _args.report.resolve()
     write_report()
     print(f"Wrote {REPORT_PATH}")
