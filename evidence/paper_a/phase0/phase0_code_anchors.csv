@@ -1,0 +1,27 @@
+finding,file,line,n_matches,text,meaning
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,48,1,"LAGS = tuple(range(0, 7))",lag set of direct models
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,49,1,MIN_TRAIN_ROWS = 365,minimum training rows
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,106,1,"ridge = make_pipeline(StandardScaler(), Ridge(alpha=1.0))",Ridge hyperparameters
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,107,1,"hgb = HistGradientBoostingRegressor(max_iter=100, learning_rate=0.05, max_leaf_nodes=15, random_state=42)",HGB hyperparameters
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,112,1,sp = SeasonalPersistenceModel(season_length=7),seasonal naive period
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,116,1,"stl_ridge = STLRidgeForecaster(season_length=7, ridge_alpha=1.0, n_lags=7)",STL+Ridge configuration
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,130,1,"model = SarimaForecaster(order=(1, 0, 1), seasonal_order=(1, 0, 1, 7))",SARIMA order
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,154,1,"train = complete[complete[""target_date""] <= origin].copy()",expanding training window (direct models)
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,157,1,"train_daily = daily[(daily[""date""] <= origin) & daily[""pm10""].notna()].copy()",expanding training window (series models)
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,161,1,"y_origin = float(test.iloc[0][""lag_0""])",persistence = last observed value at origin
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,279,1,"parser.add_argument(""--start-year"", type=int, default=2020, help=""First origin year"")",first origin year
+H5,scripts/01_generate_e1_rr_lags_only_predictions.py,280,1,"parser.add_argument(""--end-year"", type=int, default=2024, help=""Last origin year"")",last origin year
+H3,scripts/01_generate_e1_rr_lags_only_predictions.py,288,1,"""--sarima-origin-step"",",SARIMA origin subsampling flag (default on following lines)
+H3,scripts/02_generate_sarima_predictions.py,172,1,"parser.add_argument(""--origin-step"", type=int, default=14, help=""Evaluate every kth observed origin"")",SARIMA standalone origin step
+H3,scripts/02_generate_sarima_predictions.py,54,1,"return daily.dropna(subset=[""pm10""])[""date""].reset_index(drop=True)",SARIMA standalone origins: all observed dates (no year filter)
+H4,src/models/stl_ridge.py,57,1,residual = y - stl.seasonal,residual keeps trend/level
+H4,src/models/stl_ridge.py,100,1,seasonal_pred = float(self._raw.loc[seasonal_source_date]),raw value (with level) added back
+H7,src/diagnostics/variance.py,70,1,"idx  = rng.integers(0, n, size=n)",i.i.d. (non-block) bootstrap of alpha
+H7,src/diagnostics/variance.py,45,1,"merged[""near_ideal_flag""] = (merged[""skill""] > 0.0) & merged[""alpha""].between(0.8, 1.2, inclusive=""both"")",near-ideal flag definition in code
+H7,scripts/07_murphy_decomposition.py,46,1,irreducible_sq = (1 - rho**2) * var_true,'irreducible' label of (1-rho^2) var term
+N1,src/models/seasonal_persistence.py,20,1,index = -(self.season_length - step),seasonal naive uses y(t+h-7)
+N2,scripts/03_exceedance_analysis.py,43,1,train = history[history.index <= origin_date],P75/P90 from expanding history of y_true in predictions table
+N2,scripts/03_exceedance_analysis.py,63,1,history = _observed_history(dataset_df),history built from all model rows of the dataset
+N3,scripts/05_dm_significance.py,105,1,"for dataset, idx in table.groupby(""dataset"").groups.items():",BH family = one station (all models x horizons)
+N3,scripts/05_dm_significance.py,34,1,"for lag in range(1, horizon):","HAC: rectangular kernel, h-1 lags"
+N3,scripts/05_dm_significance.py,44,1,"pval = float(2 * (1 - t.cdf(abs(dm_hln), df=n - 1)))","two-sided p-value, t(n-1)"
