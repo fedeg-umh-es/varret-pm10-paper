@@ -21,7 +21,7 @@
 \usepackage{hyperref}
 \hypersetup{
   pdftitle={Interpreting Skill, Variance Retention and Exceedance Detection in Daily PM10 Forecasts: A Verification Audit},
-  pdfauthor={Federico García Crespi, Julio Alberto Ramos Martínez, and Marina Alfosea Simón}
+  pdfauthor={Federico García Crespi, Julio Alberto Ramos Martínez, Marina Alfosea Simón, and Eduardo Yubero Funes}
 }
 \renewcommand{\topfraction}{0.88}
 \renewcommand{\textfraction}{0.09}
@@ -48,6 +48,9 @@
 
 \author[3]{Marina Alfosea Sim\'on}
 
+\author[3]{Eduardo Yubero Funes}
+\ead{eyubero@umh.es}
+
 \cortext[cor1]{Corresponding author}
 \affiliation[1]{organization={Department of Computer Engineering, Universidad Miguel Hern\'andez},city={Elche},country={Spain}}
 \affiliation[2]{organization={Department of Statistics, Mathematics and Computer Science, Universidad Miguel Hern\'andez},city={Elche},country={Spain}}
@@ -58,11 +61,11 @@ The choice of reference forecast changes how gains in root-mean-square error (RM
 
 Histogram gradient boosting (HGB) and Ridge regression achieve positive RMSE skill against persistence in all 119 station--horizon cells per model, with forecast variance below half the observed variance in 118 cells each. At four to seven days, the trailing mean reaches a median skill of 0.221 against persistence on the direct-model supports. Median skill against the trailing mean is $-0.006$ for HGB, $0.019$ for Ridge and $0.011$ for seasonal ARIMA (SARIMA) on its sparser support. At the 90th percentile, mean recall and alarm frequency are 7.43\% and 2.13\% for HGB, 5.57\% and 1.38\% for Ridge, and 23.82\% and 9.33\% for persistence. In an excluded seasonal-trend decomposition (STL) plus Ridge implementation, an incorrect reconstruction produced 98.38\% mean recall at the 75th percentile alongside a 95.07\% mean alarm frequency.
 
-A separate retrospective comparison at Elche Centro shows lower RMSE and fewer detected exceedances on sampled days under a hypothetical one-day reporting delay. Together, the comparisons show how reference choice affects the interpretation of RMSE gains and why forecast dispersion and alarm frequency matter when assessing exceedances. The event results describe the evaluated thresholds and alarm frequencies.
+A separate retrospective comparison at Elche Centro shows lower RMSE and fewer detected exceedances on sampled days under a hypothetical one-day reporting delay. The choice of reference changes the size of the RMSE gain. The comparison of exceedance detection is separate and does not establish an advantage at equal false-alarm burden.
 \end{abstract}
 
 \begin{keyword}
-forecast verification \sep deterministic point forecasts \sep PM$_{10}$ forecasting \sep rolling-origin evaluation \sep persistence baseline \sep variance retention \sep exceedance diagnostics
+forecast verification \sep PM$_{10}$ forecasting \sep rolling-origin evaluation \sep persistence baseline \sep variance retention \sep exceedance diagnostics
 \end{keyword}
 
 \end{frontmatter}
@@ -142,9 +145,9 @@ The direct-model and base-reference verification period is 2020--2024. The SARIM
 
 \subsection{Elche Centro: applicability of the daily-lag protocol}
 
-We used the Elche Centro filter campaign as a separate check of whether the daily-lag protocol can be applied to an irregularly sampled series. This site is distinct from Elx-Agroalimentari (ES0446A) and was not included in the 17-station evaluation. Reindexing the campaign to a daily calendar from 8 February 2015 to 9 October 2025 yielded 3{,}897 calendar days, of which 1{,}667 had a measured PM$_{10}$ concentration (42.8\%). No missing concentration was imputed. Across the campaign, 54 forecast origins had a measurement on the origin date and on each of the preceding six calendar days. All 54 occurred in 2019. Requiring a measured target at the exact lead left 45--51 eligible origin--target pairs per horizon over the full campaign and none in the 2020--2024 verification period. Under the consecutive-day rule, no forecasts could be evaluated in 2020--2024.
+We used the Elche Centro filter campaign as a separate check of whether the daily-lag protocol can be applied to an irregularly sampled series. This site is distinct from Elx-Agroalimentari (ES0446A) and was not included in the 17-station evaluation. Reindexing the campaign to a daily calendar from 8 February 2015 to 9 October 2025 yielded 3{,}897 calendar days, of which 1{,}670 had a measured PM$_{10}$ concentration (42.9\%). No missing concentration was imputed. Across the campaign, 54 forecast origins had a measurement on the origin date and on each of the preceding six calendar days. All 54 occurred in 2019. Requiring a measured target at the exact lead left 45--51 eligible origin--target pairs per horizon over the full campaign and none in the 2020--2024 verification period. Under the consecutive-day rule, no forecasts could be evaluated in 2020--2024.
 
-To evaluate Elche Centro without filling those gaps, we ran a separate retrospective analysis with an expanding training window. For each calendar-day origin, direct Ridge and histogram gradient boosting (HGB) used the last seven measured PM$_{10}$ values and their ages in days. Forecasts were issued for one to seven calendar days ahead, independently of whether a target would be observed. The campaign records do not document when each filter result became available; gravimetric filter results are obtained in the laboratory after sampling, so the actual delay may be considerably longer than a day. We therefore treated availability one day after the sampling date as a hypothetical assumption that makes the retrospective comparison possible, with a two-day delay as a sensitivity check. Training labels had to be available by the forecast origin. Persistence used the most recent measurement permitted by the same rule. We used the direct-model settings of the network evaluation, with Ridge scaling fitted on training data only, and did not add chemistry or interpolate targets. Exceedances were defined relative to the 90th percentile of the 762 pre-2020 observations, not to a legal concentration limit. We report dimensionless diagnostics because the campaign records do not state the units of the PM concentrations. Three out-of-sequence dates were left unresolved and excluded rather than reassigned.
+To evaluate Elche Centro without filling those gaps, we ran a separate retrospective analysis with an expanding training window. For each calendar-day origin, direct Ridge and histogram gradient boosting (HGB) used the last seven measured PM$_{10}$ values and their ages in days. Forecasts were issued for one to seven calendar days ahead, independently of whether a target would be observed. The campaign records do not document when each filter result became available; gravimetric filter results are obtained in the laboratory after sampling, so the actual delay may be considerably longer than a day. We therefore treated availability one day after the sampling date as a hypothetical assumption that makes the retrospective comparison possible, with a two-day delay as a sensitivity check. Training labels had to be available by the forecast origin. Persistence used the most recent measurement permitted by the same rule. We used the direct-model settings of the network evaluation, with Ridge scaling fitted on training data only, and did not add chemistry or interpolate targets. The Elche Centro analysis was implemented in Python using NumPy 2.3.5 and scikit-learn 1.8.0. ChatGPT (OpenAI) assisted with the implementation and verification scripts; the underlying ChatGPT model version was not recorded in the analysis manifest. The fitted models and forecasts were generated by the executed Python code. A separate script checked calendar alignment and the availability of training labels, and recomputed the reported scores and event counts from the saved forecasts. Exceedances were defined relative to the 90th percentile of the 762 pre-2020 observations (42.499\,$\mu$g\,m$^{-3}$), not to a legal concentration limit. The data provider confirmed that PM concentrations are in $\mu$g\,m$^{-3}$. Three samples recorded with the wrong year were assigned to their confirmed 2023 sampling dates before analysis.
 
 \section{Metrics and Diagnostic Categories}
 
@@ -318,13 +321,13 @@ The station set is heterogeneous, including urban traffic, urban/background, sub
 \FloatBarrier
 \subsection{Elche Centro: evaluation with irregular observations}
 
-With the one-day availability assumption, both models lowered RMSE and MAE relative to persistence at all seven horizons, on the same 798 observed target dates per horizon. RMSE skill ranged from 0.133 to 0.274 for Ridge and from 0.127 to 0.265 for HGB; the respective forecast-to-observed variance ratios ranged from 0.027 to 0.054 and from 0.079 to 0.089. The largest observed value accounted for more than half of each model's one-day squared error and was retained in the analysis.
+With the one-day availability assumption, both models lowered RMSE and MAE relative to persistence at all seven horizons, on the same 801 observed target dates per horizon. RMSE skill ranged from 0.133 to 0.276 for Ridge and from 0.126 to 0.267 for HGB; the respective forecast-to-observed variance ratios ranged from 0.024 to 0.046 and from 0.076 to 0.093. The largest observed concentration accounted for more than half of the one-day squared error for each of the two fitted models and was retained in the analysis.
 
-At the pre-2020 P90 threshold, persistence detected 16 of 61 observed exceedances at one day, HGB detected seven and Ridge detected none. They issued 61, 44 and eight alerts, respectively. Across the seven horizons, persistence detected 6--16 events, HGB 1--7 and Ridge 0--2. The models issued fewer alerts, so this is not a comparison at equal false-alarm burden. With a two-day availability assumption both models still lowered RMSE relative to persistence at every horizon. In this univariate design, a one-day increase in the assumed reporting delay shifts the effective lead by one day; it is not an independent replication. These results concern sampled days at one site and do not verify real-time availability. Table~\ref{tab:supp-elche} reports the results by horizon.
+At the pre-2020 P90 threshold, persistence detected 16 of 62 observed exceedances at one day, HGB detected 6 and Ridge detected 0. They issued 62, 43 and 8 alerts, respectively. Across the seven horizons, persistence detected 6--16 events, HGB 2--6 and Ridge 0--2. The models issued fewer alerts, so this is not a comparison at equal false-alarm burden. With a two-day availability assumption both models still lowered RMSE relative to persistence at every horizon. In this univariate design, a one-day increase in the assumed reporting delay shifts the effective lead by one day; it is not an independent replication. These results concern sampled days at one site and do not verify real-time availability. Table~\ref{tab:supp-elche} reports the results by horizon.
 
 \section{Discussion}
 
-The clearest change in interpretation comes from the choice of reference forecast \cite{murphy1992}. At four to seven days, the trailing mean itself achieves a median RMSE skill of 0.221 against persistence on the HGB and Ridge supports. HGB is close to the trailing mean in median RMSE skill, whereas Ridge retains a small positive median gain and improves in 60 of 68 cells. This makes the trailing mean an informative second reference for assessing gains over persistence in these lag-only daily PM$_{10}$ forecasts. Variance retention describes the amplitude of the predictions and addresses a separate aspect of their performance.
+The clearest change in interpretation comes from the choice of reference forecast \cite{murphy1992}. At four to seven days, the trailing mean itself achieves a median RMSE skill of 0.221 against persistence on the HGB and Ridge supports. HGB is close to the trailing mean in median RMSE skill, whereas Ridge retains a small positive median gain. Its estimated RMSE is lower in 60 of 68 cells, but only 10 meet the nominal threshold in the exploratory adjusted tests. This makes the trailing mean an informative second reference for assessing gains over persistence in these lag-only daily PM$_{10}$ forecasts. Variance retention describes the amplitude of the predictions and addresses a separate aspect of their performance.
 
 Elche Centro illustrates the same distinction between RMSE and exceedance detection on a different observation schedule. Using the last seven measured values allowed retrospective verification on sampled days under a hypothetical reporting delay. Lower error again coexisted with fewer detected exceedances than persistence. The percentile threshold was fixed using pre-2020 data for this campaign, while the network percentiles were updated at each origin.
 
@@ -356,7 +359,7 @@ For deterministic air-quality forecasts evaluated under squared loss, we recomme
 
 \section{Limitations}
 
-The main evaluation is restricted to daily PM$_{10}$ observations at 17 Spanish MITECO stations, horizons of one to seven days, and the evaluated lag-only implementations. The station sample illustrates heterogeneity but is not a probability sample of all monitoring sites. The complementary Elche Centro results are conditional on the days sampled in one campaign and on a hypothetical reporting delay. The campaign records do not specify the units of the PM concentrations, so the case is interpreted in terms of relative scores and a sample-based threshold, not regulatory concentrations. Neither dataset supports conclusions about other pollutants, meteorological predictors or probabilistic forecasts.
+The main evaluation is restricted to daily PM$_{10}$ observations at 17 Spanish MITECO stations, horizons of one to seven days, and the evaluated lag-only implementations. The station sample illustrates heterogeneity but is not a probability sample of all monitoring sites. The complementary Elche Centro results are conditional on the days sampled in one campaign and on a hypothetical reporting delay. The sample-based exceedance threshold is not a regulatory concentration limit. Neither dataset supports conclusions about other pollutants, meteorological predictors or probabilistic forecasts.
 
 The trailing-mean comparison covers a shorter period than the main evaluation and uses an overall historical mean. It leaves calendar-specific references and real-time observation availability untested. SARIMA retains its compressed-calendar specification and sparse origins, with different support for skill and Diebold--Mariano tests. The shared-date sensitivity describes the sparse intersected sample. The Diebold--Mariano counts, including those for the direct models where origins have gaps, are exploratory because calibration under the available origin schedules was not established. The exclusion of STL+Ridge and the four-comparator BH family are post hoc and documented. The original implementation and results remain available for inspection.
 
@@ -364,7 +367,7 @@ The variance thresholds are descriptive conventions. The conditional-mean identi
 
 \section{Conclusion}
 
-In this rolling-origin study of daily PM$_{10}$, HGB and Ridge have lower RMSE than persistence in all 119 cells per model. At four to seven days, median skill falls to $-0.006$ for HGB and 0.019 for Ridge against the trailing mean, with SARIMA at 0.011 on its own support. Ridge has lower RMSE than the trailing mean in 60 of 68 cells. These results quantify how much of the apparent gain depends on the reference used. A positive skill against persistence can coexist with lower forecast variance, as it does in 118 cells per direct model under the $\alpha<0.5$ convention.
+In this rolling-origin study of daily PM$_{10}$, HGB and Ridge have lower RMSE than persistence in all 119 cells per model. At four to seven days, median skill falls to $-0.006$ for HGB and 0.019 for Ridge against the trailing mean, with SARIMA at 0.011 on its own support. Ridge has lower estimated RMSE than the trailing mean in 60 of 68 cells; 10 meet the nominal threshold in the exploratory adjusted tests. These results quantify how much of the apparent gain depends on the reference used. A positive skill against persistence can coexist with lower forecast variance, as it does in 118 cells per direct model under the $\alpha<0.5$ convention.
 
 At P90, HGB and Ridge issue alarms less frequently and detect a smaller share of observed events than persistence on their evaluated supports. The Elche Centro analysis shows the same pattern on sampled days under assumed measurement availability. These comparisons describe threshold behaviour at the observed alarm frequencies. Combining error, dispersion and event diagnostics also helps identify when implementation inspection is needed, as in the documented STL+Ridge reconstruction error.
 
@@ -372,6 +375,8 @@ At P90, HGB and Ridge issue alarms less frequently and detect a smaller share of
 \textbf{Federico Garc\'ia Crespi:} Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing. \textbf{Julio Alberto Ramos Mart\'inez:} Conceptualization, Supervision, Writing -- review \& editing.
 
 \noindent\textbf{Marina Alfosea Sim\'on:} Investigation, Resources.
+
+\noindent\textbf{Eduardo Yubero Funes:} Investigation, Resources.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
@@ -387,7 +392,7 @@ The Elche Centro filter campaign is a separate dataset from the MITECO network. 
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-During the preparation of this work the authors used generative AI tools to assist with language editing and formatting, and to support the post-evaluation audit of the four-comparator results and the implementation and verification of the separate Elche Centro analysis. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
+The authors used ChatGPT (OpenAI) to assist with language editing, formatting and cross-checking the reported four-comparator results against archived outputs. The assistance with analysis code for Elche Centro is described in the experimental setting. The authors reviewed and edited the manuscript and take full responsibility for its content.
 
 \section*{Supplementary Material}
 \input{\PaperAAssetPath supplementary_material_ems.tex}

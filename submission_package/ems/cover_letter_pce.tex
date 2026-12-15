@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{letter}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.6em}
+% Overleaf shares output.aux with the main manuscript: ignore its elsarticle commands.
+\makeatletter
+\providecommand\emailauthor[2]{}
+\providecommand\urlauthor[2]{}
+\providecommand\Newlabel[2]{}
+\providecommand\corref[1]{}
+\makeatother
+
+% Cover letter for Paper A, target: Physics and Chemistry of the Earth (Elsevier).
+% All figures below are taken from the abstract and Results of paper_a_ems.tex.
+% Before submission:
+%  (1) send only after all four authors have approved the final version;
+%  (2) check the journal page for the name of the editor handling regular
+%      submissions; do not reuse addressees from other submissions;
+%  (3) use the same verified release in the letter and the Data Availability Statement.
+
+\signature{Federico Garc\'ia Crespi\\
+Department of Computer Engineering\\
+Universidad Miguel Hern\'andez, Elche, Spain\\
+fedeg@umh.es\\
+On behalf of all authors}
+
+\address{Department of Computer Engineering\\
+Universidad Miguel Hern\'andez\\
+Elche, Spain}
+
+\date{\today}
+
+\begin{document}
+
+\begin{letter}{The Editor\\
+\textit{Physics and Chemistry of the Earth, Parts A/B/C}}
+
+\opening{Dear Editor,}
+
+Please consider the enclosed manuscript, ``Interpreting Skill, Variance Retention and Exceedance Detection in Daily PM$_{10}$ Forecasts: A Verification Audit'', by Federico Garc\'ia Crespi, Julio Alberto Ramos Mart\'inez, Marina Alfosea Sim\'on and Eduardo Yubero Funes, for publication as an original research article in \textit{Physics and Chemistry of the Earth}.
+
+Daily PM$_{10}$ forecasts are often summarised by a single skill score against persistence. The manuscript asks how that interpretation changes when the same forecasts are also compared with a simple historical reference and examined for variance retention, error decomposition and exceedance alarms. We evaluate four forecasters at 17 Spanish monitoring stations with rolling origins and lead times of one to seven days.
+
+The main findings are the following:
+\begin{itemize}
+  \item Histogram gradient boosting and Ridge regression have positive RMSE skill against persistence in all 119 station--horizon cells per model. At four to seven days, however, a trailing 365-day mean reaches a median skill of 0.221 against persistence, and the median skill of the models against that mean is $-0.006$ (HGB) and 0.019 (Ridge). The apparent gain therefore depends strongly on the reference used.
+  \item Forecast variance is below half the observed variance in 118 cells per direct model. We show why this is an expected property of conditional-mean point forecasts and not, by itself, evidence of a defect.
+  \item At the 90th percentile, the direct models issue fewer alarms and detect a smaller share of observed exceedances than persistence. This is reported as a difference in threshold behaviour, not as a ranking of warning-system value.
+  \item An excluded implementation, with an incorrect seasonal reconstruction, shows how the same diagnostics help separate a genuine defect from expected statistical behaviour.
+  \item A separate retrospective case at Elche Centro, an irregularly sampled filter campaign, shows the same contrast between lower RMSE and fewer detected exceedances under a hypothetical reporting delay.
+\end{itemize}
+
+The manuscript does not propose a new forecasting model or verification score. Its contribution is an evaluation practice: a reporting sequence for deterministic air-quality forecasts that states the reference forecasts, the verification support and the event denominators, and that distinguishes expected statistical properties, implementation defects and reporting artefacts. In this respect it follows the line of evaluation and code-of-practice work previously published in the journal, such as Biondi et al.\ (2012, \href{https://doi.org/10.1016/j.pce.2011.07.037}{doi:10.1016/j.pce.2011.07.037}) on the validation of hydrological models, and applies it to atmospheric pollution forecasting, within the journal's scope in meteorology and atmospheric sciences.
+
+The code and numerical evidence for the network analyses are available in the versioned \href{https://github.com/fedeg-umh-es/varret-pm10-paper/releases/tag/paper-a-v1.1.0}{Paper A release}. The Elche Centro observations are available from the corresponding author upon request.
+
+The manuscript is original, has not been published previously and is not under consideration for publication elsewhere. The authors declare no competing interests. No specific funding was received for this work.
+
+\closing{Yours sincerely,}
+
+\end{letter}
+\end{document}
