@@ -9,7 +9,7 @@ automatizado (URL del guide y redirección desde elsevier.com); la página de la
 tienda de Elsevier no contiene el guide. No se ha completado nada de memoria.
 
 Comprobaciones que quedan por hacer contra el guide vigente:
-- longitud máxima del abstract (el actual tiene unas 250 palabras);
+- longitud máxima del abstract (el actual tiene unas 225 palabras, contando tokens LaTeX);
 - highlights: número y límite de caracteres (ahora 5, de 71 a 82);
 - graphical abstract: tamaño mínimo y formato (ahora 1200×800 px, PNG y PDF);
 - sección obligatoria «Software and data availability» y sus campos;
