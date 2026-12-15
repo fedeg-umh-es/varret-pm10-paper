@@ -22,3 +22,12 @@ Restricción vigente: el manuscrito no se modifica hasta que el autor apruebe lo
 - Fuente canónica del manuscrito para la Fase 2:
   `submission_package/ems/paper_a_ems.tex` (commit 05ac70b la declara
   canónica); la copia de la raíz se sincroniza después de cada cambio.
+
+## Aprobación de la Fase 2 (registro)
+
+- 2026-12-15: Fede aprueba el texto de la Fase 2
+  (`docs/review/2026-12-15_phase2_rewrite_report.md`, commit 2b576ca).
+  Respuesta literal: «Apruebo; mantén título y Skill_VP, sigue con Fase 3».
+- Título: se mantiene. Skill_VP: se mantiene como resumen descriptivo.
+- Sin decisión explícita: redacción de agradecimientos (IA y código) y citas
+  sin DOI (Directiva 2008/50/CE, Cleveland et al. 1990). Siguen PENDIENTES.
