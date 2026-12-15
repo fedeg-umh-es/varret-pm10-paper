@@ -1,5 +1,5 @@
-Formalises variance retention alpha(h) to expose amplitude collapse in forecasts.
-Evaluates 17 MITECO stations, 5 model families, and lead times h=1 to 7.
-ML models achieve positive RMSE skill in 119/119 cells but collapse in 118/119.
-Episode exceedance recall drops below 10% for over-smoothed ML models at h>=3.
-Provides a post-evaluation diagnostic layer for air-quality forecast verification.
+Persistence-relative skill can certify forecasts that converged to climatology.
+Variance retention alpha = (rho + delta)^2 links amplitude to Murphy's MSE terms.
+Direct ML beats persistence in 119/119 cells yet keeps alpha < 0.5 in 118/119.
+From h = 4, skill against climatology is 0.001 (HGB) and 0.019 (Ridge).
+At 50 ug/m3, smoothed models detect at most 2.2% of exceedances; persistence 7.7%.
