@@ -1,0 +1,4 @@
+dataset,evaluated_origins,evaluated_origins_with_7_observed_days,observed_days_2020_2024,observed_days_with_gap_in_previous_week
+e1_rr_daily,1317,1317,1648,328
+e1_rr_valencia_vivers,1505,1505,1728,221
+e1_rr_zarra_emep,1498,1498,1735,235
