@@ -36,3 +36,27 @@ Restricción vigente: el manuscrito no se modifica hasta que el autor apruebe lo
 
 - 2026-12-15: SARIMA y STL se desarrollan en el abstract («Desarrolla SARIMA y STL en el abstract»).
 - 2026-12-15: la declaración de IA se mantiene con la redacción actual («Mantén la declaración de IA tal como está»).
+
+## Línea canónica y revista (registro)
+
+- 2026-12-15: Fede decide, tras la comparación
+  `docs/review/2026-12-15_comparison_branch_vs_main.md` (commit b87039d):
+  revista EMS; la línea canónica es la rama `fedeg/awesome-lamport-2r6vd2`
+  (PR #26); se integra lo aprovechable de `main`. Respuesta literal: «EMS; la
+  rama es canónica, integra lo de main».
+- Consecuencia: este fichero es el único registro vigente de D1–D3. Las
+  decisiones D2, D3 y «IC de α» de `docs/decisiones_p4.md` (aprobadas en Codex
+  el 2026-12-14) quedan sustituidas por las de este registro: STL+Ridge
+  corregido y reejecutado; SARIMA en fechas comunes; IC por bootstrap
+  estacionario. D1 coincide en ambos registros. La elección de PCE de
+  `docs/closeout/pce_climatology_2026-12-14.md` queda sustituida por EMS.
+- Integrado desde `main` (commits 60b358b, 1e06af3 y siguiente):
+  - Murphy (1992), verificada en Crossref;
+  - la pendiente de calibración β = ρ/√α;
+  - la media móvil de 365 días como segunda sensibilidad climatológica,
+    reproducida con el script 28 sobre la muestra v2;
+  - el supuesto de disponibilidad del agregado diario del origen;
+  - la advertencia sobre los denominadores de precisión y FAR.
+- Corrección detectada al integrar: la familia BH frente a la climatología
+  tiene 42 contrastes por estación (incluye la persistencia), no 35; el
+  texto se ha corregido. Los recuentos no cambian.

@@ -14,6 +14,7 @@ revista, volumen, número, páginas, año y autores devueltos.
 | gilleland2009 | 10.1175/2009WAF2222269.1 | Intercomparison of Spatial Forecast Verification Methods. Weather and Forecasting 24(5), 1416-1430, 2009. Gilleland, Ahijevych, Brown, Casati, Ebert. |
 | taylor2001 (DOI añadido) | 10.1029/2000JD900719 | Summarizing multiple aspects of model performance in a single diagram. JGR Atmospheres 106(D7), 7183-7192, 2001. Taylor, K. E. |
 | murphy1988 (DOI añadido) | 10.1175/1520-0493(1988)116<2417:SSBOTM>2.0.CO;2 | Skill Scores Based on the Mean Square Error and Their Relationships to the Correlation Coefficient. MWR 116, 2417-2424, 1988. |
+| murphy1992 (añadida 2026-12-15, integración de main) | 10.1175/1520-0434(1992)007<0692:CPATLC>2.0.CO;2 | Climatology, Persistence, and Their Linear Combination as Standards of Reference in Skill Scores. Weather and Forecasting 7(4), 692-698, 1992. Murphy, A. H. (Crossref consultado el 2026-12-15) |
 
 No añadida: Cleveland et al. (1990), STL, Journal of Official Statistics
 6(1), sin DOI en Crossref. PENDIENTE: decidir si se cita con verificación
