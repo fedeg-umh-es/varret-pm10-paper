@@ -12,7 +12,7 @@ esta revisión.
 | 1–7 keywords, sin términos con «and»/«of» | 8 | Retirada «deterministic point forecasts» | 7 |
 | Highlights: 3–5, ≤ 85 caracteres, fichero aparte con «highlights» en el nombre | 5; 71–82; `highlights.txt` | — | Cumple |
 | Graphical abstract obligatorio, ≥ 1328 px de ancho, legible a 13 cm; preferidos TIFF, EPS, PDF | PNG 1200×800 | PNG a 400 ppp | PDF vectorial + PNG 2400×1600 |
-| Declaración de IA en sección nueva antes de las referencias, con título fijo | Dentro de Acknowledgments | Sección «Declaration of generative AI and AI-assisted technologies in the manuscript preparation process» antes de la bibliografía | Cumple el formato; redacción PENDIENTE de tu decisión |
+| Declaración de IA en sección nueva antes de las referencias, con título fijo | Dentro de Acknowledgments | Sección «Declaration of generative AI and AI-assisted technologies in the manuscript preparation process» antes de la bibliografía | Cumple; redacción aprobada por Fede (2026-12-15) |
 | Funding: frase literal si no hay financiación | «received no specific grant» | Frase literal de la guía, sección «Funding» | Cumple |
 | Sección «Software and/or data availability» con nombre, desarrollador y contacto, año, hardware, software, lenguaje, tamaño, disponibilidad y coste; repositorio en línea | Solo DAS | Sustituida por «Software and data availability» con esos campos | Cumple; añadir el tag v2 al publicarse |
 | Research data, opción C: depositar datos y dar el enlace | GitHub + release v1 | — | Cumple; enlace también en el formulario de envío |

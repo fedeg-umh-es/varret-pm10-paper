@@ -31,3 +31,8 @@ Restricción vigente: el manuscrito no se modifica hasta que el autor apruebe lo
 - Título: se mantiene. Skill_VP: se mantiene como resumen descriptivo.
 - Sin decisión explícita: redacción de agradecimientos (IA y código) y citas
   sin DOI (Directiva 2008/50/CE, Cleveland et al. 1990). Siguen PENDIENTES.
+
+## Decisiones de la Fase 3 (registro)
+
+- 2026-12-15: SARIMA y STL se desarrollan en el abstract («Desarrolla SARIMA y STL en el abstract»).
+- 2026-12-15: la declaración de IA se mantiene con la redacción actual («Mantén la declaración de IA tal como está»).

@@ -11,7 +11,7 @@ This folder contains the submission package for **Paper A** adapted for *Environ
 - `highlights.txt`: 5 bullets, 71-82 characters each.
 - Checked against the EMS Guide for Authors (copy printed 2026-12-15): abstract <= 150 words, 7 keywords, generative-AI declaration section before the references, Software and data availability section, graphical abstract 2400x1600 px; see `docs/review/2026-12-15_ems_guide_compliance.md`.
 - v1 figures no longer cited (figure2-7, figure_exceedance_recall, figure_murphy_decomposition, figure_skill_alpha_five_models, figure_threshold_sensitivity) were removed from this folder; they remain in git history.
-- Pending: full postal addresses of the affiliations, wording of the AI declaration, cover-letter date and co-author approval, publication of release `paper-a-row-level-evidence-v2`.
+- Pending: full postal addresses of the affiliations, cover-letter date and co-author approval, publication of release `paper-a-row-level-evidence-v2`.
 
 ## Earlier package history
 
