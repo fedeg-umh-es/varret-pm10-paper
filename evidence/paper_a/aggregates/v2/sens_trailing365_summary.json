@@ -1,0 +1,153 @@
+{
+  "source": "v1+stl_ridge_direct_v2(sha256=825026255490)+sarima_common_dates",
+  "definition": "mean of raw-series observations in (origin-365d, origin], >=180 obs; BH per station over 42 tests (as C1)",
+  "rows_with_undefined_reference": 0,
+  "h_ge_4_trailing365": {
+    "hgb_direct": {
+      "cells": 68.0,
+      "median_skill": -0.0065,
+      "cells_positive": 24.0,
+      "n_better": 5.0,
+      "n_worse": 7.0
+    },
+    "persistence": {
+      "cells": 68.0,
+      "median_skill": -0.2859,
+      "cells_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0
+    },
+    "ridge_direct": {
+      "cells": 68.0,
+      "median_skill": 0.0114,
+      "cells_positive": 57.0,
+      "n_better": 14.0,
+      "n_worse": 0.0
+    },
+    "sarima": {
+      "cells": 68.0,
+      "median_skill": 0.0094,
+      "cells_positive": 51.0,
+      "n_better": 6.0,
+      "n_worse": 0.0
+    },
+    "seasonal_naive": {
+      "cells": 68.0,
+      "median_skill": -0.2875,
+      "cells_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0
+    },
+    "stl_ridge_direct": {
+      "cells": 68.0,
+      "median_skill": -0.1032,
+      "cells_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0
+    }
+  },
+  "h_ge_4_expanding_C1_same_rows": {
+    "hgb_direct": {
+      "cells": 68.0,
+      "median_skill": 0.0012,
+      "cells_positive": 36.0,
+      "n_better": 11.0,
+      "n_worse": 5.0
+    },
+    "persistence": {
+      "cells": 68.0,
+      "median_skill": -0.278,
+      "cells_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0
+    },
+    "ridge_direct": {
+      "cells": 68.0,
+      "median_skill": 0.0189,
+      "cells_positive": 61.0,
+      "n_better": 34.0,
+      "n_worse": 0.0
+    },
+    "sarima": {
+      "cells": 68.0,
+      "median_skill": 0.0118,
+      "cells_positive": 52.0,
+      "n_better": 4.0,
+      "n_worse": 1.0
+    },
+    "seasonal_naive": {
+      "cells": 68.0,
+      "median_skill": -0.2886,
+      "cells_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0
+    },
+    "stl_ridge_direct": {
+      "cells": 68.0,
+      "median_skill": -0.0937,
+      "cells_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0
+    }
+  },
+  "median_skill_trailing365_by_horizon": {
+    "hgb_direct": {
+      "1": 0.1897,
+      "2": 0.0547,
+      "3": 0.0147,
+      "4": -0.0017,
+      "5": -0.0071,
+      "6": -0.008,
+      "7": -0.0121
+    },
+    "persistence": {
+      "1": 0.107,
+      "2": -0.1425,
+      "3": -0.2185,
+      "4": -0.2736,
+      "5": -0.2945,
+      "6": -0.2808,
+      "7": -0.2867
+    },
+    "ridge_direct": {
+      "1": 0.2012,
+      "2": 0.0584,
+      "3": 0.0311,
+      "4": 0.0133,
+      "5": 0.0101,
+      "6": 0.0108,
+      "7": 0.0103
+    },
+    "sarima": {
+      "1": 0.1684,
+      "2": 0.0607,
+      "3": 0.0331,
+      "4": 0.0122,
+      "5": 0.0083,
+      "6": 0.0147,
+      "7": 0.0026
+    },
+    "seasonal_naive": {
+      "1": -0.2942,
+      "2": -0.2965,
+      "3": -0.2896,
+      "4": -0.29,
+      "5": -0.2908,
+      "6": -0.2807,
+      "7": -0.2867
+    },
+    "stl_ridge_direct": {
+      "1": -0.0583,
+      "2": -0.1172,
+      "3": -0.1168,
+      "4": -0.1027,
+      "5": -0.0986,
+      "6": -0.1003,
+      "7": -0.117
+    }
+  },
+  "skill_roll_minus_exp_abs_diff": {
+    "median": 0.0048,
+    "max": 0.1275
+  }
+}

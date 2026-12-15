@@ -35,6 +35,8 @@ ORIGIN = {
     "alpha_ci_block": ("scripts/21_block_bootstrap_alpha.py", "IC de alpha iid y bootstrap estacionario"),
     "exceedance_v2": ("scripts/22_exceedance_v2.py", "Excedencias P75/P90/50 ug/m3 con STL corregido"),
     "fig_v2_": ("scripts/24_figures_v2.py", "Figura v2"),
+    "sens_trailing365": ("scripts/28_trailing_climatology_calibration_slope.py", "Sensibilidad: climatologia movil de 365 dias"),
+    "calibration_slope": ("scripts/28_trailing_climatology_calibration_slope.py", "Pendiente de calibracion beta=rho/sqrt(alpha)"),
 }
 DEFAULT_ORIGIN = ("scripts/23_build_v2_aggregates.py", "Agregado v2 de muestra consistente")
 
