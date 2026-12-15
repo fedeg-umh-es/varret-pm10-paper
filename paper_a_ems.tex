@@ -17,6 +17,7 @@
 \usepackage{graphicx}
 
 % Links
+\usepackage{xurl} % line breaks inside long paths and tags
 \usepackage{hyperref}
 
 \journal{Environmental Modelling \& Software}
@@ -41,11 +42,11 @@
 \affiliation[2]{organization={Department of Statistics, Mathematics and Computer Science, Universidad Miguel Hern\'andez},city={Elche},country={Spain}}
 
 \begin{abstract}
-Persistence-relative RMSE skill is the usual headline of deterministic air-quality forecast verification. We show that it can certify forecasts that have converged to climatology, and we propose variance retention, $\alpha(h)=\operatorname{Var}(\hat y)/\operatorname{Var}(y)$, as a complementary diagnostic that makes this convergence visible. Using the identity $\alpha=(\rho+\delta)^2$, where $\rho$ is the forecast--observation correlation and $\delta$ the standardised conditional-bias term of the Murphy decomposition, we interpret $\alpha$ relative to the squared-error optimum $\alpha=\rho^2$. In a rolling-origin evaluation of daily PM$_{10}$ at 17 Spanish MITECO stations (horizons 1--7 days, 2020--2024), direct HGB and Ridge forecasters beat persistence in all 119 station--horizon cells (significantly in 111 and 117 cells) while retaining less than half of the observed variance in 118 cells each. From $h=4$ onwards their median skill against an expanding climatological mean is 0.001 (HGB) and 0.019 (Ridge), whereas persistence is worse than climatology (median skill $-0.28$). Ridge stays close to the squared-error optimum, whereas HGB retains about five times $\rho^2$. A SARIMA baseline evaluated on common dates collapses in 113/119 cells; a corrected STL+Ridge model retains more variance (median $\alpha=0.41$) but is worse than climatology in all cells from $h=4$. At the 50\,\textmu g\,m$^{-3}$ daily limit, the smoothed models detect at most 2.2\% of exceedances, against 7.7\% for persistence. Reporting skill against climatology and $\alpha$ alongside persistence-relative skill separates genuine predictability from convergence to the mean.
+Persistence-relative RMSE skill is standard in deterministic air-quality forecast verification, but it can certify forecasts that have converged to climatology. We propose variance retention, $\alpha(h)=\operatorname{Var}(\hat y)/\operatorname{Var}(y)$, and interpret it through the exact identity $\alpha=(\rho+\delta)^2$, derived from the Murphy decomposition, whose squared-error optimum is $\alpha=\rho^2$. In a rolling-origin evaluation of daily PM$_{10}$ at 17 Spanish stations at horizons of 1--7 days, direct gradient-boosting and ridge forecasters beat persistence in all 119 station--horizon cells, mostly significantly, yet retain less than half of the observed variance in 118 cells each. From day 4 their median skill against climatology is 0.001 and 0.019, whereas persistence is worse than climatology. SARIMA behaves alike; a variance-preserving STL+Ridge model is worse than climatology. At the 50\,\textmu g\,m$^{-3}$ limit value the smoothed models detect at most 2.2\% of exceedances, against 7.7\% for persistence. Both diagnostics should accompany persistence-relative skill.
 \end{abstract}
 
 \begin{keyword}
-forecast verification \sep deterministic point forecasts \sep PM$_{10}$ forecasting \sep rolling-origin evaluation \sep persistence baseline \sep climatological baseline \sep variance retention \sep Murphy decomposition
+forecast verification \sep PM$_{10}$ forecasting \sep persistence baseline \sep climatological baseline \sep variance retention \sep Murphy decomposition \sep rolling-origin evaluation
 \end{keyword}
 
 \end{frontmatter}
@@ -277,23 +278,31 @@ The evidence covers 17 MITECO stations at the daily scale; transfer to other pol
 Persistence-relative RMSE skill can certify daily PM$_{10}$ forecasts that have converged to climatology. In 17 stations and seven horizons, HGB, Ridge, and SARIMA forecasts beat persistence in most cells, yet from $h=4$ their skill against an expanding climatological mean is close to zero and they retain less than half of the observed variance in nearly every cell. The identity $\alpha=(\rho+\delta)^2$ explains why: under squared error and low correlation, shrinkage towards the mean is optimal, and the rising persistence-relative skill reflects the deterioration of persistence rather than gains in predictive information. Variance-preserving alternatives do not resolve this, because their extra variance is weakly correlated with the observations. Reporting skill against climatology and variance retention relative to $\rho^2$ alongside persistence-relative skill makes the distinction between predictive information and convergence to the mean explicit.
 
 \section*{CRediT author statement}
-\textbf{Federico Garc\'ia Crespi:} Conceptualisation, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualisation, Writing -- original draft, Writing -- review \& editing. \textbf{Julio Alberto Ramos Mart\'inez:} Conceptualisation, Supervision, Writing -- review \& editing.
+\textbf{Federico Garc\'ia Crespi:} Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing. \textbf{Julio Alberto Ramos Mart\'inez:} Conceptualization, Supervision, Writing -- review \& editing.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
-\section*{Data Availability Statement}
-% PENDIENTE (Fase 3.4): update with the v2 release tag if corrected predictions are released.
-Raw daily PM$_{10}$ observations were obtained from the MITECO Spanish national air-quality network portal (\url{https://www.miteco.gob.es/}) and are publicly available; the download script and the SHA-256 checksums of the retrieved files are in the code repository. The analysis code, the 595-cell diagnostic tables, and all figures are version-controlled at\\ \url{https://github.com/fedeg-umh-es/varret-pm10-paper} under \texttt{evidence/paper\_a/}, with checksums and provenance recorded in \texttt{evidence/\allowbreak paper\_a/\allowbreak manifests/\allowbreak provenance\_manifest.csv}. The row-level predictions of the original evaluation (895{,}737 rows spanning all 17 stations, 5 model families, and 7 horizons) are available as a versioned release asset of the same repository (tag \texttt{paper-a-row-level-evidence-v1}). They support independent recomputation of every quantity in this paper except those of STL+Ridge, whose corrected predictions are regenerated deterministically from the raw series by the repository scripts, with their checksum recorded in \texttt{evidence/\allowbreak paper\_a/\allowbreak row\_level/\allowbreak stl\_ridge\_direct\_v2\_manifest.md}. SARIMA statistics are computed on the dates shared with the persistence baseline in the same release.
+\section*{Software and data availability}
+% PENDIENTE (Fase 3.4): add the tag paper-a-row-level-evidence-v2 once the release is published.
+\begin{itemize}
+  \item \textbf{Software:} \texttt{varret-pm10-paper}, the analysis code and evidence package of this study. Developer: Federico Garc\'ia Crespi (Universidad Miguel Hern\'andez; \texttt{fedeg@umh.es}). First available: 2026. Hardware: a standard desktop or laptop computer. Software required: Python~3 with pandas, NumPy, SciPy, scikit-learn, statsmodels, and Matplotlib (versions pinned in \url{requirements-reproduction.txt}; tested with Python~3.13); a \LaTeX{} distribution to build the manuscript. Program language: Python. Size: about 450\,MB (repository including evidence tables and figures). Availability: \url{https://github.com/fedeg-umh-es/varret-pm10-paper}, MIT licence, free of charge. Supplementary Table~S3 lists the file that implements each modelling and verification choice.
+  \item \textbf{Input data:} daily PM$_{10}$ observations of the MITECO Spanish national air-quality network (\url{https://www.miteco.gob.es/}), public and free of charge, distributed as yearly compressed files; the repository script \url{scripts/fetch_miteco_daily_pm10.py} downloads them and records their SHA-256 checksums.
+  \item \textbf{Derived data:} the row-level predictions of the original evaluation (895{,}737 rows; 17 stations, 5 model families, 7 horizons; CSV, 77\,MB) are a versioned release asset of the repository (tag \url{paper-a-row-level-evidence-v1}). They support independent recomputation of every quantity in this paper except those of STL+Ridge, whose corrected predictions (CSV, 17\,MB) are regenerated deterministically from the raw series by the repository scripts, with their checksum recorded in \url{evidence/paper_a/row_level/stl_ridge_direct_v2_manifest.md}. SARIMA statistics are computed on the dates shared with the persistence baseline in the same release. The 595-cell diagnostic tables and all figures are version-controlled under \texttt{evidence/paper\_a/}, with checksums and provenance in \url{evidence/paper_a/manifests/provenance_manifest.csv}.
+\end{itemize}
 
-\section*{Acknowledgments}
-The authors used a generative AI assistant for language editing, for LaTeX and reference formatting, and for assistance with analysis code. All analyses were run and verified by the authors, who take full responsibility for the content of this paper.
-This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
-\section*{Supplementary Material}
-\input{supplementary_material_ems.tex}
+% PENDIENTE (decision del autor): redaccion final de la declaracion de IA.
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic) to assist with analysis code, language editing, and LaTeX and reference formatting. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 \bibliographystyle{elsarticle-num-names}
 \bibliography{references}
+
+\clearpage
+\section*{Supplementary Material}
+\input{supplementary_material_ems.tex}
 
 \end{document}
