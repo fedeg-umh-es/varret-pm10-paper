@@ -10,6 +10,7 @@ All inputs are versioned tables in evidence/paper_a/aggregates/v2/.
   fig_v2_threshold_sensitivity : collapse rate vs alpha threshold
   fig_v2_exceedance_recall  : mean recall by horizon (abs_50, P75/P90 training history)
   fig_v2_murphy_shares      : median share of MSE components by model
+  fig_v2_skill_alpha_space  : model medians of skill vs alpha with IQR bars
 
 Palette: categorical slots 1-5 of the dataviz reference palette (validated,
 light mode; contrast WARN -> markers + legend as secondary encoding).
@@ -162,6 +163,32 @@ def murphy(master: pd.DataFrame) -> None:
     _save(fig, "fig_v2_murphy_shares")
 
 
+def skill_alpha_space(master: pd.DataFrame) -> None:
+    """Model-level median skill vs persistence against median alpha (IQR bars)."""
+    fig, ax = plt.subplots(figsize=(6.0, 4.0))
+    ax.axvspan(0, 0.5, color="#f2f2f2", zorder=0)
+    ax.text(0.02, 0.97, "collapsed (α < 0.5)", transform=ax.transAxes, va="top", fontsize=7.5, color=INK2)
+    ax.axhline(0, color=REF, ls="--", lw=1)
+    ax.axvline(1, color=REF, ls=":", lw=1)
+    ax.text(1.01, -0.33, "α = 1", fontsize=7.5, color=INK2)
+    ax.text(0.52, 0.008, "persistence", fontsize=7.5, color=INK2)
+    for m, label, color, marker in MODELS:
+        d = master[master.model == m]
+        xs, ys = d.alpha, d.skill
+        x, y = xs.median(), ys.median()
+        ax.errorbar(x, y, xerr=[[x - xs.quantile(.25)], [xs.quantile(.75) - x]],
+                    yerr=[[y - ys.quantile(.25)], [ys.quantile(.75) - y]],
+                    fmt=marker, color=color, ms=8, mec="white", mew=1, elinewidth=1.4, capsize=3, label=label, zorder=3)
+    ax.set_xlim(0, 1.1)
+    ax.set_ylim(-0.35, 0.32)
+    ax.set_xlabel("Variance retention α = Var(ŷ)/Var(y)")
+    ax.set_ylabel("RMSE skill vs persistence")
+    _grid(ax)
+    ax.legend(frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3)
+    fig.tight_layout()
+    _save(fig, "fig_v2_skill_alpha_space")
+
+
 def main() -> None:
     _style()
     master = pd.read_csv(AGG / "master_diagnostic_table_v2.csv")
@@ -170,6 +197,7 @@ def main() -> None:
     threshold_sensitivity(pd.read_csv(AGG / "alpha_threshold_sensitivity_v2.csv"))
     exceedance(pd.read_csv(AGG / "exceedance_master_sample_v2.csv"))
     murphy(master)
+    skill_alpha_space(master)
     print("figures written to", OUT)
 
 
