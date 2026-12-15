@@ -8,7 +8,7 @@ esta revisión.
 
 | Requisito (guía) | Estado antes | Acción | Estado ahora |
 | --- | --- | --- | --- |
-| Abstract ≤ 150 palabras | ~225 | Reescrito con los mismos mensajes | 142 (fuente, fórmulas como 1 palabra); 148 en el texto del PDF |
+| Abstract ≤ 150 palabras | ~225 | Reescrito con los mismos mensajes | 145 palabras con SARIMA y STL desarrollados (fórmulas como 1 palabra); 155 tokens en el texto del PDF, porque los símbolos de las fórmulas cuentan por separado |
 | 1–7 keywords, sin términos con «and»/«of» | 8 | Retirada «deterministic point forecasts» | 7 |
 | Highlights: 3–5, ≤ 85 caracteres, fichero aparte con «highlights» en el nombre | 5; 71–82; `highlights.txt` | — | Cumple |
 | Graphical abstract obligatorio, ≥ 1328 px de ancho, legible a 13 cm; preferidos TIFF, EPS, PDF | PNG 1200×800 | PNG a 400 ppp | PDF vectorial + PNG 2400×1600 |
@@ -29,5 +29,4 @@ Notas:
 2. La guía describe el estilo autor-año como estilo de la revista, pero dice
    que en el envío vale cualquier estilo coherente y que el suyo se aplica en
    pruebas. Se mantiene el numérico.
-3. El abstract usa SARIMA y STL sin desarrollar (la guía pide definir las
-   abreviaturas no estándar). Desarrollarlas cuesta unas 10 palabras.
+3. SARIMA y STL se desarrollan en el abstract (decisión de Fede, 2026-12-15).
