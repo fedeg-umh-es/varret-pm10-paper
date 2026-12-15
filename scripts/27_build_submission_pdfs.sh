@@ -48,3 +48,22 @@ cp supplementary_standalone.pdf "$PKG/supplementary_material_ems.pdf"
 echo "manuscript pages: $(pdfinfo paper_a_ems.pdf | awk '/Pages/{print $2}')"
 echo "supplement pages: $(pdfinfo supplementary_standalone.pdf | awk '/Pages/{print $2}')"
 echo "overfull boxes (manuscript): $(grep -c Overfull paper_a_ems.log || true)"
+
+# Regenerate the package file manifest (size and SHA-256 of every file).
+cd "$PKG"
+python3 - <<'PY'
+import csv, hashlib
+from pathlib import Path
+old = {r["file_name"]: r["role_in_submission"] for r in csv.DictReader(open("file_manifest.csv"))}
+rows = []
+for f in sorted(p for p in Path(".").iterdir() if p.is_file()):
+    self_ref = f.name == "file_manifest.csv"
+    rows.append({"file_name": f.name,
+                 "size_bytes": "n/a" if self_ref else f.stat().st_size,
+                 "sha256": "n/a" if self_ref else hashlib.sha256(f.read_bytes()).hexdigest(),
+                 "role_in_submission": old.get(f.name, "Package file")})
+with open("file_manifest.csv", "w", newline="") as fh:
+    w = csv.DictWriter(fh, fieldnames=["file_name", "size_bytes", "sha256", "role_in_submission"], lineterminator="\n")
+    w.writeheader(); w.writerows(rows)
+print(f"file_manifest.csv: {len(rows)} files")
+PY
