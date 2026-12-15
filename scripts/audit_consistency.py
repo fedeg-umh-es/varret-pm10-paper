@@ -216,7 +216,7 @@ def write_report() -> None:
     tex_files = manuscript_tex_files()
     output_tables = sorted((ROOT / "outputs" / "tables").glob("*")) if (ROOT / "outputs" / "tables").exists() else []
     main_tex = find_main_tex(tex_files)
-    df = load_variance_table()
+    df = load_variance_table(TABLE_PATH)
     by_model, rollups = summarise_counts(df)
     all_station = station_rates(df, ml_only=False)
     ml_station = station_rates(df, ml_only=True)
@@ -373,10 +373,15 @@ def write_phase1_report(phase1: Path, manuscript: Path, report_path: Path) -> No
 
 
 def main() -> None:
+    global TABLE_PATH, REPORT_PATH
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase1", type=Path, help="Audit the separate regenerated Phase 1 assets")
     parser.add_argument("--manuscript", type=Path, default=ROOT / "paper_a_ems.tex")
+    parser.add_argument("--table", type=Path, default=TABLE_PATH, help="variance/master table (default: v1 outputs/tables path)")
+    parser.add_argument("--report", type=Path, default=REPORT_PATH)
     args = parser.parse_args()
+    TABLE_PATH = args.table.resolve()
+    REPORT_PATH = args.report.resolve()
     if args.phase1 is None:
         write_report()
         print(f"Wrote {REPORT_PATH}")

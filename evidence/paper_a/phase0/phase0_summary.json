@@ -1,0 +1,353 @@
+{
+  "input": {
+    "file": "predictions_all_stations.csv",
+    "sha256": "2551b3a2acf549e94cd92e39386b96aca2358cca41fed7f85c933d35c77ef823",
+    "rows": 895737,
+    "model_rows": {
+      "hgb_direct": 175285,
+      "persistence": 175285,
+      "ridge_direct": 175285,
+      "seasonal_naive": 175285,
+      "stl_ridge_direct": 175285,
+      "sarima": 19312
+    }
+  },
+  "design": {
+    "nonsarima_origin_min": "2020-01-01",
+    "nonsarima_origin_max": "2024-12-30",
+    "nonsarima_target_max": "2024-12-31",
+    "nonsarima_n_per_cell": {
+      "count": 119.0,
+      "mean": 1472.98,
+      "std": 147.65,
+      "min": 1118.0,
+      "25%": 1413.0,
+      "50%": 1469.0,
+      "75%": 1559.0,
+      "max": 1731.0
+    },
+    "fold_equals_origin_date_frac": 1.0
+  },
+  "baseline_identities": {
+    "persistence_eq_y_origin_frac_of_available": 1.0,
+    "persistence_y_origin_available_frac": 0.9900847191716348,
+    "seasonal_naive_eq_y_t_minus_7_frac_of_available": 1.0,
+    "seasonal_naive_y_t_minus_7_available_frac": 0.9767350315200959,
+    "seasonal_naive_equals_persistence_at_h7_frac": 1.0
+  },
+  "crosscheck_vs_v1_aggregates": {
+    "max_abs_diff_alpha": 8.881784197001252e-16,
+    "max_abs_diff_n": 0,
+    "max_abs_diff_skill_non_sarima": 4.440892098500626e-16,
+    "max_abs_diff_skill_sarima_vs_rowlevel_full_persistence": 0.42846567180313966
+  },
+  "H1_by_model": {
+    "hgb_direct": {
+      "median_share_uncond_bias": 0.0029,
+      "median_share_cond_bias": 0.0267,
+      "corr_alpha_rho2": 0.9707
+    },
+    "persistence": {
+      "median_share_uncond_bias": 0.0,
+      "median_share_cond_bias": 0.3917,
+      "corr_alpha_rho2": 0.0915
+    },
+    "ridge_direct": {
+      "median_share_uncond_bias": 0.0037,
+      "median_share_cond_bias": 0.0026,
+      "corr_alpha_rho2": 0.9701
+    },
+    "sarima": {
+      "median_share_uncond_bias": 0.0022,
+      "median_share_cond_bias": 0.011,
+      "corr_alpha_rho2": 0.8172
+    },
+    "seasonal_naive": {
+      "median_share_uncond_bias": 0.0,
+      "median_share_cond_bias": 0.4176,
+      "corr_alpha_rho2": -0.2169
+    },
+    "stl_ridge_direct": {
+      "median_share_uncond_bias": 0.7005,
+      "median_share_cond_bias": 0.153,
+      "corr_alpha_rho2": 0.668
+    }
+  },
+  "H1_identity_max_abs_err": 6.661338147750939e-16,
+  "H2_expanding_clim_share_positive_h_ge_4": {
+    "hgb_direct": 0.3235,
+    "persistence": 0.0,
+    "ridge_direct": 0.8382,
+    "sarima": 0.6029,
+    "seasonal_naive": 0.0,
+    "stl_ridge_direct": 0.0
+  },
+  "H3_sarima": {
+    "rows": 19312,
+    "origin_min": "2018-01-04",
+    "origin_max": "2024-12-29",
+    "origins_per_station": {
+      "count": 17.0,
+      "mean": 167.76,
+      "std": 12.02,
+      "min": 141.0,
+      "25%": 170.0,
+      "50%": 172.0,
+      "75%": 175.0,
+      "max": 180.0
+    },
+    "median_gap_days_between_origins": 14.0,
+    "n_per_cell": {
+      "count": 119.0,
+      "mean": 162.29,
+      "std": 13.04,
+      "min": 127.0,
+      "25%": 160.0,
+      "50%": 166.0,
+      "75%": 170.5,
+      "max": 180.0
+    }
+  },
+  "H3_common_dates": {
+    "hgb_direct": {
+      "median_n": 106.0,
+      "min_n": 81,
+      "median_skill": 0.1935,
+      "median_alpha": 0.181,
+      "collapse_cells": 112
+    },
+    "ridge_direct": {
+      "median_n": 106.0,
+      "min_n": 81,
+      "median_skill": 0.212,
+      "median_alpha": 0.0895,
+      "collapse_cells": 112
+    },
+    "sarima": {
+      "median_n": 106.0,
+      "min_n": 81,
+      "median_skill": 0.2098,
+      "median_alpha": 0.0681,
+      "collapse_cells": 113
+    },
+    "seasonal_naive": {
+      "median_n": 106.0,
+      "min_n": 81,
+      "median_skill": -0.0405,
+      "median_alpha": 1.0206,
+      "collapse_cells": 5
+    },
+    "stl_ridge_direct": {
+      "median_n": 106.0,
+      "min_n": 81,
+      "median_skill": -1.1882,
+      "median_alpha": 1.4954,
+      "collapse_cells": 3
+    }
+  },
+  "H4_stl_median_bias_over_station_mean": 1.0149,
+  "master_checks": {
+    "dm_better": {
+      "hgb_direct": 111,
+      "ridge_direct": 117,
+      "sarima": 44,
+      "seasonal_naive": 5,
+      "stl_ridge_direct": 0
+    },
+    "dm_worse": {
+      "hgb_direct": 0,
+      "ridge_direct": 0,
+      "sarima": 0,
+      "seasonal_naive": 34,
+      "stl_ridge_direct": 119
+    },
+    "dm_pval_nan": {
+      "hgb_direct": 0,
+      "ridge_direct": 0,
+      "sarima": 0,
+      "seasonal_naive": 18,
+      "stl_ridge_direct": 0
+    },
+    "median_n": {
+      "hgb_direct": 1469.0,
+      "ridge_direct": 1469.0,
+      "sarima": 166.0,
+      "seasonal_naive": 1469.0,
+      "stl_ridge_direct": 1469.0
+    },
+    "median_n_pairs": {
+      "hgb_direct": 1469.0,
+      "ridge_direct": 1469.0,
+      "sarima": 106.0,
+      "seasonal_naive": 1469.0,
+      "stl_ridge_direct": 1469.0
+    },
+    "collapse_cells": {
+      "hgb_direct": 118,
+      "ridge_direct": 118,
+      "sarima": 110,
+      "seasonal_naive": 0,
+      "stl_ridge_direct": 0
+    },
+    "near_ideal_flag_code_0.8_1.2": {
+      "hgb_direct": 0,
+      "ridge_direct": 0,
+      "sarima": 0,
+      "seasonal_naive": 20,
+      "stl_ridge_direct": 0
+    },
+    "near_ideal_text_skill_pos_alpha_ge_0.8": {
+      "seasonal_naive": 20
+    },
+    "alpha_max": {
+      "hgb_direct": 0.5441,
+      "ridge_direct": 0.5024,
+      "sarima": 0.7978,
+      "seasonal_naive": 1.3136,
+      "stl_ridge_direct": 1.9811
+    },
+    "alpha_ci_crosses_0.5": {
+      "hgb_direct": 10,
+      "ridge_direct": 10,
+      "sarima": 16,
+      "seasonal_naive": 1,
+      "stl_ridge_direct": 0
+    },
+    "median_skill": {
+      "hgb_direct": 0.2046,
+      "ridge_direct": 0.219,
+      "sarima": 0.2077,
+      "seasonal_naive": -0.0262,
+      "stl_ridge_direct": -1.1072
+    },
+    "median_alpha": {
+      "hgb_direct": 0.1506,
+      "ridge_direct": 0.0874,
+      "sarima": 0.0951,
+      "seasonal_naive": 0.9998,
+      "stl_ridge_direct": 1.3987
+    },
+    "median_skill_vp": {
+      "hgb_direct": 0.0298,
+      "ridge_direct": 0.0189,
+      "sarima": 0.0177,
+      "seasonal_naive": -0.0261,
+      "stl_ridge_direct": -1.4871
+    },
+    "mean_recall_abs_50": {
+      "hgb_direct": 0.0069,
+      "ridge_direct": 0.0172,
+      "sarima": 0.0208,
+      "seasonal_naive": 0.0294,
+      "stl_ridge_direct": 0.3401
+    },
+    "mean_base_rate_abs_50": 0.0169
+  },
+  "manuscript_checks": {
+    "root_tex_identical_to_package": true,
+    "root_inputs": [
+      "model_family_diagnostic_summary.tex",
+      "supplementary_material_ems.tex"
+    ],
+    "root_missing_inputs": [
+      "supplementary_material_ems.tex"
+    ],
+    "bib_entries": 18,
+    "bib_keys": [
+      "who2021",
+      "wilks2011",
+      "jolliffe2012",
+      "tashman2000",
+      "bergmeir2018",
+      "makridakis2018",
+      "cerqueira2020",
+      "hyndman2006",
+      "diebold1995",
+      "harvey1997",
+      "gneiting2011",
+      "murphy1988",
+      "taylor2001",
+      "kaufman2012",
+      "sandve2013",
+      "mendez2023",
+      "tang2024",
+      "chadalavada2025"
+    ],
+    "bib_mentions": {
+      "Gupta": false,
+      "Kling": false,
+      "double penalty": false,
+      "Murphy": true
+    },
+    "bib_murphy_entries": [
+      "murphy1988"
+    ],
+    "tex_mentions": {
+      "KGE": false,
+      "Kling": false,
+      "Gupta": false,
+      "double penalty": false,
+      "\\\\cite\\{taylor2001\\}": true,
+      "486": false,
+      "irreducible": true,
+      "bounded": true
+    },
+    "title_main": "Variance Retention: A Forecast-Verification Diagnostic for Skilful-but-Smoothed Point Forecasts of Daily PM$_{10}$",
+    "title_supplement_comment": "A Variance-Retention Diagnostic for Persistence-Relative Skill in Daily PM$_{10}$ Forecasting",
+    "highlights_max_len": 82,
+    "highlights": [
+      "Formalises variance retention alpha(h) to expose amplitude collapse in forecasts.",
+      "Evaluates 17 MITECO stations, 5 model families, and lead times h=1 to 7.",
+      "ML models achieve positive RMSE skill in 119/119 cells but collapse in 118/119.",
+      "Episode exceedance recall drops below 10% for over-smoothed ML models at h>=3.",
+      "Provides a post-evaluation diagnostic layer for air-quality forecast verification."
+    ],
+    "highlight4_check_mean_recall_h_ge_3": {
+      "recall_p75": {
+        "hgb_direct": 0.206,
+        "ridge_direct": 0.1353
+      },
+      "recall_p90": {
+        "hgb_direct": 0.0226,
+        "ridge_direct": 0.0133
+      },
+      "recall_abs_50": {
+        "hgb_direct": 0.0003,
+        "ridge_direct": 0.0006
+      }
+    }
+  },
+  "exceedance_mean_recall": {
+    "hgb_direct": {
+      "abs_50": 0.0069,
+      "p75": 0.2688,
+      "p90": 0.0743
+    },
+    "persistence": {
+      "abs_50": 0.0773,
+      "p75": 0.4003,
+      "p90": 0.2382
+    },
+    "ridge_direct": {
+      "abs_50": 0.0172,
+      "p75": 0.2097,
+      "p90": 0.0557
+    },
+    "sarima": {
+      "abs_50": 0.0208,
+      "p75": 0.1559,
+      "p90": 0.0686
+    },
+    "seasonal_naive": {
+      "abs_50": 0.0294,
+      "p75": 0.3262,
+      "p90": 0.1636
+    },
+    "stl_ridge_direct": {
+      "abs_50": 0.3401,
+      "p75": 0.9838,
+      "p90": 0.877
+    }
+  },
+  "anchors_missing": []
+}

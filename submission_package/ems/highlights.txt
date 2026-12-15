@@ -1,4 +1,5 @@
-Persistence skill can remain positive when forecasts approach climatology in RMSE.
-At days 4 to 7, HGB, Ridge and SARIMA have near-zero skill versus a trailing mean.
-Variance retention, correlation and calibration describe different forecast traits.
-Low variance retention is compatible with a calibrated conditional mean.
+Persistence-relative skill can certify forecasts that converged to climatology.
+Variance retention alpha = (rho + delta)^2 links amplitude to Murphy's MSE terms.
+Direct ML beats persistence in 119/119 cells yet keeps alpha < 0.5 in 118/119.
+From h = 4, skill against climatology is 0.001 (HGB) and 0.019 (Ridge).
+At 50 ug/m3, smoothed models detect at most 2.2% of exceedances; persistence 7.7%.

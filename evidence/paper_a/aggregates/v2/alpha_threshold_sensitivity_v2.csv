@@ -1,0 +1,36 @@
+threshold,group,collapsed_cells,total_cells,collapse_rate_pct
+0.3,hgb_direct,104,119,87.4
+0.3,ridge_direct,104,119,87.4
+0.3,sarima,107,119,89.9
+0.3,seasonal_naive,0,119,0.0
+0.3,stl_ridge_direct,18,119,15.1
+0.3,ML combined,208,238,87.4
+0.3,all models,333,595,56.0
+0.4,hgb_direct,110,119,92.4
+0.4,ridge_direct,107,119,89.9
+0.4,sarima,111,119,93.3
+0.4,seasonal_naive,0,119,0.0
+0.4,stl_ridge_direct,54,119,45.4
+0.4,ML combined,217,238,91.2
+0.4,all models,382,595,64.2
+0.5,hgb_direct,118,119,99.2
+0.5,ridge_direct,118,119,99.2
+0.5,sarima,113,119,95.0
+0.5,seasonal_naive,0,119,0.0
+0.5,stl_ridge_direct,83,119,69.7
+0.5,ML combined,236,238,99.2
+0.5,all models,432,595,72.6
+0.6,hgb_direct,119,119,100.0
+0.6,ridge_direct,119,119,100.0
+0.6,sarima,116,119,97.5
+0.6,seasonal_naive,0,119,0.0
+0.6,stl_ridge_direct,103,119,86.6
+0.6,ML combined,238,238,100.0
+0.6,all models,457,595,76.8
+0.7,hgb_direct,119,119,100.0
+0.7,ridge_direct,119,119,100.0
+0.7,sarima,117,119,98.3
+0.7,seasonal_naive,0,119,0.0
+0.7,stl_ridge_direct,113,119,95.0
+0.7,ML combined,238,238,100.0
+0.7,all models,468,595,78.7

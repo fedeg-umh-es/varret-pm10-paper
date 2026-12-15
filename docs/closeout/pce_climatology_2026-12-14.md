@@ -1,3 +1,5 @@
+> **Sustituido (2026-12-15).** La revista elegida es EMS y la línea canónica es la del PR #26 (`docs/review/2026-12-14_decisions_D1-D3.md`). Este cierre se conserva como registro histórico.
+
 # Paper A · PM10 · Cierre de la referencia climatológica y preenvío PCE
 
 Fecha: 2026-12-14. Destino elegido: *Physics and Chemistry of the Earth, Parts A/B/C* (PCE). Estado: evaluación de referencia cerrada; preenvío no cerrado y manuscrito no enviado. Este registro no modifica datos, modelos ni la evidencia histórica, y no selecciona ni publica una versión final.

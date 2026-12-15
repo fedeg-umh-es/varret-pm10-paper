@@ -1,4 +1,4 @@
-\documentclass[3p,times]{elsarticle}
+\documentclass[3p,times,single-column]{elsarticle}
 
 % Encoding and fonts
 \usepackage[T1]{fontenc}
@@ -17,28 +17,19 @@
 \usepackage{graphicx}
 
 % Links
-\usepackage{placeins}
+\usepackage{xurl} % line breaks inside long paths and tags
 \usepackage{hyperref}
-\hypersetup{
-  pdftitle={When persistence-relative skill approaches climatology: Variance retention in daily PM10 forecasts},
-  pdfauthor={Federico García Crespi and Julio Alberto Ramos Martínez}
-}
-\renewcommand{\topfraction}{0.88}
-\renewcommand{\textfraction}{0.09}
 
 \journal{Environmental Modelling \& Software}
 
-% Resolve the same reviewed assets from either compilation directory.
-\newcommand{\PaperAAssetPath}{}
-\IfFileExists{submission_package/ems/model_family_diagnostic_summary.tex}{%
-  \renewcommand{\PaperAAssetPath}{submission_package/ems/}%
-}{}
+% All numbers in this manuscript are taken from evidence/paper_a/aggregates/v2/
+% (scripts 17--26). See docs/review/2026-12-14_phase1_results.md.
 
 \begin{document}
 
 \begin{frontmatter}
 
-\title{When persistence-relative skill approaches climatology: Variance retention in daily PM$_{10}$ forecasts}
+\title{Variance Retention: A Forecast-Verification Diagnostic for\\Skilful-but-Smoothed Point Forecasts of Daily PM$_{10}$}
 
 \author[1]{Federico Garc\'ia Crespi\corref{cor1}}
 \ead{fedeg@umh.es}
@@ -51,250 +42,272 @@
 \affiliation[2]{organization={Department of Statistics, Mathematics and Computer Science, Universidad Miguel Hern\'andez},city={Elche},country={Spain}}
 
 \begin{abstract}
-A daily particulate matter forecast can improve on persistence while offering nearly the same root-mean-square error (RMSE) as a trailing mean. We examine this distinction in rolling-origin forecasts of daily PM$_{10}$ at 17 Spanish monitoring stations and horizons of one to seven days. The evaluated comparators are histogram gradient boosting (HGB), Ridge regression, SARIMA and seasonal naive. On their original verification supports, HGB, Ridge and SARIMA have median persistence-relative RMSE skill of 0.205, 0.219 and 0.208 and retain median fractions of observed variance of 0.151, 0.087 and 0.095, respectively. On paired dates at horizons of four to seven days, their median skill against a trailing 365-day climatology is $-0.006$, $0.019$ and $0.011$. The same ordering of persistence-relative median skill is retained on dates shared with SARIMA. We relate variance retention to forecast--observation correlation and the slope of the linear calibration regression. Low variance retention is compatible with a squared-error-optimal conditional mean when association is weak, and higher retained variance can coexist with poorer calibration. In this case, reporting skill against both references, together with variance retention, correlation and event metrics, distinguishes gains over persistence from evidence of predictive information beyond a trailing mean.
+Persistence-relative RMSE skill is standard in air-quality forecast verification but can certify forecasts that have converged to climatology. We propose variance retention, $\alpha(h)=\operatorname{Var}(\hat y)/\operatorname{Var}(y)$, and interpret it through the identity $\alpha=(\rho+\delta)^2$, derived from the Murphy decomposition, whose squared-error optimum is $\alpha=\rho^2$. In a rolling-origin evaluation of daily PM$_{10}$ at 17 Spanish stations, 1--7 days ahead, direct gradient-boosting and ridge forecasters beat persistence in all 119 station--horizon cells, mostly significantly, yet retain less than half of the observed variance in 118 cells each. From day 4 their median skill against climatology is 0.001 and 0.019, whereas persistence is worse than climatology. A seasonal autoregressive integrated moving-average (SARIMA) model behaves alike; a variance-preserving model based on seasonal-trend decomposition (STL) is worse than climatology. At the 50\,\textmu g\,m$^{-3}$ limit value the smoothed models detect at most 2.2\% of exceedances, against 7.7\% for persistence. Both diagnostics should accompany persistence-relative skill.
 \end{abstract}
 
 \begin{keyword}
-forecast verification \sep deterministic point forecasts \sep PM$_{10}$ forecasting \sep rolling-origin evaluation \sep persistence baseline \sep variance retention \sep exceedance diagnostics
+forecast verification \sep PM$_{10}$ forecasting \sep persistence baseline \sep climatological baseline \sep variance retention \sep Murphy decomposition \sep rolling-origin evaluation
 \end{keyword}
 
 \end{frontmatter}
 
 \section{Introduction}
 
-Daily PM$_{10}$ forecasts can inform decisions that depend on the timing and amplitude of pollution episodes \cite{who2021,wilks2011}. Persistence provides a reference tied to the latest observation. A forecast can beat that reference by reducing the influence of the latest anomaly as the horizon increases. A historical mean may achieve a similar reduction in error, so positive skill against persistence alone leaves open how much day-to-day predictive information the forecast adds \cite{murphy1992}.
+Daily PM$_{10}$ forecasts support air-quality management and public-health communication, where decisions are sensitive to near-term changes and to episodes as well as to average error \cite{who2021,wilks2011}. Verification of such forecasts commonly reports a skill score against persistence, the forecast that tomorrow equals today \cite{hyndman2006}. Persistence is a natural operational comparator, but it is a weak one at longer lead times: once the lag-$h$ autocorrelation of the series falls below one half, persistence has a larger mean squared error than the climatological mean. A forecast can then beat persistence by a wide margin simply by predicting values close to the mean.
 
-We ask whether persistence-relative gains in a lags-only PM$_{10}$ evaluation remain when the reference is a trailing climatology computed using observations through each forecast origin. We examine the forecast-to-observed variance ratio $\alpha$ together with correlation and linear calibration. This combination distinguishes the amplitude of point forecasts from their association with the outcome. It also provides a way to ask whether low amplitude is compatible with a well-calibrated conditional-mean forecast \cite{gneiting2011,murphy1988}.
+Point-forecast accuracy summaries are incomplete for decision support \cite{gneiting2011,murphy1993}, and the specific gap studied here is amplitude. Under squared-error loss, a forecast whose correlation with the observations decays with lead time should also shrink its variability towards the mean \cite{murphy1988}. This shrinkage is not a malfunction; it is what the loss function rewards. It does, however, mean that a positive persistence-relative skill score at day 5 may describe a forecast that carries almost no information beyond climatology and that will rarely anticipate an episode.
 
-We evaluate four comparators over seven daily horizons and 17 monitoring stations. The post-evaluation compares forecasts with persistence and a trailing mean, documents a common-date sensitivity for SARIMA, and reports threshold exceedance diagnostics. The contribution is the joint interpretation of these measurements on explicit forecast supports.
+We make this explicit with variance retention, $\alpha(h)=\operatorname{Var}(\hat y_h)/\operatorname{Var}(y_h)$, read jointly with persistence-relative skill, skill against an expanding climatological mean, and the Murphy decomposition of the mean squared error. The identity $\alpha=(\rho+\delta)^2$ (Section~\ref{sec:theory}) links variance retention to the forecast--observation correlation $\rho$ and to the conditional-bias term $\delta$, so that $\alpha$ can be compared with its squared-error optimum $\rho^2$.
+
+\paragraph{Contributions.} This paper contributes to forecast-verification practice, not to forecasting methodology or atmospheric-process understanding. Specifically: (i) we formalise variance retention $\alpha(h)$ as a post-evaluation diagnostic and relate it exactly to the Murphy decomposition, which gives the squared-error-optimal reference $\alpha=\rho^2$; (ii) across 17 heterogeneous PM$_{10}$ stations and five model families, we show that statistically significant RMSE gains over persistence coexist with near-universal variance collapse and with skill against climatology that is close to zero from $h=4$ onwards, so persistence-relative skill can certify forecasts that have converged to climatology; (iii) we show that a variance-preserving alternative (a corrected STL+Ridge model) does not resolve this, because the retained variability is poorly correlated with the observations; and (iv) we distil a minimum set of reporting practices for deterministic air-quality forecasts. The claims are bounded to the evaluated setting.
 
 \section{Evaluation Reporting Gaps in Particulate Matter Forecasting}
 
 Machine-learning and deep-learning air-quality forecasting has grown rapidly, especially for particulate matter. Reviews describe increasingly complex architectures, hybrid modelling strategies, and data-driven pipelines for PM$_{10}$ and PM$_{2.5}$ prediction \cite{mendez2023,tang2024,chadalavada2025}.
 
-This growth has shifted much of the literature toward comparisons between modelling architectures, feature sets, and learning algorithms. However, methodological claims about ``predictive gains'' are only interpretable when the evaluation design is stated clearly enough that a reader can understand what was tested, what the baseline comparator was, and how the forecast horizons were handled \cite{makridakis2018,cerqueira2020}.
+This growth has shifted much of the literature toward comparisons between architectures, feature sets, and learning algorithms. Claims about predictive gains, however, are only interpretable when the evaluation design states what was tested, what the baseline comparator was, and how the forecast horizons were handled \cite{makridakis2018,cerqueira2020}.
 
-Five evaluation reporting dimensions are central to operational interpretability in particulate matter forecasting: temporal validation, leakage-safe preprocessing, persistence or naive baselines, horizon-wise reporting, and operational-usefulness framing. Temporal validation establishes deployment-like chronological credibility; leakage-safe preprocessing protects against information bleed across train--test boundaries; persistence baselines provide a minimum operational comparator; horizon-wise reporting supports multi-step interpretability; and operational framing links performance summaries to decision relevance \cite{tashman2000,kaufman2012,jolliffe2012}.
-
-To motivate why an additional trajectory-fidelity diagnostic can be useful in practice, we conducted a PRISMA~2020 audit of PM$_{10}$/PM$_{2.5}$ forecasting studies (Scopus and Web of Science, 2015--2025; reproducible materials archived at Zenodo, concept DOI: 10.5281/zenodo.18675211, release: 10.5281/zenodo.19125915). At the abstract level, key evaluation choices (e.g., explicit persistence baselines, horizon-wise reporting, and temporally appropriate validation) were often not made visible. These rates reflect reporting opacity rather than confirmed absence. The need for such a diagnostic is amplified by a broader reporting problem in PM forecasting evaluation: when evaluation details and trajectory behaviour are not reported, baseline-relative improvements can be difficult to interpret operationally.
+Five evaluation reporting dimensions are central to operational interpretability: temporal validation, leakage-safe preprocessing, persistence or naive baselines, horizon-wise reporting, and operational-usefulness framing \cite{tashman2000,kaufman2012,jolliffe2012}. To gauge how visible these choices are, we conducted a PRISMA~2020 audit of PM$_{10}$/PM$_{2.5}$ forecasting studies (Scopus and Web of Science, 2015--2025; reproducible materials archived at Zenodo, concept DOI: 10.5281/zenodo.18675211, release: 10.5281/zenodo.19125915). Among 486 abstract-coded studies, a persistence or naive baseline was visible in 3.7\%, horizon-wise reporting in 2.3\%, and temporally appropriate validation in 4.9\% (Supplementary Table~S1). These rates reflect reporting opacity at the abstract level rather than confirmed absence. They indicate that baseline-relative improvements are frequently reported without the information needed to judge what the baseline was and how the forecasts behave across horizons.
 
 \section{Post-Evaluation Diagnostic Framework}
+\label{sec:framework}
 
-The diagnostics address three questions. First, what does the forecast gain over persistence and a trailing mean on the same verification cases? Second, how much variation does it retain and how strongly is it associated with the observations? Third, what fraction of observed exceedances does it detect and how often does it issue an alarm? The first two questions assess continuous point forecasts. The third addresses their behaviour at specific thresholds. Each comparison is calculated by station and horizon before aggregation.
+\subsection{Skill against persistence and against climatology}
+Let $y_h$ denote the verifying observation at horizon $h$ and $\hat y_h$ the corresponding point forecast. For a reference forecast $\hat y^{(r)}_h$, the RMSE skill score is
+\begin{equation}
+\mathrm{Skill}^{(r)}(h) = 1 - \frac{\mathrm{RMSE}(y_h,\hat y_h)}{\mathrm{RMSE}(y_h,\hat y^{(r)}_h)},
+\end{equation}
+computed over the same verification sample for the model and the reference. We use two references. Persistence, $\hat y^{(p)}_h=y_0$, the last observation available at the forecast origin, is the primary operational comparator; unless stated otherwise, ``skill'' means $\mathrm{Skill}^{(p)}$. The expanding climatological mean, $\hat y^{(c)}_h=\bar y_{\le 0}$, the mean of all observations dated up to the origin, is the reference that a forecast with no predictive information should approach. Two climatologies are used as sensitivity checks: a monthly climatology (the mean of past observations in the calendar month of the target date) and a trailing 365-day mean (the mean of the observations in the 365 days up to the origin, required to contain at least 180 values).
+
+The two references behave very differently across horizons. For a stationary series with variance $\sigma^2$ and lag-$h$ autocorrelation $r_h$, the mean squared error of persistence is $2\sigma^2(1-r_h)$, whereas that of the true climatological mean is $\sigma^2$. Persistence is therefore worse than climatology whenever $r_h<0.5$, a comparison of the two standards of reference already made by \citet{murphy1992}, and a forecast that converges to climatology at such horizons obtains a positive persistence-relative skill without any predictive information beyond the mean.
+
+\subsection{Variance retention}
+The variance-retention ratio at horizon $h$ is
+\begin{equation}
+\alpha(h) = \frac{\operatorname{Var}(\hat y_h)}{\operatorname{Var}(y_h)},
+\end{equation}
+the ratio of the forecast to the observed \emph{variance}, with population variances (ddof $=0$) computed over the matched forecast--observation pairs of each station--model--horizon cell. Values $\alpha\ll 1$ indicate shrinkage towards the mean; $\alpha\gg 1$ indicates inflation. This is a variance ratio, not a standard-deviation ratio: the KGE variability term \cite{gupta2009} and the radial coordinate of the Taylor diagram \cite{taylor2001} use $\sigma_{\hat y}/\sigma_y=\sqrt{\alpha}$. Variance retention is not a measure of calibration, of phase agreement, or of probabilistic uncertainty; it isolates one property of the trajectory, its amplitude.
+
+\subsection{Relation to the Murphy decomposition}
+\label{sec:theory}
+Let $\rho$ be the forecast--observation correlation, $\sigma_y$ and $\sigma_{\hat y}$ the standard deviations, and $\mu_y$, $\mu_{\hat y}$ the means within a cell. The mean squared error decomposes exactly as \cite{murphy1988}
+\begin{equation}
+\mathrm{MSE} = (\mu_{\hat y}-\mu_y)^2 + (\sigma_{\hat y}-\rho\,\sigma_y)^2 + (1-\rho^2)\,\sigma_y^2 ,
+\label{eq:murphy}
+\end{equation}
+that is, unconditional bias, conditional bias, and a residual term that depends only on the correlation. Defining the standardised conditional-bias term $\delta=(\sigma_{\hat y}-\rho\,\sigma_y)/\sigma_y$ gives $\sigma_{\hat y}/\sigma_y=\rho+\delta$ and therefore
+\begin{equation}
+\alpha = (\rho+\delta)^2 .
+\label{eq:alpha_identity}
+\end{equation}
+For a given correlation, the conditional-bias term vanishes, and the MSE is minimised over linear rescalings of the forecast, when $\delta=0$, i.e.\ when $\alpha=\rho^2$. Equivalently, the calibration slope, the slope of the least-squares regression of observations on forecasts,
+\begin{equation}
+\beta=\frac{\operatorname{Cov}(\hat y,y)}{\operatorname{Var}(\hat y)}=\frac{\rho}{\sqrt{\alpha}}=\frac{\rho}{\rho+\delta},
+\label{eq:beta}
+\end{equation}
+equals one exactly when $\delta=0$; $\beta<1$ indicates more amplitude than the correlation justifies and $\beta>1$ excess shrinkage. The optimum is not restricted to linear rescalings: the squared-error-optimal forecast given any information set $\mathcal I$, $\hat y=\mathbb E[y\mid\mathcal I]$, satisfies $\operatorname{Cov}(\hat y,y)=\operatorname{Var}(\hat y)$, and therefore has $\beta=1$ and $\alpha=\rho^2$. Three consequences follow. First, variance collapse is the expected behaviour of a squared-error-optimal forecast when correlation is low: if $\rho<1/\sqrt{2}\approx 0.71$, the optimal forecast retains less than half of the observed variance. Second, $\alpha$ and $\rho^2$ together separate two situations that a skill score conflates: $\delta>0$ (more amplitude than the correlation justifies) and $\delta<0$ (excess shrinkage). Third, as predictability decays with lead time and $\rho\to 0$, the optimal forecast converges to the mean and $\alpha\to 0$; a low $\alpha$ at a long horizon is thus the signature of convergence to climatology. In that regime the skill against climatology of a recalibrated forecast is approximately $1-\sqrt{1-\rho^2}$, which is small for small $\rho$, whereas the skill against persistence can remain large.
+
+The residual term $(1-\rho^2)\sigma_y^2$ is called irreducible in some presentations; here it is only irreducible given the information in the forecast, and we refer to it as the residual term.
+
+\subsection{Interpretive template, flags, and auxiliary summary}
+Table~\ref{tab:interpretive} crosses the sign of persistence-relative skill with variance retention. In the light of Eq.~\eqref{eq:alpha_identity}, the upper-right cell (positive skill, collapsed variance) is the expected outcome of squared-error training under low predictability rather than a defect of a particular model; the diagnostic question is whether the skill reflects predictive information or convergence to climatology, which the skill against climatology answers.
+
+\begin{table}[ht]
+\centering
+\caption{Interpretive template for the joint reading of persistence-relative skill and variance retention. The template is a diagnostic aid, not a decision rule. A squared-error-optimal forecast attains $\alpha\geq 0.8$ only if $\rho\gtrsim 0.89$.}
+\label{tab:interpretive}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.5cm}}
+\hline
+ & $0.8 \leq \alpha(h) \leq 1.2$ (retained) & $\alpha(h) < 0.5$ (collapsed) \\
+\hline
+Skill$(h) > 0$ & \textbf{Skilful with retained amplitude.} Requires high correlation if the forecast is close to squared-error optimal. & \textbf{Skilful but smoothed.} RMSE is reduced while day-to-day amplitude is lost. Check skill against climatology: near zero indicates convergence to the mean. \\[6pt]
+Skill$(h) \leq 0$ & \textbf{Amplitude without accuracy.} Variability is reproduced but not aligned with the observations (conditional bias $\delta>0$). & \textbf{Smoothed and inaccurate.} No evident operational value under these diagnostics. \\
+\hline
+\end{tabular}
+\end{table}
+
+For horizon-wise reporting we use four flags: \texttt{collapse} when $\alpha<0.5$; \texttt{inflation} when $\alpha>1.5$; \texttt{near\_ideal} when $\mathrm{Skill}>0$ and $0.8\leq\alpha\leq 1.2$; and \texttt{low\_sample} when a cell has fewer than 30 verification pairs. The thresholds are diagnostic conventions, not loss-derived boundaries; Section~\ref{sec:robustness} checks their influence. We also report the descriptive product $\mathrm{Skill}_{VP}(h)=\mathrm{Skill}(h)\cdot\alpha(h)$. Because a squared-error-optimal forecast has $\alpha=\rho^2$, $\mathrm{Skill}_{VP}$ penalises optimal behaviour at low correlation; it is retained only as a compact summary and not as a score to be maximised \cite{diebold1995}.
 
 \section{Case Study and Experimental Setting}
 
-The case study uses daily PM$_{10}$ observations from 17 monitoring stations in the Spanish MITECO national air-quality network. The station set is intentionally heterogeneous in site type (industrial, traffic, urban/background, residential, and rural/remote), spans multiple autonomous communities (including the Comunitat Valenciana, Catalunya, Arag\'on, and Castilla-La Mancha), and covers the 2017--2024 period, with observational coverage ranging from 80.4\% to 98.5\%.
+\subsection{Data}
+The case study uses daily PM$_{10}$ observations from 17 monitoring stations of the Spanish MITECO national air-quality network, 2017--2024. The station set is heterogeneous in site type (industrial, traffic, urban/background, residential, and rural/remote), spans four autonomous communities (Comunitat Valenciana, Catalunya, Arag\'on, and Castilla-La Mancha), and has observational coverage between 80.4\% and 98.5\% (Supplementary Table~S2). Each series is reindexed to a complete daily calendar; no interpolation or imputation is applied, and dates with a missing target or missing lagged predictors are excluded. Meteorological covariates are deliberately excluded: the study uses a lags-only design to isolate the autoregressive signal, so that any positive skill must come from the series itself.
 
-Three stations are described in detail as representative examples of the three environmental types.
-
+\subsection{Forecasting models}
+\label{sec:models}
+Five model families are used as diagnostic contrasts, not as a leaderboard of optimised systems.
 \begin{itemize}
-  \item \textbf{Elx-Agroalimentari} (ES0446A): suburban/industrial station; 44\,m a.s.l.; 2,350 observed daily values (80.4\% coverage, 2017--2024).
-  \item \textbf{Valencia-Vivers} (ES1619A): urban/residential station; 11\,m a.s.l.; 2,679 observed daily values (91.7\% coverage, 2017--2024).
-  \item \textbf{Zarra-EMEP} (ES0012R): rural remote EMEP station; 855\,m a.s.l.; 2,804 observed daily values (96.0\% coverage, 2017--2024).
+  \item \textbf{HGB direct} and \textbf{Ridge direct}: one direct model per horizon with lags 0--6 of PM$_{10}$ as predictors. HGB is a histogram gradient-boosting regressor (100 iterations, learning rate 0.05, at most 15 leaves, random seed 42); Ridge uses penalty 1.0 on standardised predictors, with the scaler fitted on the training window only.
+  \item \textbf{SARIMA}$(1,0,1)(1,0,1)_7$, refitted at every 14th origin because of its computational cost.
+  \item \textbf{Seasonal naive}: $\hat y_h=y_{h-7}$, the value observed one week before the target. At $h=7$ it coincides with persistence.
+  \item \textbf{STL+Ridge}: a robust STL decomposition with period 7 is fitted at each origin; a direct Ridge model (penalty 1.0, seven lags) forecasts the deseasonalised series, and the seasonal component of one week before the target is added back. An earlier implementation added the raw observation of one week before the target instead of its seasonal component, which counted the series level twice; all STL+Ridge results reported here use the corrected implementation, regenerated from the raw series.
 \end{itemize}
 
-Forecasts use PM$_{10}$ history alone. The origin $t$ is an observed day and the target is $t+h$ for $h=1,\ldots,7$ calendar days. The analysis treats the daily aggregate on the origin date as available when the forecast is formed. Publication and revision times are unavailable in the recovered data, so this is a retrospective assessment under that availability convention.
+\subsection{Evaluation protocol}
+Forecasts are evaluated with a rolling origin over 2020--2024 \cite{tashman2000,bergmeir2018}. At each daily origin, every model is trained on an expanding window containing all observations up to the origin (with at least 365 training rows) and forecasts horizons $h=1,\ldots,7$. Persistence and climatology are computed at the same origins from the same information. The daily aggregate of the origin day is treated as available when the forecast is issued; publication delays and later revisions of the observations are not modelled, so the evaluation is retrospective under that availability convention. Each station--model--horizon combination forms a cell (17 stations $\times$ 5 models $\times$ 7 horizons $=$ 595 cells). For HGB, Ridge, seasonal naive, and STL+Ridge the median cell size is 1469 verification pairs (range 1118--1731). SARIMA cells are restricted to the dates at which persistence is also verified, giving a median of 106 pairs (range 81--125); its skill, significance, and exceedance statistics are all computed on this common sample.
 
-For HGB, Ridge and seasonal naive, candidate origins are all observed dates in 2020--2024. The series are placed on a complete daily calendar. A retained case must have the seven consecutive observations at lags 0--6 and a verifying observation at $t+h$. HGB and Ridge are refitted separately for each origin and horizon on an expanding history of at least 365 complete training examples whose verifying targets fall on or before the origin. Ridge uses a train-fitted standardisation followed by an $L_2$ penalty with coefficient 1. HGB uses 100 boosting iterations, learning rate 0.05, a maximum of 15 leaves and seed 42. Persistence is $y_t$ at all horizons, and seasonal naive uses $y_{t+h-7}$. Missing targets and predictor values are omitted.
+\subsection{Statistical inference}
+Differences in squared error against persistence and against climatology are tested with the Diebold--Mariano statistic \cite{diebold1995} with the Harvey--Leybourne--Newbold small-sample correction \cite{harvey1997}: two-sided tests, a rectangular long-run variance with $h-1$ lags, and Student-$t$ reference with $n-1$ degrees of freedom. $p$-values are adjusted for multiple testing with the Benjamini--Hochberg procedure \cite{benjamini1995} within each station, at the 5\% level: 35 tests per station against persistence and 42 against each climatology, because persistence itself is also tested against it. Uncertainty in $\alpha$ is quantified with a stationary bootstrap \cite{politis1994} that preserves serial dependence in the forecast--observation pairs: 1000 resamples, mean block length $\max\{h,\mathrm{round}(n^{1/3})\}$ (between 5 and 12 days here), seed 42, and percentile 95\% intervals. A fixed mean block length of 30 days is used as a sensitivity check.
 
-The separate SARIMA evaluation fits $(1,0,1)(1,0,1)_7$ without a deterministic trend or enforced stationarity and invertibility. It uses an expanding series of at least 365 observed values through the origin. Candidate origins are every 14th observed date in the series, with retained forecasts spanning 2018--2024. Internal SARIMA lags count observations after missing days are omitted, and the $h$th recursive prediction is verified against $t+h$ in calendar days. Its native skill uses persistence matched on this schedule. The historical persistence series exported with the combined predictions starts in 2020, so DM against that reference uses the dates of overlap.
-
-The trailing climatology is the mean of at least 180 available observations in $(t-365,t]$, reconstructed from the frozen persistence rows. Origins start in 2021 to allow a full calendar year of prior records. Each model is compared with both references on its paired dates. The expanding mean of the same history provides a sensitivity check. A separate common-date analysis over 2020--2024 intersects station, origin, horizon and verification date across comparators and persistence. It uses the frozen intersection of the historical five-model evaluation.
-
-The historical STL+Ridge forecast added a full observation to the prediction of the deseasonalised component. Its results are retained in the implementation audit (\path{outputs/p4_existing_diagnostics/REPORT.md}). The eligible evaluation includes the remaining four comparators. Code locations for the evaluation parameters are given in the Supplementary Material.
-
-\section{Metrics and Diagnostic Categories}
-
-\subsection{Persistence-relative skill}
-The persistence-relative skill score at horizon $h$ is
-\begin{equation}
-\mathrm{Skill}(h) = 1 - \frac{\mathrm{RMSE}_{m}(h)}{\mathrm{RMSE}_{p}(h)}.
-\end{equation}
-Both RMSEs use the matched model--persistence cases for that cell. Positive skill indicates lower RMSE than persistence on those cases \cite{hyndman2006}.
-
-Persistence-relative skill is useful because it anchors interpretation to an operationally meaningful comparator rather than to a model-to-model ranking alone. It also supports horizon-wise reading: in multi-step settings, skill can vary substantially across lead times.
-
-At the same time, skill is a summary of pointwise error behaviour under a chosen loss. It does not, by itself, describe the trajectory shape of the point forecasts, and it does not indicate whether an apparent improvement is associated with reduced dynamic variability.
-
-\subsection{Variance retention, association and linear calibration}
-
-For a cell, let $f$ be the forecasts, $y$ the verifying observations, and $\sigma_f$ and $\sigma_y$ their standard deviations computed with divisor $n$. Define the variance ratio $\alpha$ and Pearson correlation $\rho$ over the paired cases. With positive observed and forecast variance,
-\begin{equation}
-\alpha=\frac{\sigma_f^2}{\sigma_y^2}=(\rho+\delta)^2,
-\qquad \delta=\frac{\sigma_f}{\sigma_y}-\rho,
-\qquad \beta=\frac{\operatorname{Cov}(f,y)}{\operatorname{Var}(f)}
-             =\frac{\rho}{\sqrt{\alpha}} .
-\label{eq:alpha_rho}
-\end{equation}
-Here $\beta$ is the slope of the linear regression of observations on forecasts with an intercept. The identity follows by rearranging the conditional-bias term of the MSE decomposition \cite{murphy1988}:
-\begin{equation}
-\mathrm{MSE}=(\overline f-\overline y)^2
-            +\sigma_y^2\delta^2
-            +\sigma_y^2(1-\rho^2).
-\label{eq:murphy}
-\end{equation}
-The three terms describe mean bias, conditional bias in the linear decomposition, and lack of linear association. For the squared-error-optimal forecast $f=\mathbb E[y\mid\mathcal I]$ given information $\mathcal I$, $\operatorname{Cov}(f,y)=\operatorname{Var}(f)$. Consequently a nonconstant conditional mean has $\beta=1$ and $\alpha=\rho^2$. If the conditional mean is constant and $\sigma_y>0$, $\alpha=0$ and $\rho$ and $\beta$ are undefined.
-
-We use $\alpha<0.5$ as a descriptive flag and examine sensitivity to the threshold. In particular, even a correctly calibrated conditional mean falls below it if $\rho^2<0.5$. The auxiliary $\mathrm{Skill}_{VP}=\mathrm{Skill}\times\alpha$ is summarised as the median of cell-wise products. For the historical joint flag, positive skill and $0.8\leq\alpha\leq1.2$ are both required. In all plots, interquartile ranges describe spread across cells.
-
-\subsection{Paired tests and exceedance metrics}
-
-The Diebold--Mariano differential is squared error of the reference minus squared error of the comparator \cite{diebold1995}. The variance estimate sums the lag-zero covariance and twice the autocovariances through lag $h-1$, with lags counted in the sequence of paired origins. We use the bilateral Harvey--Leybourne--Newbold adjustment \cite{harvey1997} and Benjamini--Hochberg (BH) adjustment of finite $p$-values by station across the four comparators and seven horizons, separately for each reference \cite{benjamini1995}. Seasonal naive has 18 undefined tests against persistence on the original support. Interpretation of the sparse, irregular origin sequences is descriptive because the calibration of the tests under that spacing was unverified.
-
-An exceedance is a value strictly above a threshold. P75 and P90 are percentiles of the observed history recovered from the prediction tables using available dates through the origin. We also evaluate a fixed threshold of $50\,\mu\mathrm{g}\,\mathrm{m}^{-3}$. Recall is the fraction of observed events flagged, flag rate is the fraction of evaluation cases flagged and false alarm ratio (FAR) is the fraction of alarms that were false. FAR is defined only for cells issuing at least one alarm. Recall is defined only for cells with at least one observed event.
+\subsection{Exceedance diagnostics}
+Event detection is evaluated at three thresholds: the 75th and 90th percentiles of each station's observed series up to the forecast origin (P75, P90), and the fixed value of 50\,\textmu g\,m$^{-3}$, the daily limit value for PM$_{10}$ in EU air-quality legislation. An event occurs when the observation exceeds the threshold, and it is forecast when the point forecast exceeds it. We report recall, precision, and the false-alarm ratio (FAR, the fraction of forecast events that did not occur). Precision and FAR are defined only for cells that issue at least one warning, and recall only for cells with at least one observed event; means over cells therefore refer to model-specific subsets of cells, and FAR should not be confused with the false-alarm rate over observed non-events. These are compact operational checks, not a full event-classification benchmark.
 
 \section{Reproducible Workflow}
 
-We use 476 station--model--horizon cells (17 stations $\times$ four comparators $\times$ seven horizons) and preserve the original forecast records. Model exclusions, BH recalculation, common-support estimates, the climatology sensitivity and the association diagnostics are traceable through \path{outputs/p4_phase1/} and its provenance manifest. Historical row-bootstrap intervals are archived separately from the reported estimates because the resampling did not preserve temporal dependence \cite{sandve2013}.
+The row-level predictions of the original evaluation (895{,}737 rows) are archived as a versioned release asset, and every quantity in this paper is recomputed from them by versioned scripts, with the corrected STL+Ridge forecasts regenerated from the public raw series. The scripts produce a unified table of 595 cells with skill against both references, $\alpha$ and its bootstrap interval, $\rho$, $\delta$, the Murphy components, Diebold--Mariano results, and exceedance statistics, as well as all figures and Table~\ref{tab:five_model_diagnostic_summary}. Every output is registered with its SHA-256 checksum in a provenance manifest \cite{sandve2013}. Implementation anchors for each model and test are listed in Supplementary Table~S3.
 
 \section{Results}
 
-\subsection{Four-comparator diagnostic summary}
-\label{sec:results_four_model_summary}
+\subsection{Model-family summary}
+\label{sec:results_five_model_summary}
 
-Across 17 stations and seven forecast horizons, direct HGB and Ridge achieve positive RMSE skill in all station--horizon cells. Both have variance ratios below 0.5 in 118/119 cells (99.2\%). The two exceptions occur at $h=1$: Huesca for HGB ($\alpha=0.544$) and Barcelona Vall d'Hebron for Ridge ($\alpha=0.502$). For SARIMA, the corresponding count is 110/119 (92.4\%), with a median skill of 0.208 on its own support. Seasonal naive has no collapsed cells and has slightly negative median skill.
+Table~\ref{tab:five_model_diagnostic_summary} summarises the 595 cells. HGB and Ridge have positive skill against persistence in all 119 cells, with medians of 0.205 and 0.219, and are significantly better than persistence in 111 and 117 cells. Both retain less than half of the observed variance in 118/119 cells; the only exceptions are at $h=1$ (Huesca for HGB, $\alpha=0.544$; Barcelona Vall d'Hebron for Ridge, $\alpha=0.502$). SARIMA, on its common-date sample, shows the same pattern (median skill 0.210; collapse in 113/119 cells). Seasonal naive retains the observed variance (median $\alpha=1.000$) but is on median slightly worse than persistence ($-0.026$). The corrected STL+Ridge lies in between: median $\alpha=0.410$ and median skill 0.109.
 
-\input{\PaperAAssetPath model_family_diagnostic_summary.tex}
+\input{model_family_diagnostic_summary.tex}
 
-Under the near-ideal convention ($\mathrm{Skill}>0$ and $0.8\leq\alpha\leq1.2$), the counts are 20/119 for seasonal naive and 0/119 each for HGB, Ridge and SARIMA (Table~\ref{tab:four_model_diagnostic_summary}).
+\subsection{Skill against persistence rises with horizon while skill against climatology vanishes}
 
-\subsection{Comparison with trailing climatology}
+Figure~\ref{fig:horizon_profiles} shows the central result. The median persistence-relative skill of HGB increases from 0.088 at $h=1$ to about 0.21 at $h=4$--7, and that of Ridge from 0.101 to 0.23--0.24. Over the same horizons their skill against the expanding climatological mean falls from 0.200 and 0.206 at $h=1$ to 0.003 and 0.030 at $h=4$, and to 0.001 and 0.014 at $h=7$. Variance retention falls in parallel, from 0.428 (HGB) and 0.418 (Ridge) at $h=1$ to 0.111 and 0.052 at $h=7$. The rising persistence-relative skill therefore does not reflect improving forecasts: it reflects persistence becoming worse than climatology (median skill of persistence against climatology $-0.28$ at $h\geq4$), while the models converge to the mean.
 
-Across the 68 cells per comparator at horizons four to seven days, median skill against the trailing mean is $-0.006$ for HGB, $0.019$ for Ridge and $0.011$ for SARIMA. On the same model-specific paired cases, the trailing mean itself has median persistence-relative skill of 0.221 for HGB and Ridge and 0.213 for SARIMA. The growing-window climatology gives median model skill of $-0.008$, 0.014 and 0.008, respectively. Relative to the trailing mean, BH-adjusted tests classify 4 HGB cells as better and 6 as worse, 10 Ridge cells as better, and 7 SARIMA cells as better. Ridge and SARIMA have zero significant degradations under this test. These estimates concern RMSE relative to the reference. Forecast amplitudes and calibration are examined below.
-
-\subsection{Sensitivity on dates shared with SARIMA}
-
-The common support contains 12,490 station--origin--horizon--target keys, with 81--125 pairs per station--horizon cell (median 106). This represents a median 65.2\% of the native SARIMA pairs and 7.1\% of pairs for each of the other comparators. On these dates, persistence-relative median skill is 0.193 for HGB, 0.212 for Ridge, 0.210 for SARIMA and $-0.041$ for seasonal naive, with corresponding median variance ratios of 0.181, 0.090, 0.068 and 1.021. At the four-model BH threshold, favourable DM counts on common support are 26/119 for HGB, 32/118 for Ridge, 31/119 for SARIMA and 0/102 for seasonal naive among defined tests. Figure~\ref{fig:reference_sensitivity} shows how the comparison changes by horizon and reference.
+Over $h\geq4$ (68 cells per model), HGB is better than climatology in 36 cells and worse in 32, and significantly better in 11 and significantly worse in 5. Ridge is better than climatology in 61 cells, significantly in 34, and never significantly worse. SARIMA is significantly better in 4 cells and worse in 1. Seasonal naive and STL+Ridge are worse than climatology in all 68 cells. The conclusion does not depend on the climatological reference. With a monthly climatology, the median skill of HGB at $h\geq4$ becomes negative. With the trailing 365-day mean, the median skill at $h\geq4$ is $-0.006$ for HGB, 0.011 for Ridge, and 0.009 for SARIMA; HGB is significantly better in 5 cells and worse in 7, Ridge better in 14 and SARIMA in 6, neither ever significantly worse. Persistence is worse than this reference in all 68 cells (median $-0.29$).
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{\PaperAAssetPath reference_sensitivity.pdf}
-  \caption{Median RMSE skill by horizon. The left panel uses the dates shared with SARIMA and compares all four models with persistence. The right panel uses the model-specific dates paired with the trailing climatology. Each plotted value summarises 17 station estimates.}
-  \label{fig:reference_sensitivity}
+  \includegraphics[width=\linewidth]{fig_v2_horizon_profiles.pdf}
+  \caption{Median over 17 stations, by forecast horizon, of RMSE skill against persistence (left), RMSE skill against the expanding climatological mean (centre), and variance retention $\alpha$ (right). Dashed lines mark the reference forecast (skill $=0$) and $\alpha=1$; the dotted line marks $\alpha=0.5$.}
+  \label{fig:horizon_profiles}
 \end{figure}
 
-\subsection{Horizon profiles and variance retention}
+\subsection{Variance retention relative to the squared-error optimum}
 
-Figures~\ref{fig:skill_profiles} and~\ref{fig:alpha_profiles} show medians and interquartile ranges across stations on the original supports.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{\PaperAAssetPath figure3_skill_profiles.pdf}
-  \caption{Persistence-relative RMSE skill by horizon on each model's original support. The lines show medians and bands show interquartile ranges of the 17 station values per horizon.}
-  \label{fig:skill_profiles}
-\end{figure}
+Across cells, $\alpha$ is strongly associated with $\rho^2$ for the direct models (Pearson correlation 0.971 for HGB and 0.970 for Ridge; Figure~\ref{fig:alpha_rho}), and the identity~\eqref{eq:alpha_identity} holds to machine precision (maximum absolute error below $10^{-15}$). The two models nevertheless differ in where they sit relative to the optimum $\alpha=\rho^2$. Ridge is close to it: the median ratio $\alpha/\rho^2$ at $h\geq4$ is 1.54, and its conditional-bias share of the MSE is 0.3\%. HGB retains about five times $\rho^2$ at $h\geq4$ (median ratio 4.9), with $\delta>0$ in 99\% of its cells and a conditional-bias share of 2.7\%: it carries more amplitude than its correlation justifies, and this extra amplitude is weakly related to the observations. The calibration slope of Eq.~\eqref{eq:beta} gives the same reading: its median is 0.84 for Ridge and 0.56 for HGB, and for HGB it falls from 0.88 at $h=1$ to 0.41 at $h=7$; for SARIMA it is 0.78. Variance collapse in these models is therefore primarily the consequence of low correlation, as Eq.~\eqref{eq:alpha_identity} predicts, not of excessive smoothing.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{\PaperAAssetPath figure4_alpha_profiles.pdf}
-  \caption{Variance ratio by horizon. Lines and bands show medians and interquartile ranges across 17 stations on the original supports. The grey region marks $\alpha<0.5$ and the green band marks $0.8\leq\alpha\leq1.2$.}
-  \label{fig:alpha_profiles}
-\end{figure}
-
-\subsection{Sensitivity to the \texorpdfstring{$\alpha$}{alpha} threshold}
-
-At thresholds 0.4, 0.5 and 0.6, the percentages of cells with $\alpha$ below threshold are 92.4\%, 99.2\% and 100\% for HGB, 89.9\%, 99.2\% and 100\% for Ridge, and 89.9\%, 92.4\% and 96.6\% for SARIMA. Seasonal naive has no collapsed cells at these three thresholds. Figure~\ref{fig:threshold_sensitivity} shows the full diagnostic range.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{\PaperAAssetPath figure_threshold_sensitivity.pdf}
-  \caption{Proportion of cells with variance ratio below each threshold, over 119 cells per comparator. Thresholds range from 0.2 to 0.8.}
-  \label{fig:threshold_sensitivity}
-\end{figure}
-
-\subsection{Diebold--Mariano comparisons against persistence}
-
-On the original DM supports, the adjusted tests show lower squared loss than persistence in 111/119 HGB cells, 117/119 Ridge cells, 43/119 SARIMA cells and 5/101 seasonal naive cells among defined tests. Higher squared loss is detected in 33/101 seasonal naive cells. Median Skill$_{VP}$ is 0.030 for HGB, 0.019 for Ridge, 0.018 for SARIMA and $-0.026$ for seasonal naive.
-
-\subsection{Exceedance behaviour}
-
-The P75 and P90 thresholds use observations available through each forecast origin. Recall is the share of observed events flagged, and flag rate is the share of verification cases flagged. At P75, mean recall is 26.875\% for HGB, 20.968\% for Ridge, 15.594\% for SARIMA, 32.622\% for seasonal naive and 40.026\% for persistence. At P90 the mean recall and flag rate, respectively, are 7.433\% and 2.131\% for HGB, 5.569\% and 1.379\% for Ridge, 6.858\% and 1.301\% for SARIMA, 16.361\% and 9.265\% for seasonal naive, and 23.819\% and 9.333\% for persistence (119 cells per metric and series). These are unweighted means of cell metrics on the respective verification supports.
-
-Complementary false alarm ratios (FAR, $1-\mathrm{precision}$) average across cells that issued at least one alarm. This denominator differs from that of the false alarm rate over observed non-events. SARIMA's P90 mean FAR is 46.714\% over 63/119 cells with defined precision. The other 56 issued no alarms. The P90 FAR denominators are 115/119 for HGB, 91/119 for Ridge and 119/119 each for seasonal naive and persistence. At P75 they are 100/119 for SARIMA and 119/119 for each other series. The resulting conditional means can describe different subsets of cells.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{\PaperAAssetPath figure_exceedance_recall.pdf}
-  \caption{Unweighted mean recall and flag rate for P75 and P90 exceedances over 119 station--horizon cells per series and threshold. Percentiles use training history through each origin. SARIMA uses sparse origins. The plotted means describe the respective verification supports.}
-  \label{fig:exceedance_recall}
-\end{figure}
-
-At the fixed threshold of $50\,\mu\mathrm{g}\,\mathrm{m}^{-3}$, median recall is zero for HGB, Ridge and SARIMA, over 119, 119 and 110 cells with observed events, respectively. Their median flag rates are also zero. The corresponding summed counts are 26 hits in 3,045 observed exceedance cases, 51 in 3,045, and 7 in 313. These counts sum station--horizon verification cases, so the same calendar event can contribute to multiple horizons.
-
-\subsection{Association, calibration and MSE}
-
-
-On the original supports, median $\rho^2$ is 0.043 for HGB, 0.062 for Ridge and 0.056 for SARIMA. Their median calibration slopes $\beta$ are 0.56, 0.84 and 0.72. HGB's median slope decreases from 0.88 at one day to 0.41 at seven days. Its median conditional-bias contribution is 2.7\% of MSE, compared with 0.3\% for Ridge and 1.1\% for SARIMA. The remaining major term for all three is lack of linear association. Figure~\ref{fig:alpha_rho} places the forecast variance ratio alongside $\rho^2$. Across the four comparators, 473/476 cells have $\rho^2<0.5$. The three exceptions are SARIMA cells at one day.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.81\linewidth]{\PaperAAssetPath alpha_rho2_four_models.pdf}
-  \caption{Variance ratio and squared forecast--observation correlation on the original supports. Each point is a station--horizon cell. The dashed line marks $\alpha=\rho^2$, which holds for a nonconstant conditional mean when the calibration slope is one.}
+  \includegraphics[width=\linewidth]{fig_v2_alpha_vs_rho2.pdf}
+  \caption{Variance retention $\alpha$ against squared correlation $\rho^2$ for each station--horizon cell (log--log axes). The dashed line is $\alpha=\rho^2$, the squared-error optimum for a given correlation; points above it have $\delta>0$. Panel titles give the Pearson correlation between $\alpha$ and $\rho^2$.}
   \label{fig:alpha_rho}
 \end{figure}
 
+\subsection{Skill--retention space}
+
+Figure~\ref{fig:skill_alpha_space} places the model families in the skill--retention plane. HGB, Ridge, and SARIMA occupy the skilful-but-collapsed region; seasonal naive sits at $\alpha\approx1$ with skill slightly below zero; the corrected STL+Ridge lies between the two groups. No model attains the upper-right region, consistent with the correlations observed: for an optimal forecast, $\alpha\geq0.8$ would require $\rho\gtrsim0.89$, whereas the median $\rho$ of the direct models is 0.208 (HGB) and 0.248 (Ridge) across all horizons. Seasonal naive meets the near-ideal flag in 20/119 cells and SARIMA in one; no other model meets it.
+
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{\PaperAAssetPath figure_murphy_decomposition.pdf}
-  \caption{Murphy decomposition for the four comparators and persistence. The left panel gives medians of cell-wise component shares across 119 cells per series. Separate medians need not sum to 100\%. The right panel gives median MSE over the respective samples.}
+  \includegraphics[width=0.75\linewidth]{fig_v2_skill_alpha_space.pdf}
+  \caption{Skill--retention diagnostic space. Markers show the median over the 119 station--horizon cells of each model, and bars the interquartile ranges. The shaded region marks collapsed variance ($\alpha<0.5$).}
+  \label{fig:skill_alpha_space}
+\end{figure}
+
+\subsection{Controls: SARIMA, seasonal naive, and STL+Ridge}
+
+SARIMA shows that the pattern is not specific to machine learning: on its common-date sample it has a median skill of 0.210 against persistence, a median $\alpha$ of 0.068, and collapse in 113/119 cells. Its smaller sample reduces power, and it is significantly better than persistence in 43 cells. Seasonal naive confirms that retaining amplitude does not, by itself, produce accuracy: its forecasts have the right variance but low correlation with the target, and it is significantly worse than persistence in 34 cells. The corrected STL+Ridge model retains more variance than the direct models (median $\alpha=0.410$; collapse in 83/119 cells) and is better than persistence in 96/119 cells (significantly in 70; significantly worse in 14), but it is worse than climatology in every cell from $h=4$ (median skill $-0.094$). Its retained variance comes mainly from the deterministic weekly component, which raises $\alpha$ without raising $\rho$ (median $\alpha/\rho^2$ of 30 at $h\geq4$).
+
+\subsection{Robustness of the collapse diagnosis}
+\label{sec:robustness}
+
+The collapse counts are robust to sampling uncertainty and to the threshold. With stationary-bootstrap intervals, the entire 95\% interval of $\alpha$ lies below 0.5 in 108/119 HGB cells, 114/119 Ridge cells, and 104/119 SARIMA cells; the bootstrap intervals are of similar width to independent-resampling intervals (median width ratio between 0.92 and 1.18 across models), and a 30-day block length changes the counts by at most one cell. Moving the threshold from $\alpha<0.3$ to $\alpha<0.7$ changes the collapse rate of the direct models from 87.4\% to 100\% (Figure~\ref{fig:threshold_sensitivity}). The threshold $\alpha=0.5$ is therefore not driving the qualitative conclusion.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{fig_v2_threshold_sensitivity.pdf}
+  \caption{Share of collapsed cells as a function of the $\alpha$ threshold, by model.}
+  \label{fig:threshold_sensitivity}
+\end{figure}
+
+\subsection{Diebold--Mariano significance against persistence}
+
+The gains of the direct models over persistence are not sampling noise: HGB and Ridge are significantly better in 111/119 and 117/119 cells and never significantly worse. These counts depend on the composition of the Benjamini--Hochberg family. Restricting all models to the SARIMA common dates, where each cell has about 106 pairs, reduces them to 25 (HGB), 31 (Ridge), and 29 (SARIMA) cells; with the earlier, uncorrected STL+Ridge in the same family the corresponding counts were 33, 42, and 40. The direction of the result is unchanged in all cases: significant gains over persistence coexist with retention of less than half of the observed variance.
+
+\subsection{Operational consequence: exceedance behaviour}
+
+The operational cost of convergence to the mean is visible in event detection (Figure~\ref{fig:exceedance_recall}). For P75 events (mean base rate 21.8\%), mean recall is 24.6\% for HGB, 18.6\% for Ridge, and 12.8\% for SARIMA, against 38.4\% for persistence, 31.1\% for seasonal naive, and 27.7\% for STL+Ridge. From $h=3$ onwards, mean P75 recall falls to 18.2\% (HGB), 11.4\% (Ridge), and 4.4\% (SARIMA), and mean P90 recall to 1.8\%, 1.1\%, and 0.4\%. At the 50\,\textmu g\,m$^{-3}$ limit value (mean base rate 1.7\%), HGB detects 0.7\% of exceedances, Ridge 1.7\%, and SARIMA 2.2\%, against 7.7\% for persistence. The smoothed models have higher P75 precision (40.1\%--45.0\%) than persistence (38.7\%) because they issue few warnings, not because they anticipate episodes. These precision means cover only cells with at least one warning: all 119 cells for HGB and Ridge but 80 for SARIMA at P75, and at the limit value only 19 (HGB), 41 (Ridge), and 10 (SARIMA) of 119 cells issue any warning.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_v2_exceedance_recall.pdf}
+  \caption{Mean exceedance recall over stations by forecast horizon, for the 50\,\textmu g\,m$^{-3}$ limit value and the 75th and 90th percentiles of each station's training history. Panel titles give the mean base rate.}
+  \label{fig:exceedance_recall}
+\end{figure}
+
+\subsection{Murphy decomposition}
+
+The decomposition in Eq.~\eqref{eq:murphy} attributes almost all of the MSE of the smoothed models to the residual term: its median share is 96.7\% for HGB, 98.7\% for Ridge, and 98.1\% for SARIMA, with unconditional bias below 1\% (Figure~\ref{fig:murphy_decomposition}). Their error is limited by correlation, not by amplitude miscalibration. The variance-preserving models show the opposite profile: the conditional-bias share is 41.8\% for seasonal naive and 19.8\% for STL+Ridge. Retaining amplitude that is weakly correlated with the observations is penalised twice under squared error, once for the missed variability and once for the misplaced one, the same mechanism known as the double penalty in the verification of high-resolution forecasts \cite{mass2002,gilleland2009}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{fig_v2_murphy_shares.pdf}
+  \caption{Median share of the MSE attributable to unconditional bias, conditional bias, and the residual term $(1-\rho^2)\sigma_y^2$, by model.}
   \label{fig:murphy_decomposition}
 \end{figure}
 
-\subsection{Cross-station consistency and station heterogeneity}
+\subsection{Cross-station consistency}
 \label{E3}
 
-The station set is heterogeneous, including urban traffic, urban/background, suburban industrial, rural remote/background, and EMEP sites. Figure~\ref{fig:station_map_ml_only} shows the geographic distribution and confirms that variance collapse in direct ML is nearly ubiquitous across station types.
+The station set includes urban traffic, urban/background, suburban industrial, rural remote/background, and EMEP sites. Variance collapse of the direct models is nearly ubiquitous across station types (Figure~\ref{fig:station_map_ml_only}).
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{\PaperAAssetPath station_map_ml_only_collapse_rate.pdf}
-  \caption{Geographic distribution of the 17 MITECO stations. Marker colour denotes station type. Marker size denotes the ML-only collapse rate, computed over 14 model-horizon cells per station (2 direct ML models x 7 horizons). Fifteen stations show 14/14 collapsed ML cells; Huesca and Barcelona Vall d'Hebron show 13/14 due to one non-collapsed h=1 cell each.}
+  \includegraphics[width=\linewidth]{station_map_ml_only_collapse_rate.pdf}
+  \caption{Geographic distribution of the 17 MITECO stations. Marker colour denotes station type. Marker size denotes the collapse rate of the direct ML models over 14 model--horizon cells per station (2 models $\times$ 7 horizons). Fifteen stations show 14/14 collapsed cells; Huesca and Barcelona Vall d'Hebron show 13/14, with one non-collapsed $h=1$ cell each.}
   \label{fig:station_map_ml_only}
 \end{figure}
 
-
-\FloatBarrier
 \section{Discussion}
 
-\subsection{What persistence-relative skill establishes}
+\subsection{Persistence-relative skill can certify convergence to climatology}
+The main finding is not that the direct models are poor forecasts. At $h=1$ they are clearly better than both persistence and climatology. The finding is that, from $h\approx4$, a persistence-relative skill of about 0.2, significant in most cells, coexists with skill against climatology near zero (HGB) or around 0.02 (Ridge) and with a forecast variance of about 6\% (Ridge) to 12\% (HGB) of the observed one (medians over $h\geq4$). Read alone, the persistence-relative score would suggest the opposite of what is happening: it rises with horizon precisely as predictive information disappears, because the reference deteriorates faster than the forecast. Variance retention makes this visible on the forecast itself, without requiring a second reference, and the skill against climatology confirms it.
 
-At four to seven days, the trailing mean's improvement over persistence was similar in scale to the model gains. On those paired cases, HGB has a negative median gain against the mean, while Ridge and SARIMA retain small positive median gains. The observed margins characterise the chosen reference, data and calendar. They also show why a positive persistence-relative score can be a weak criterion for distinguishing a smoothed point forecast from a historical mean \cite{murphy1992}.
+\subsection{Variance collapse is expected under squared error; what \texorpdfstring{$\alpha$}{alpha} adds}
+Equation~\eqref{eq:alpha_identity} shows that a forecast trained to minimise squared error should retain approximately $\rho^2$ of the observed variance. Collapse at long horizons is therefore the correct response to low predictability, and the diagnostic should not be read as a recommendation to inflate forecast variance; doing so without raising correlation increases the MSE through the conditional-bias term, as STL+Ridge and seasonal naive illustrate. What $\alpha$ adds is interpretive. Compared with the correlation alone, it describes the amplitude that users will actually see in the forecast trajectory; compared with $\rho^2$, it locates the forecast relative to the squared-error optimum (Ridge close to it, HGB well above it). The same quantities appear, as standard-deviation ratios, in the variability term of the Kling--Gupta efficiency \cite{gupta2009} and in the Taylor diagram \cite{taylor2001}; the contribution here is not a new statistic but its use, together with a climatological reference, to qualify persistence-relative skill in multi-horizon verification. This is consistent with the distinction between forecast quality and forecast value \cite{murphy1993}: an MSE-optimal forecast can be of high quality in the squared-error sense and of little value for episode warning.
 
-Low variance retention can be a consequence of forecasting a conditional mean in a setting where the available predictors explain little variation. The proximity of Ridge's median slope to one and its small median conditional-bias term are consistent with that interpretation in this evaluation. HGB retains more variance than Ridge even though its median squared correlation is smaller. Its lower slopes at long horizons indicate excess amplitude relative to its linear association with the observations. These observations concern sample moments and linear calibration, and they provide no test of whether any fitted model attains the optimal conditional mean.
+\subsection{The pattern is not specific to machine learning}
+SARIMA, a classical linear model, reproduces the same signature (collapse in 113/119 cells, skill against climatology near zero from $h=4$). The pattern follows from the loss function and from the predictability of daily PM$_{10}$ in a lags-only setting, not from a particular architecture.
 
-\subsection{Relation to other verification diagnostics}
+\subsection{Variance preservation is not sufficient}
+Seasonal naive and the corrected STL+Ridge retain more variance than the direct models but are worse than climatology in every cell from $h=4$. Their extra variance comes from the weekly component, which is real but explains little of the day-to-day variability of PM$_{10}$; their median calibration slopes, 0.16 and 0.21, show amplitude far in excess of what their correlation supports. In the earlier, uncorrected STL+Ridge implementation, a level double-count produced an apparent combination of inflated variance and very high exceedance recall; with the correction, its recall is close to that of the other models. Preserving amplitude matters for episode-sensitive use only if the retained variability is correlated with the observations.
 
-Taylor diagrams combine correlation, centred error and a scale ratio \cite{taylor2001}. The original Kling--Gupta efficiency uses a standard-deviation ratio, correlation and a mean ratio \cite{gupta2009}. Here $\alpha$ is the square of the standard-deviation ratio, and the persistence and climatology comparisons are shown explicitly by horizon. Murphy's distinction among aspects of forecast goodness motivates reporting measured quality and event behaviour together \cite{murphy1993}. An event shifted in time can produce both a miss and a false alarm, analogous to the double penalty documented for spatial displacement \cite{gilleland2009}. The present evaluation uses exact target dates, so the exceedance metrics reflect both timing and amplitude errors. Their separate contributions were not estimated.
+\subsection{Implications for operational PM\texorpdfstring{$_{10}$}{10} forecasting}
+For users who need episode warnings, the relevant question at long horizons is whether the forecast carries information beyond climatology, and persistence-relative skill does not answer it. Exceedance recall at the 50\,\textmu g\,m$^{-3}$ limit value was below that of persistence for all smoothed models, even though they were better than persistence in RMSE. Probabilistic forecasts or event-specific models, rather than variance inflation of point forecasts, are the natural route to episode warning when correlation is low.
+
+\section{Implications for Forecast Evaluation Practice}
+We suggest the following minimum reporting set for deterministic air-quality forecasts: (i) skill against persistence and against a climatological reference computed from the same training information, by horizon; (ii) variance retention $\alpha$ together with $\rho$ (or $\rho^2$) and the calibration slope $\beta$, so that shrinkage can be compared with the squared-error optimum; (iii) the temporal validation design and the train-only preprocessing boundaries; (iv) significance tests that account for serial dependence and multiple comparisons, with the test family stated; and (v) when the forecasts are intended for episode warning, exceedance recall and false-alarm ratio at operationally relevant thresholds.
 
 \section{Limitations}
 
-The evidence covers daily observations at 17 Spanish monitoring stations and forecasts based only on PM$_{10}$ history. The station set is heterogeneous, and the results describe this evaluation rather than fixed physical limits on predictability. Availability of the origin-day aggregate is assumed, and the climatology is built from the recovered observation dates. The short shared calendar is conditional on the origins available to SARIMA and retains only a small fraction of the other models' verification cases. SARIMA also counts observations internally across gaps. The DM adjustment does not establish calibration for the irregularly spaced loss differentials. Reported IQRs describe cell variability. Dependence-aware uncertainty intervals and decision-specific warning value were outside this evaluation.
+The evidence covers 17 MITECO stations at the daily scale; transfer to other pollutants, temporal resolutions, or networks is not assessed. The models are diagnostic contrasts in a lags-only design, not optimised forecasting systems; covariate-rich and probabilistic forecasters may behave differently. SARIMA was refitted only every 14 origins, so its comparison rests on about 106 pairs per cell and has lower statistical power. The number of significant Diebold--Mariano results depends on the composition of the multiple-testing family. The seasonal naive and STL+Ridge models index the weekly lag by observation rather than by calendar date, so missing days (median 5.0\% per station, maximum 19.6\%) can shift their weekly phase. The thresholds $\alpha=0.5$ and $0.8\leq\alpha\leq1.2$ are conventions; their influence is assessed but they are not derived from a loss function. The daily aggregate of the origin day is assumed to be available at forecast time. Exceedance diagnostics are compact operational checks, not a full event-classification benchmark. $\mathrm{Skill}_{VP}$ is a descriptive summary, not a proposed verification score.
 
 \section{Conclusion}
 
-At four to seven days, persistence-relative RMSE gains coexist with small median gains or losses against a trailing climatology. The variance ratio shows how strongly the forecast amplitudes shrink. Correlation and the calibration slope qualify whether retained amplitude is commensurate with observed association. We therefore recommend reporting persistence and climatology skill on explicit forecast supports alongside variance retention, correlation and the event recall and alarm frequency relevant to the intended use.
+Persistence-relative RMSE skill can certify daily PM$_{10}$ forecasts that have converged to climatology. In 17 stations and seven horizons, HGB, Ridge, and SARIMA forecasts beat persistence in most cells, yet from $h=4$ their skill against an expanding climatological mean is close to zero and they retain less than half of the observed variance in nearly every cell. The identity $\alpha=(\rho+\delta)^2$ explains why: under squared error and low correlation, shrinkage towards the mean is optimal, and the rising persistence-relative skill reflects the deterioration of persistence rather than gains in predictive information. Variance-preserving alternatives do not resolve this, because their extra variance is weakly correlated with the observations. Reporting skill against climatology and variance retention relative to $\rho^2$ alongside persistence-relative skill makes the distinction between predictive information and convergence to the mean explicit.
 
 \section*{CRediT author statement}
-\textbf{Federico Garc\'ia Crespi:} Conceptualisation, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualisation, Writing -- original draft, Writing -- review \& editing. \textbf{Julio Alberto Ramos Mart\'inez:} Conceptualisation, Supervision, Writing -- review \& editing.
+\textbf{Federico Garc\'ia Crespi:} Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing. \textbf{Julio Alberto Ramos Mart\'inez:} Conceptualization, Supervision, Writing -- review \& editing.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
-\section*{Software and Data Availability}
-Raw daily PM$_{10}$ observations are publicly available from the \href{https://www.miteco.gob.es/}{Spanish MITECO network}. The original aggregates and provenance hashes are archived in the \href{https://github.com/fedeg-umh-es/varret-pm10-paper}{Paper A repository} under \path{evidence/paper_a/}.
+\section*{Software and data availability}
+% PENDIENTE (Fase 3.4): add the tag paper-a-row-level-evidence-v2 once the release is published.
+\begin{itemize}
+  \item \textbf{Software:} \texttt{varret-pm10-paper}, the analysis code and evidence package of this study. Developer: Federico Garc\'ia Crespi (Universidad Miguel Hern\'andez; \texttt{fedeg@umh.es}). First available: 2026. Hardware: a standard desktop or laptop computer. Software required: Python~3 with pandas, NumPy, SciPy, scikit-learn, statsmodels, and Matplotlib (versions pinned in \url{requirements-reproduction.txt}; tested with Python~3.13); a \LaTeX{} distribution to build the manuscript. Program language: Python. Size: about 450\,MB (repository including evidence tables and figures). Availability: \url{https://github.com/fedeg-umh-es/varret-pm10-paper}, MIT licence, free of charge. Supplementary Table~S3 lists the file that implements each modelling and verification choice.
+  \item \textbf{Input data:} daily PM$_{10}$ observations of the MITECO Spanish national air-quality network (\url{https://www.miteco.gob.es/}), public and free of charge, distributed as yearly compressed files; the repository script \url{scripts/fetch_miteco_daily_pm10.py} downloads them and records their SHA-256 checksums.
+  \item \textbf{Derived data:} the row-level predictions of the original evaluation (895{,}737 rows; 17 stations, 5 model families, 7 horizons; CSV, 77\,MB) are a versioned release asset of the repository (tag \url{paper-a-row-level-evidence-v1}). They support independent recomputation of every quantity in this paper except those of STL+Ridge, whose corrected predictions (CSV, 17\,MB) are regenerated deterministically from the raw series by the repository scripts, with their checksum recorded in \url{evidence/paper_a/row_level/stl_ridge_direct_v2_manifest.md}. SARIMA statistics are computed on the dates shared with the persistence baseline in the same release. The 595-cell diagnostic tables and all figures are version-controlled under \texttt{evidence/paper\_a/}, with checksums and provenance in \url{evidence/paper_a/manifests/provenance_manifest.csv}.
+\end{itemize}
 
-The \href{https://github.com/fedeg-umh-es/varret-pm10-paper/releases/tag/paper-a-row-level-evidence-v1}{historical GitHub release} contains 895{,}737 prediction rows for five comparators (595 station--model--horizon cells) plus persistence. Its SHA-256 is recorded in the prediction manifest. The current view covers 476 comparator cells, 1{,}785 exceedance records across three thresholds, and 595 Murphy cells including persistence. The historical row-level file supports independent recomputation of RMSE skill for 357 of the 476 current cells. The 119 SARIMA skill values use persistence matched to SARIMA's 2018--2024 origins in the original evaluation, whereas the exported persistence series covers 2020--2024. The Supplementary Material contains the PRISMA reporting audit, monitoring-station table and code locations. The post-evaluation software is written in Python. Its regenerated figures and tables are described by the manifest at \path{outputs/p4_phase1/provenance_manifest.json} in the author-review revision.
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
-\section*{Acknowledgments}
-A generative AI assistant was used to assist with post-evaluation verification, preparation of the revised figures, and drafting and editing this revision. The revised manuscript is pending author review.
-This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
-
-\section*{Supplementary Material}
-\input{\PaperAAssetPath supplementary_material_ems.tex}
-\FloatBarrier
+% Wording approved by the corresponding author on 2026-12-15.
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic) to assist with analysis code, language editing, and LaTeX and reference formatting. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 \bibliographystyle{elsarticle-num-names}
 \bibliography{references}
+
+\clearpage
+\section*{Supplementary Material}
+\input{supplementary_material_ems.tex}
 
 \end{document}

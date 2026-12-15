@@ -1,0 +1,298 @@
+{
+  "source": "v1+override(stl_ridge_direct;sha256=825026255490)",
+  "min_history_days_at_first_origin_by_dataset": {
+    "e1_rr_08019004_10_M": 365,
+    "e1_rr_08019028_10_M": 365,
+    "e1_rr_08019043_10_M": 365,
+    "e1_rr_08019045_10_M": 365,
+    "e1_rr_08019052_10_M": 365,
+    "e1_rr_08019054_10_M": 365,
+    "e1_rr_08263007_10_M": 365,
+    "e1_rr_22125001_10_M": 365,
+    "e1_rr_43004005_10_M": 365,
+    "e1_rr_43004006_10_M": 365,
+    "e1_rr_44013007_10_M": 365,
+    "e1_rr_44216001_10_M": 365,
+    "e1_rr_45153999_10_M": 365,
+    "e1_rr_50008001_10_M": 365,
+    "e1_rr_daily": 365,
+    "e1_rr_valencia_vivers": 365,
+    "e1_rr_zarra_emep": 365
+  },
+  "median_skill_clim_by_horizon": {
+    "clim_mean|hgb_direct": {
+      "1": 0.2004,
+      "2": 0.0592,
+      "3": 0.022,
+      "4": 0.0029,
+      "5": -0.002,
+      "6": -0.0,
+      "7": 0.0005
+    },
+    "clim_mean|persistence": {
+      "1": 0.1188,
+      "2": -0.11,
+      "3": -0.2137,
+      "4": -0.2711,
+      "5": -0.2894,
+      "6": -0.2751,
+      "7": -0.288
+    },
+    "clim_mean|ridge_direct": {
+      "1": 0.2063,
+      "2": 0.0751,
+      "3": 0.0395,
+      "4": 0.0295,
+      "5": 0.0201,
+      "6": 0.0177,
+      "7": 0.0136
+    },
+    "clim_mean|sarima": {
+      "1": 0.2038,
+      "2": 0.0597,
+      "3": 0.0439,
+      "4": 0.0216,
+      "5": 0.0112,
+      "6": 0.0095,
+      "7": 0.0073
+    },
+    "clim_mean|seasonal_naive": {
+      "1": -0.2845,
+      "2": -0.2872,
+      "3": -0.2891,
+      "4": -0.2897,
+      "5": -0.2913,
+      "6": -0.2835,
+      "7": -0.288
+    },
+    "clim_mean|stl_ridge_direct": {
+      "1": -0.0334,
+      "2": -0.1015,
+      "3": -0.1139,
+      "4": -0.0966,
+      "5": -0.0876,
+      "6": -0.0901,
+      "7": -0.1053
+    },
+    "clim_month|hgb_direct": {
+      "1": 0.1686,
+      "2": 0.0399,
+      "3": -0.0002,
+      "4": -0.0175,
+      "5": -0.0193,
+      "6": -0.0237,
+      "7": -0.0294
+    },
+    "clim_month|persistence": {
+      "1": 0.0895,
+      "2": -0.1423,
+      "3": -0.2404,
+      "4": -0.3014,
+      "5": -0.3171,
+      "6": -0.2995,
+      "7": -0.3111
+    },
+    "clim_month|ridge_direct": {
+      "1": 0.1837,
+      "2": 0.0433,
+      "3": 0.0188,
+      "4": 0.0065,
+      "5": 0.0026,
+      "6": 0.0025,
+      "7": -0.0012
+    },
+    "clim_month|sarima": {
+      "1": 0.1833,
+      "2": 0.0564,
+      "3": 0.0381,
+      "4": 0.0171,
+      "5": -0.0064,
+      "6": 0.0073,
+      "7": -0.0095
+    },
+    "clim_month|seasonal_naive": {
+      "1": -0.3256,
+      "2": -0.3229,
+      "3": -0.3218,
+      "4": -0.3223,
+      "5": -0.3177,
+      "6": -0.3063,
+      "7": -0.3111
+    },
+    "clim_month|stl_ridge_direct": {
+      "1": -0.0594,
+      "2": -0.1409,
+      "3": -0.1322,
+      "4": -0.124,
+      "5": -0.1192,
+      "6": -0.119,
+      "7": -0.1196
+    }
+  },
+  "h_ge_4_summary": {
+    "clim_mean|hgb_direct": {
+      "median_skill": 0.0012,
+      "share_positive": 0.5294,
+      "n_better": 10.0,
+      "n_worse": 4.0,
+      "cells": 68.0
+    },
+    "clim_mean|persistence": {
+      "median_skill": -0.278,
+      "share_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0,
+      "cells": 68.0
+    },
+    "clim_mean|ridge_direct": {
+      "median_skill": 0.0189,
+      "share_positive": 0.8971,
+      "n_better": 34.0,
+      "n_worse": 0.0,
+      "cells": 68.0
+    },
+    "clim_mean|sarima": {
+      "median_skill": 0.012,
+      "share_positive": 0.6912,
+      "n_better": 5.0,
+      "n_worse": 0.0,
+      "cells": 68.0
+    },
+    "clim_mean|seasonal_naive": {
+      "median_skill": -0.2886,
+      "share_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0,
+      "cells": 68.0
+    },
+    "clim_mean|stl_ridge_direct": {
+      "median_skill": -0.0937,
+      "share_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0,
+      "cells": 68.0
+    },
+    "clim_month|hgb_direct": {
+      "median_skill": -0.0191,
+      "share_positive": 0.2059,
+      "n_better": 1.0,
+      "n_worse": 23.0,
+      "cells": 68.0
+    },
+    "clim_month|persistence": {
+      "median_skill": -0.3093,
+      "share_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0,
+      "cells": 68.0
+    },
+    "clim_month|ridge_direct": {
+      "median_skill": 0.0033,
+      "share_positive": 0.5882,
+      "n_better": 10.0,
+      "n_worse": 3.0,
+      "cells": 68.0
+    },
+    "clim_month|sarima": {
+      "median_skill": 0.0027,
+      "share_positive": 0.5441,
+      "n_better": 1.0,
+      "n_worse": 1.0,
+      "cells": 68.0
+    },
+    "clim_month|seasonal_naive": {
+      "median_skill": -0.3152,
+      "share_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 68.0,
+      "cells": 68.0
+    },
+    "clim_month|stl_ridge_direct": {
+      "median_skill": -0.1194,
+      "share_positive": 0.0,
+      "n_better": 0.0,
+      "n_worse": 66.0,
+      "cells": 68.0
+    }
+  },
+  "dm_direction_counts": {
+    "clim_mean|hgb_direct": {
+      "model_better": 47,
+      "model_worse": 5,
+      "not_significant": 67
+    },
+    "clim_mean|persistence": {
+      "model_better": 10,
+      "model_worse": 94,
+      "not_significant": 15
+    },
+    "clim_mean|ridge_direct": {
+      "model_better": 77,
+      "model_worse": 0,
+      "not_significant": 42
+    },
+    "clim_mean|sarima": {
+      "model_better": 23,
+      "model_worse": 0,
+      "not_significant": 96
+    },
+    "clim_mean|seasonal_naive": {
+      "model_better": 0,
+      "model_worse": 119,
+      "not_significant": 0
+    },
+    "clim_mean|stl_ridge_direct": {
+      "model_better": 0,
+      "model_worse": 108,
+      "not_significant": 11
+    },
+    "clim_month|hgb_direct": {
+      "model_better": 26,
+      "model_worse": 24,
+      "not_significant": 69
+    },
+    "clim_month|persistence": {
+      "model_better": 7,
+      "model_worse": 99,
+      "not_significant": 13
+    },
+    "clim_month|ridge_direct": {
+      "model_better": 44,
+      "model_worse": 3,
+      "not_significant": 72
+    },
+    "clim_month|sarima": {
+      "model_better": 13,
+      "model_worse": 1,
+      "not_significant": 105
+    },
+    "clim_month|seasonal_naive": {
+      "model_better": 0,
+      "model_worse": 119,
+      "not_significant": 0
+    },
+    "clim_month|stl_ridge_direct": {
+      "model_better": 0,
+      "model_worse": 107,
+      "not_significant": 12
+    }
+  },
+  "checkpoint_median_skill_h_ge_4": {
+    "clim_mean": {
+      "hgb_direct": 0.0012,
+      "ridge_direct": 0.0189
+    },
+    "clim_month": {
+      "hgb_direct": -0.0191,
+      "ridge_direct": 0.0033
+    }
+  },
+  "checkpoint_triggered_both_hgb_and_ridge_le_0": {
+    "clim_mean": false,
+    "clim_month": false
+  },
+  "variant_rowlevel_vs_raw_abs_diff_skill": {
+    "median": 0.003596560432845286,
+    "max": 0.1069941044670516
+  }
+}

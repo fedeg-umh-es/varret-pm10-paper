@@ -1,9 +1,3 @@
-Software availability
+Code Availability Statement
 
-Repository: https://github.com/fedeg-umh-es/varret-pm10-paper
-Language: Python. Forecast generation uses NumPy, pandas, scikit-learn and statsmodels. The Phase 1 post-evaluation also uses SciPy and Matplotlib.
-Paper A evidence: evidence/paper_a/ and its provenance manifest.
-Revision scripts: scripts/16_climatology_baseline.py through scripts/21_build_p4_graphical_abstract.py. The main regenerated view is produced by scripts/20_build_p4_phase1.py and checked by scripts/audit_consistency.py.
-Revision outputs: outputs/p4_phase1/ (tables, figures and SHA-256 manifest).
-
-The revised scripts and derived outputs are in the author-review branch locally. A public revision identifier for these files can be added when the authors approve dissemination. The historical evaluation and the published prediction asset have their own version identifiers.
+The Python scripts for rolling-origin evaluation, model fitting, metric computation, statistical testing, and manuscript figure and table rendering are version-controlled at https://github.com/fedeg-umh-es/varret-pm10-paper (Supplementary Table S3 lists the file that implements each modelling and verification choice). Scripts 16-26 rebuild every number, table, and figure of the manuscript from the row-level release (tag paper-a-row-level-evidence-v1) and the public MITECO raw series: scripts/17_climatology_baseline.py (climatological references), 18 (alpha-rho identity), 19 (SARIMA common dates), 20 (corrected STL+Ridge predictions), 21 (stationary bootstrap of alpha), 22 (exceedance), 23 (consolidated 595-cell table), 24 and 26 (figures, Table 2, graphical abstract). Every generated output is registered with its SHA-256 checksum in evidence/paper_a/manifests/provenance_manifest.csv; scripts/25_register_v2_manifest.py --check verifies that the manifest matches the files. Random seeds are fixed (42). The unit tests in tests/ cover the climatology, bootstrap, and STL+Ridge components.

@@ -1,18 +1,38 @@
-# Draft cover letter · Environmental Modelling & Software
+# Cover Letter for Submission to Environmental Modelling & Software
+
+**Date:** [PENDIENTE: fecha de envío]  
+**To:** The Editor-in-Chief and Editorial Board, *Environmental Modelling & Software*  
+**Subject:** Submission of Research Paper: "Variance Retention: A Forecast-Verification Diagnostic for Skilful-but-Smoothed Point Forecasts of Daily PM10"
 
 Dear Editors,
 
-We would like you to consider our manuscript, **“When persistence-relative skill approaches climatology: Variance retention in daily PM10 forecasts,”** for publication in *Environmental Modelling & Software*.
+We submit our manuscript entitled **"Variance Retention: A Forecast-Verification Diagnostic for Skilful-but-Smoothed Point Forecasts of Daily PM10"** for consideration as a Research Paper in *Environmental Modelling & Software*.
 
-Air-quality forecasts are often evaluated by their improvement over persistence. At longer lead times a trailing mean can also improve on persistence, so that comparison leaves open whether the forecast offers further predictive information. We examine this question using daily PM10 forecasts at 17 Spanish monitoring stations and lead times of one to seven days. At four to seven days, median skill for histogram gradient boosting, Ridge regression and SARIMA is close to zero against a trailing 365-day mean on paired cases, despite positive median skill against persistence.
+### Context & Novelty
+Deterministic air-quality forecasts are routinely verified with persistence-relative RMSE skill. We show that this score can certify forecasts that have converged to climatology: at longer lead times persistence becomes worse than the climatological mean, so a forecast that predicts values close to the mean obtains positive, statistically significant skill without carrying information beyond climatology.
 
-We read the forecast variance ratio together with correlation and a linear calibration slope. The analysis shows how low variance can accompany well-calibrated conditional-mean behaviour, and why retaining more variance does not necessarily give stronger association. The reproducible workflow includes a sensitivity analysis on dates shared with SARIMA and pairs episode recall with alarm frequency. We hope it will help readers who design or audit verification workflows for environmental prediction systems.
+We formalise **variance retention**, alpha(h) = Var(y_hat)/Var(y), as a complementary verification diagnostic and relate it exactly to the Murphy decomposition of the mean squared error through the identity alpha = (rho + delta)^2, which gives the squared-error-optimal reference alpha = rho^2. In a rolling-origin evaluation of daily PM10 at 17 heterogeneous MITECO stations, five model families and horizons of 1-7 days, we find that:
+1. Direct HGB and Ridge forecasters beat persistence in all 119 station-horizon cells (significantly in 111 and 117 cells) while retaining less than half of the observed variance in 118 cells each; from h = 4 their median skill against an expanding climatological mean is 0.001 and 0.019.
+2. A SARIMA baseline evaluated on common dates shows the same pattern (collapse in 113/119 cells), so the result follows from the loss function and the predictability of the series, not from a particular architecture.
+3. A variance-preserving alternative (a corrected STL+Ridge model) retains more variance but is worse than climatology in every cell from h = 4, and at the 50 ug/m3 daily limit value the smoothed models detect at most 2.2% of exceedances, against 7.7% for persistence.
 
-Thank you for considering the manuscript.
+### Alignment with Journal Scope
+Our contribution is specifically framed as a **post-evaluation diagnostic methodology for environmental software and forecast verification practice**. We provide a reproducible, open-source workflow and distil minimum reporting practices for deterministic air-quality model verification, directly aligning with *Environmental Modelling & Software*'s core focus on transparent, reproducible, and operationally relevant environmental software tools.
 
-Federico García Crespi
-Corresponding author
-Department of Computer Engineering, Universidad Miguel Hernández
-fedeg@umh.es
+### Declarations
+- This manuscript represents original work and has not been published previously, nor is it under consideration for publication elsewhere.
+- All authors have approved the final manuscript and agree with its submission to *Environmental Modelling & Software*. [PENDIENTE: confirmar tras la revisión del coautor, Fase 4]
+- The authors declare no competing financial or personal interests.
+- Complete code, execution scripts, and evidence packages are publicly available at: https://github.com/fedeg-umh-es/varret-pm10-paper.
 
-*Internal drafting note. Confirm the final declarations and coauthor approval before sending this letter.*
+Thank you for considering our manuscript. We look forward to receiving the reviewers' feedback.
+
+Sincerely,
+
+**Federico García Crespi** (Corresponding Author)  
+Department of Computer Engineering, Universidad Miguel Hernández, Elche, Spain  
+Email: fedeg@umh.es  
+
+**Julio Alberto Ramos Martínez**  
+Department of Statistics, Mathematics and Computer Science, Universidad Miguel Hernández, Elche, Spain  
+Email: j.ramos@umh.es  

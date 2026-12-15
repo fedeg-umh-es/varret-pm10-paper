@@ -1,9 +1,16 @@
 """STL plus Ridge direct forecaster for daily PM10.
 
 The model decomposes the train-only daily series with STL, fits direct Ridge
-models to the residual component, and adds back a seasonal-naive raw-series
-component at prediction time. It is intended as a leakage-safe diagnostic
-contrast: explicit weekly seasonality is handled before residual modelling.
+models to the deseasonalised series (trend + remainder), and adds back the
+STL seasonal component of the same weekday (t+h-7) at prediction time. It is
+intended as a leakage-safe diagnostic contrast: explicit weekly seasonality is
+handled before residual modelling.
+
+Correction (2026-12-14, Paper A task 1.4): the v1 implementation added back the
+*raw* value y(t+h-7) instead of the seasonal component. Because the modelled
+series already contains the level, the level was counted twice (mean bias ~
+station mean; see docs/review/2026-12-14_phase0_verification.md, H4).
+``seasonal_addback="raw"`` reproduces v1 for verification only.
 """
 
 from __future__ import annotations
@@ -19,7 +26,13 @@ from statsmodels.tsa.seasonal import STL
 class STLRidgeForecaster:
     """Seasonal-Trend decomposition plus Ridge direct residual forecaster."""
 
-    def __init__(self, season_length: int = 7, ridge_alpha: float = 1.0, n_lags: int = 7):
+    def __init__(
+        self,
+        season_length: int = 7,
+        ridge_alpha: float = 1.0,
+        n_lags: int = 7,
+        seasonal_addback: str = "component",
+    ):
         if season_length < 2:
             raise ValueError("season_length must be >= 2")
         if n_lags < 1:
@@ -27,9 +40,13 @@ class STLRidgeForecaster:
         self.season_length = int(season_length)
         self.ridge_alpha = float(ridge_alpha)
         self.n_lags = int(n_lags)
+        if seasonal_addback not in {"component", "raw"}:
+            raise ValueError("seasonal_addback must be 'component' or 'raw' (v1, defective)")
+        self.seasonal_addback = seasonal_addback
         self._models: dict[int, object] = {}
         self._residual: pd.Series | None = None
         self._raw: pd.Series | None = None
+        self._seasonal: pd.Series | None = None
         self._last_date: pd.Timestamp | None = None
 
     def fit(self, train_df: pd.DataFrame) -> "STLRidgeForecaster":
@@ -77,6 +94,7 @@ class STLRidgeForecaster:
             raise ValueError("No STL+Ridge horizon models were fitted.")
         self._residual = residual
         self._raw = y
+        self._seasonal = stl.seasonal
         self._last_date = y.index[-1]
         return self
 
@@ -97,5 +115,6 @@ class STLRidgeForecaster:
         seasonal_source_date = self._last_date - pd.Timedelta(days=self.season_length - h)
         if seasonal_source_date not in self._raw.index or pd.isna(self._raw.loc[seasonal_source_date]):
             raise ValueError(f"Missing seasonal source observation for {seasonal_source_date.date()}.")
-        seasonal_pred = float(self._raw.loc[seasonal_source_date])
+        source = self._raw if self.seasonal_addback == "raw" else self._seasonal
+        seasonal_pred = float(source.loc[seasonal_source_date])
         return residual_pred + seasonal_pred

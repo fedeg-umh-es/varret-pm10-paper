@@ -1,5 +1,12 @@
 % Supplementary Material for:
-% A Variance-Retention Diagnostic for Persistence-Relative Skill in Daily PM$_{10}$ Forecasting
+% Variance Retention: A Forecast-Verification Diagnostic for Skilful-but-Smoothed Point Forecasts of Daily PM$_{10}$
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
 
 \subsection*{S1. PRISMA reporting audit (supporting motivation)}
 \input{prisma_reporting_audit_summary.tex}
@@ -48,34 +55,31 @@ ES2017A & Alcanar Llar de Jubilats & Rural Near-city/Industrial & 7 & 93.6 \\
 \end{tabular}
 \end{table}
 
-\subsection*{S3. Forecast and verification specifications}
-\newcommand{\PaperASource}[2]{\href{https://github.com/fedeg-umh-es/varret-pm10-paper/blob/#1}{#2}}
-The source links point to the revisions used for verification. The principal models and parameters are listed here so the role of each observation in model fitting and evaluation is explicit.
+\clearpage
 
-\begin{table}[htbp]
+\subsection*{S3. Implementation anchors}
+\begin{table}[ht]
 \centering
 \small
-\caption{Code sources for the retained forecasting and post-evaluation procedures.}
-\label{tab:code-sources}
-\begin{tabular}{@{}p{0.29\linewidth}p{0.35\linewidth}p{0.28\linewidth}@{}}
-\toprule
-Procedure & Settings and support & Source \\
-\midrule
-Direct origin schedule, lags and fitting
-& 2020--2024, origin step one observed date, calendar lags 0--6, at least 365 complete training examples, target date through origin
-& \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L47-L49}{Lags and history}, \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L145-L163}{eligibility}, \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L275-L286}{origin schedule} \\
-Direct model parameters and seasonal references
-& Ridge penalty 1 with standardisation, HGB 100 iterations, learning rate 0.05, 15 leaves and seed 42, weekly repeat and persistence
-& \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L95-L114}{Fitting and seasonal naive}, \PaperASource{4a49b08/src/models/seasonal_persistence.py\#L14-L25}{weekly repeat}, \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L161-L175}{persistence} \\
-SARIMA
-& $(1,0,1)(1,0,1)_7$, every 14th observed origin, at least 365 observed days, no deterministic trend, stationarity or invertibility constraints
-& \PaperASource{4a49b08/scripts/02_generate_sarima_predictions.py\#L57-L95}{Target and order}, \PaperASource{4a49b08/scripts/02_generate_sarima_predictions.py\#L168-L179}{origin step}, \PaperASource{4a49b08/src/models/sarima_model.py\#L27-L59}{estimation wrapper} \\
-Climatology
-& History reconstructed from persistence, origins from 2021, trailing 365 days and minimum 180 observations, current origin included
-& \PaperASource{2ae2955/scripts/16_climatology_baseline.py\#L44-L47}{Eligibility}, \PaperASource{2ae2955/scripts/16_climatology_baseline.py\#L74-L103}{history and rolling mean} \\
-Verification
-& Squared-loss differential, autocovariance lag through $h-1$, bilateral HLN, station-wise BH, strict exceedances
-& \PaperASource{4a49b08/scripts/05_dm_significance.py\#L17-L45}{DM and HLN}, \PaperASource{4a49b08/scripts/05_dm_significance.py\#L48-L59}{BH}, \PaperASource{4a49b08/scripts/03_exceedance_analysis.py\#L13-L28}{exceedance metrics} \\
-\bottomrule
+\caption{Location of each modelling and verification choice in the code repository (\url{https://github.com/fedeg-umh-es/varret-pm10-paper}).}
+\label{tab:anchors-supp}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{9.0cm}@{}}
+\hline
+Element & Implementation \\
+\hline
+Rolling origin, lags 0--6, minimum 365 training rows, HGB and Ridge settings, persistence & \texttt{scripts/01\_generate\_e1\_rr\_lags\_only\_predictions.py} \\
+Seasonal naive & \texttt{src/models/seasonal\_persistence.py} \\
+SARIMA$(1,0,1)(1,0,1)_7$, every 14th origin & \texttt{scripts/02\_generate\_sarima\_predictions.py} \\
+STL+Ridge (corrected) and its regeneration & \texttt{src/models/stl\_ridge.py}; \texttt{scripts/20\_rerun\_stl\_ridge.py} \\
+Expanding and monthly climatology & \texttt{src/evaluation/climatology.py}; \texttt{scripts/17\_climatology\_baseline.py} \\
+Diebold--Mariano (HLN) and Benjamini--Hochberg & \texttt{scripts/05\_dm\_significance.py} \\
+Stationary bootstrap of $\alpha$ & \texttt{src/diagnostics/bootstrap.py}; \texttt{scripts/21\_block\_bootstrap\_alpha.py} \\
+Exceedance thresholds and metrics & \texttt{scripts/22\_exceedance\_v2.py} \\
+$\alpha$--$\rho$ identity and Murphy components & \texttt{scripts/18\_alpha\_rho\_relationship.py}; \texttt{scripts/23\_build\_v2\_aggregates.py} \\
+SARIMA common-date sample & \texttt{scripts/19\_sarima\_common\_dates.py}; \texttt{scripts/23\_build\_v2\_aggregates.py} \\
+Figures, Table 2, graphical abstract & \texttt{scripts/24\_figures\_v2.py}; \texttt{scripts/26\_manuscript\_assets\_v2.py} \\
+Raw series download and checksums & \texttt{scripts/fetch\_miteco\_daily\_pm10.py} \\
+\hline
 \end{tabular}
 \end{table}
+
