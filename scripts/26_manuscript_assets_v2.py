@@ -102,6 +102,13 @@ def graphical_abstract(master: pd.DataFrame) -> None:
     spec.loader.exec_module(figs)
     figs._style()
     figs.OUT = PKG  # write into the package folder
+
+    def _save_ga(fig, name):  # EMS guide: >= 1328 px wide, readable at 13 cm
+        fig.savefig(PKG / f"{name}.pdf", metadata={"CreationDate": None})
+        fig.savefig(PKG / f"{name}.png", dpi=400)
+        plt.close(fig)
+
+    figs._save = _save_ga
     figs.skill_alpha_space(master)
     for ext in ("pdf", "png"):
         (PKG / f"fig_v2_skill_alpha_space.{ext}").replace(PKG / f"graphical_abstract.{ext}")
