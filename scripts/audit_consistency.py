@@ -3,6 +3,9 @@
 
 from __future__ import annotations
 
+import argparse
+import hashlib
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -94,12 +97,12 @@ def manuscript_tex_files() -> list[Path]:
     return sorted(files)
 
 
-def load_variance_table() -> pd.DataFrame:
-    df = pd.read_csv(TABLE_PATH)
+def load_variance_table(table_path: Path = TABLE_PATH) -> pd.DataFrame:
+    df = pd.read_csv(table_path)
     required = {"model", "horizon", "alpha", "station_id", "station_name"}
     missing = required - set(df.columns)
     if missing:
-        raise ValueError(f"{rel(TABLE_PATH)} is missing required columns: {sorted(missing)}")
+        raise ValueError(f"{table_path} is missing required columns: {sorted(missing)}")
 
     if "collapse_flag" in df.columns:
         # CSV booleans can arrive as bools or strings depending on writer/version.
@@ -213,7 +216,7 @@ def write_report() -> None:
     tex_files = manuscript_tex_files()
     output_tables = sorted((ROOT / "outputs" / "tables").glob("*")) if (ROOT / "outputs" / "tables").exists() else []
     main_tex = find_main_tex(tex_files)
-    df = load_variance_table()
+    df = load_variance_table(TABLE_PATH)
     by_model, rollups = summarise_counts(df)
     all_station = station_rates(df, ml_only=False)
     ml_station = station_rates(df, ml_only=True)
@@ -307,14 +310,86 @@ def write_report() -> None:
     REPORT_PATH.write_text("\n".join(report), encoding="utf-8")
 
 
-if __name__ == "__main__":
-    import argparse
+def write_phase1_report(phase1: Path, manuscript: Path, report_path: Path) -> None:
+    models = {"ridge_direct", "hgb_direct", "sarima", "seasonal_naive"}
+    table_path = phase1 / "tables/variance_retention_all_stations.csv"
+    variance = load_variance_table(table_path)
+    if set(variance.model) != models or {"alpha_ci_low", "alpha_ci_high"} & set(variance):
+        raise ValueError("Phase 1 table violates the model or interval decisions")
+    key = ["dataset", "model", "horizon"]
+    if len(variance) != 476 or variance.duplicated(key).any() or not variance["_collapse"].equals(variance["_collapse_alpha"]):
+        raise ValueError("Phase 1 variance table size or collapse flags differ")
+    if variance.dataset.nunique() != 17 or set(variance.horizon) != set(range(1, 8)) or not (
+        variance.groupby(["dataset", "horizon"]).model.nunique().eq(4).all()
+    ):
+        raise ValueError("Incomplete or duplicate model cells in the Phase 1 table")
+    common = pd.read_csv(phase1 / "tables/sarima_common_support.csv")
+    if len(common) != len(variance) or common.duplicated(key).any() or (
+        set(map(tuple, common[key].to_numpy())) != set(map(tuple, variance[key].to_numpy()))
+    ):
+        raise ValueError("Native and common-support cell grids differ")
+    if not common.groupby(["dataset", "horizon"]).n_common.nunique().eq(1).all():
+        raise ValueError("Common-support denominators differ")
+    expected = json.loads((phase1 / "provenance_manifest.json").read_text())
+    for directory, records in (
+        (phase1, expected["asset_sha256_relative_to_out_dir"]),
+        (ROOT, expected["source_sha256_relative_to_repo"]),
+    ):
+        for relative, digest in records.items():
+            if hashlib.sha256((directory / relative).read_bytes()).hexdigest() != digest:
+                raise ValueError(f"Provenance hash mismatch for {relative}")
 
-    _ap = argparse.ArgumentParser(description="Audit manuscript/output consistency.")
-    _ap.add_argument("--table", type=Path, default=TABLE_PATH, help="variance/master table (default: v1 outputs/tables path)")
-    _ap.add_argument("--report", type=Path, default=REPORT_PATH)
-    _args = _ap.parse_args()
-    TABLE_PATH = _args.table.resolve()
-    REPORT_PATH = _args.report.resolve()
-    write_report()
-    print(f"Wrote {REPORT_PATH}")
+    text = manuscript.read_text(encoding="utf-8")
+    manuscript_hits = [
+        {"line": number, "current text": line.strip()}
+        for number, line in enumerate(text.splitlines(), start=1)
+        if re.search(r"STL\+Ridge|five.model|irreducible", line, re.IGNORECASE)
+    ]
+    by_model, _ = summarise_counts(variance)
+    for field in ("collapsed", "total"):
+        by_model[field] = by_model[field].astype(int)
+    by_model["percentage"] = by_model["percentage"].map(fmt_pct)
+    report = [
+        "# Paper A · Consistency audit for Phase 1",
+        "",
+        f"Manuscript inspected for Phase 2 · `{manuscript.relative_to(ROOT)}`",
+        "",
+        f"PASS · {len(variance)} variance rows, with exact agreement of the collapse flag.",
+        f"PASS · {len(common)} common-support rows with an identical denominator across models in each cell.",
+        f"PASS · {len(expected['asset_sha256_relative_to_out_dir'])} asset hashes and "
+        f"{len(expected['source_sha256_relative_to_repo'])} source hashes.",
+        "",
+        md_table(by_model, ["model", "collapsed", "total", "percentage"]),
+        "",
+        "## Manuscript text to revise after Phase 1 approval",
+        "",
+    ]
+    for hit in manuscript_hits:
+        report.append(f"- Line {hit['line']} · {hit['current text']}")
+    if not manuscript_hits:
+        report.append("No references to the historical comparison or Murphy terminology matched the configured patterns.")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text("\n".join(report) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    global TABLE_PATH, REPORT_PATH
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase1", type=Path, help="Audit the separate regenerated Phase 1 assets")
+    parser.add_argument("--manuscript", type=Path, default=ROOT / "paper_a_ems.tex")
+    parser.add_argument("--table", type=Path, default=TABLE_PATH, help="variance/master table (default: v1 outputs/tables path)")
+    parser.add_argument("--report", type=Path, default=REPORT_PATH)
+    args = parser.parse_args()
+    TABLE_PATH = args.table.resolve()
+    REPORT_PATH = args.report.resolve()
+    if args.phase1 is None:
+        write_report()
+        print(f"Wrote {REPORT_PATH}")
+    else:
+        phase1_report = args.phase1 / "consistency_report.md"
+        write_phase1_report(args.phase1, args.manuscript.resolve(), phase1_report)
+        print(f"Wrote {phase1_report}")
+
+
+if __name__ == "__main__":
+    main()

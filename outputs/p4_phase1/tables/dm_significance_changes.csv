@@ -1,0 +1,3 @@
+dataset,station,model,horizon,n_pairs,dm_stat,dm_pval_raw,dm_pval_bh,dm_significant,dm_pval_bh_revised,dm_significant_revised
+e1_rr_08019043_10_M,08019043_10_M,seasonal_naive,2,1148,-2.107959182440997,0.0352510176752571,0.0460974846522593,True,0.05009355143326009,False
+e1_rr_daily,daily,sarima,4,88,2.1380096194776175,0.0353202324007178,0.0480355160649762,True,0.0529803486010767,False
