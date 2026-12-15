@@ -13,3 +13,12 @@ Confirmadas por el autor el 2026-12-14, en la sesión de trabajo, sobre las reco
 Punto de control vigente (del plan): si en 1.1 HGB y Ridge quedan con skill mediana ≤ 0 frente a la climatología en h ≥ 4, se para y se revisa D1 con el autor.
 
 Restricción vigente: el manuscrito no se modifica hasta que el autor apruebe los resultados de la Fase 1.
+
+## Aprobación de la Fase 1 (registro)
+
+- 2026-12-15: Fede aprueba los resultados de la Fase 1
+  (`docs/review/2026-12-14_phase1_results.md`, commit 4194144) como base para
+  la reescritura del manuscrito (Fase 2). Respuesta literal: «Si».
+- Fuente canónica del manuscrito para la Fase 2:
+  `submission_package/ems/paper_a_ems.tex` (commit 05ac70b la declara
+  canónica); la copia de la raíz se sincroniza después de cada cambio.
