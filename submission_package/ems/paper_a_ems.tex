@@ -56,7 +56,7 @@
 \begin{abstract}
 The choice of reference forecast changes how gains in root-mean-square error (RMSE) are interpreted. We evaluate daily PM$_{10}$ point forecasts at 17 Spanish monitoring stations using rolling origins and lead times of one to seven days. The audit compares four forecasters against persistence and a trailing 365-day mean, and examines variance retention, error components and exceedance alarms.
 
-HGB and Ridge achieve positive RMSE skill against persistence in all 119 station--horizon cells per model, with forecast variance below half the observed variance in 118 cells each. At four to seven days, the trailing mean reaches a median skill of 0.221 against persistence on the direct-model supports. Median skill against the trailing mean is $-0.006$ for HGB, $0.019$ for Ridge and $0.011$ for SARIMA on its sparser support. At P90, mean recall and alarm frequency are 7.43\% and 2.13\% for HGB, 5.57\% and 1.38\% for Ridge, and 23.82\% and 9.33\% for persistence. In the excluded STL+Ridge implementation, an incorrect reconstruction produced 98.38\% mean P75 recall alongside a 95.07\% mean alarm frequency.
+Histogram gradient boosting (HGB) and Ridge regression achieve positive RMSE skill against persistence in all 119 station--horizon cells per model, with forecast variance below half the observed variance in 118 cells each. At four to seven days, the trailing mean reaches a median skill of 0.221 against persistence on the direct-model supports. Median skill against the trailing mean is $-0.006$ for HGB, $0.019$ for Ridge and $0.011$ for seasonal ARIMA (SARIMA) on its sparser support. At the 90th percentile, mean recall and alarm frequency are 7.43\% and 2.13\% for HGB, 5.57\% and 1.38\% for Ridge, and 23.82\% and 9.33\% for persistence. In an excluded seasonal-trend decomposition (STL) plus Ridge implementation, an incorrect reconstruction produced 98.38\% mean recall at the 75th percentile alongside a 95.07\% mean alarm frequency.
 
 A separate retrospective comparison at Elche Centro shows lower RMSE and fewer detected exceedances on sampled days under a hypothetical one-day reporting delay. Together, the comparisons show how reference choice affects the interpretation of RMSE gains and why forecast dispersion and alarm frequency matter when assessing exceedances. The event results describe the evaluated thresholds and alarm frequencies.
 \end{abstract}
@@ -85,7 +85,7 @@ These reviews describe comparisons between modelling architectures, feature sets
 
 Five evaluation reporting dimensions are central to operational interpretability in particulate matter forecasting: temporal validation, leakage-safe preprocessing, persistence or naive baselines, horizon-wise reporting, and operational-usefulness framing. Temporal validation establishes deployment-like chronological credibility; leakage-safe preprocessing protects against information bleed across train--test boundaries; persistence baselines provide a minimum operational comparator; horizon-wise reporting supports multi-step interpretability; and operational framing links performance summaries to decision relevance \cite{tashman2000,kaufman2012,jolliffe2012}.
 
-Two recent PM$_{2.5}$ studies illustrate why these choices matter. Zhang et al.~\cite{zhang2025pm25visibility} use a Taylor diagram to compare normalized standard deviation and temporal correlation for hourly PM$_{2.5}$ forecasts at a 24-hour lead, with RMAPS-Chem as their model reference. Chianese and Riccio~\cite{chianese2026airquality} compare daily forecasts with persistence at one Naples station using rolling origins and show that low pooled errors can coexist with substantial underprediction in the observed upper tail. Error on days with high observed concentrations, however, answers a different question from how often a forecast crosses an alarm threshold. Our PM$_{10}$ case study jointly examines persistence-relative RMSE, temporal variance and issued alarms by station and lead time, and uses an audited reconstruction error to distinguish an implementation defect from the variance shrinkage expected of conditional-mean forecasts.
+Two recent PM$_{2.5}$ studies illustrate why these choices matter. Zhang et al.~\cite{zhang2025pm25visibility} use a Taylor diagram to compare normalised standard deviation and temporal correlation for hourly PM$_{2.5}$ forecasts at a 24-hour lead, with RMAPS-Chem as their model reference. Chianese and Riccio~\cite{chianese2026airquality} compare daily forecasts with persistence at one Naples station using rolling origins and show that low pooled errors can coexist with substantial underprediction in the observed upper tail. Error on days with high observed concentrations, however, answers a different question from how often a forecast crosses an alarm threshold. Our PM$_{10}$ case study jointly examines persistence-relative RMSE, temporal variance and issued alarms by station and lead time, and uses an audited reconstruction error to distinguish an implementation defect from the variance shrinkage expected of conditional-mean forecasts.
 
 \section{Post-Evaluation Diagnostic Framework}
 
@@ -167,7 +167,7 @@ For a station, model and horizon, let $Y$ denote the observation and $F$ the cor
 \begin{equation}
 \alpha(h)=\frac{\operatorname{Var}(F)}{\operatorname{Var}(Y)}.
 \end{equation}
-The empirical variances are computed with denominator $n$ (\texttt{ddof=0}) on finite matched forecast--observation pairs in each cell. The ratio is interpreted for positive observed variance. It is not a standard-deviation ratio: $\sqrt{\alpha}$ is the corresponding ratio of standard deviations. That standard-deviation ratio is one component of the Kling--Gupta efficiency \cite{gupta2009} and the normalized standard deviation of a Taylor diagram \cite{taylor2001}.
+The empirical variances are computed with denominator $n$ (\texttt{ddof=0}) on finite matched forecast--observation pairs in each cell. The ratio is interpreted for positive observed variance. It is not a standard-deviation ratio: $\sqrt{\alpha}$ is the corresponding ratio of standard deviations. That standard-deviation ratio is one component of the Kling--Gupta efficiency \cite{gupta2009} and the normalised standard deviation of a Taylor diagram \cite{taylor2001}.
 
 Under squared-error loss the conditional mean $F=\mathbb{E}[Y\mid\mathcal{I}]$ is the population-optimal point forecast for information set $\mathcal{I}$. For finite second moments, the law of total variance gives
 \begin{equation}
@@ -310,7 +310,7 @@ The station set is heterogeneous, including urban traffic, urban/background, sub
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{\PaperAAssetPath station_map_ml_only_collapse_rate.pdf}
-  \caption{Geographic distribution of the 17 MITECO stations. Marker colour denotes station type. Marker size denotes the share of ML cells with the low-variance flag ($\alpha<0.5$), computed over 14 model--horizon cells per station (two direct ML models and seven horizons). Fifteen stations show 14/14 flagged ML cells; Huesca and Barcelona Vall d'Hebron show 13/14 due to one unflagged $h=1$ cell each.}
+  \caption{Geographic distribution of the 17 MITECO stations. Marker colour denotes station type. Marker size denotes the share of ML cells with the low-variance flag ($\alpha<0.5$), computed over 14 model--horizon cells per station (two direct ML models and seven horizons). Fifteen stations show 14/14 flagged ML cells; Huesca and Barcelona Vall d'Hebron show 13/14 due to one unflagged $h=1$ cell each. Map lines delineate study areas and do not necessarily depict accepted national boundaries.}
   \label{fig:station_map_ml_only}
 \end{figure}
 
@@ -369,7 +369,7 @@ In this rolling-origin study of daily PM$_{10}$, HGB and Ridge have lower RMSE t
 At P90, HGB and Ridge issue alarms less frequently and detect a smaller share of observed events than persistence on their evaluated supports. The Elche Centro analysis shows the same pattern on sampled days under assumed measurement availability. These comparisons describe threshold behaviour at the observed alarm frequencies. Combining error, dispersion and event diagnostics also helps identify when implementation inspection is needed, as in the documented STL+Ridge reconstruction error.
 
 \section*{CRediT author statement}
-\textbf{Federico Garc\'ia Crespi:} Conceptualisation, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualisation, Writing -- original draft, Writing -- review \& editing. \textbf{Julio Alberto Ramos Mart\'inez:} Conceptualisation, Supervision, Writing -- review \& editing.
+\textbf{Federico Garc\'ia Crespi:} Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualization, Writing -- original draft, Writing -- review \& editing. \textbf{Julio Alberto Ramos Mart\'inez:} Conceptualization, Supervision, Writing -- review \& editing.
 
 \noindent\textbf{Marina Alfosea Sim\'on:} Investigation, Resources.
 
@@ -384,7 +384,7 @@ The \href{https://github.com/fedeg-umh-es/varret-pm10-paper/releases/tag/paper-a
 The Elche Centro filter campaign is a separate dataset from the MITECO network. The underlying Elche Centro observations are available from the corresponding author upon request.
 
 \section*{Acknowledgments}
-This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 During the preparation of this work the authors used generative AI tools to assist with language editing and formatting, and to support the post-evaluation audit of the four-comparator results and the implementation and verification of the separate Elche Centro analysis. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
