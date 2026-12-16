@@ -1,19 +1,7 @@
-% Supplementary Material for:
-% A Variance-Retention Diagnostic for Persistence-Relative Skill in Daily PM$_{10}$ Forecasting
+% Supplementary Material for the Paper A verification audit.
+% The abstract-level literature audit remains archived and is not included in this compiled version.
 
-\subsection*{S1. PRISMA reporting audit (supporting motivation)}
-\input{prisma_reporting_audit_summary.tex}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.92\linewidth]{figure1_reporting_gap_audit.pdf}
-\caption{Abstract-level reporting visibility of key evaluation practices in particulate matter forecasting studies. Percentages are computed over 486 abstract-coded studies. Low percentages indicate reporting opacity, not confirmed absence of the corresponding practice in the full text.}
-\label{fig:reporting-gap-audit-supp}
-\end{figure}
-
-\clearpage
-
-\subsection*{S2. Monitoring stations}
+\subsection*{S1. Monitoring stations}
 \begin{table}[ht]
 \centering
 \small
@@ -48,34 +36,61 @@ ES2017A & Alcanar Llar de Jubilats & Rural Near-city/Industrial & 7 & 93.6 \\
 \end{tabular}
 \end{table}
 
-\subsection*{S3. Forecast and verification specifications}
-\newcommand{\PaperASource}[2]{\href{https://github.com/fedeg-umh-es/varret-pm10-paper/blob/#1}{#2}}
-The source links point to the revisions used for verification. The principal models and parameters are listed here so the role of each observation in model fitting and evaluation is explicit.
+\subsection*{S2. Sensitivity to the variance-ratio threshold}
+\phantomsection
+\label{sec:supp-alpha}
+
+At thresholds 0.4, 0.5 and 0.6, the percentages of cells with $\alpha$ below threshold are 92.4\%, 99.2\% and 100\% for HGB, 89.9\%, 99.2\% and 100\% for Ridge, and 89.9\%, 92.4\% and 96.6\% for SARIMA. Seasonal naive has no flagged cells at these three thresholds. Figure~\ref{fig:threshold_sensitivity} shows the full diagnostic range.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{\PaperAAssetPath figure_threshold_sensitivity.pdf}
+  \caption{Proportion of cells with variance ratio below each threshold, over 119 cells per comparator. Thresholds range from 0.2 to 0.8.}
+  \label{fig:threshold_sensitivity}
+\end{figure}
+
+\subsection*{S3. Elche Centro diagnostic results}
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Separate retrospective comparison for Elche Centro under a hypothetical one-day reporting delay. Each horizon uses the same 801 measured target dates and 62 observed exceedances at the fixed pre-2020 P90 threshold. The last three columns give counts in the form hits/alarms: observed exceedances detected and all alarms issued, respectively. These figures are not pooled with the MITECO network results.}
+\label{tab:supp-elche}
+\begin{tabular}{rrrrrccc}
+\toprule
+Lead & \multicolumn{2}{c}{RMSE skill} & \multicolumn{2}{c}{$\alpha$} & \multicolumn{3}{c}{Hits / alarms} \\
+(days) & Ridge & HGB & Ridge & HGB & Persistence & Ridge & HGB \\
+\midrule
+1 & 0.269 & 0.257 & 0.028 & 0.093 & 16/62 & 0/8 & 6/43 \\
+2 & 0.155 & 0.135 & 0.025 & 0.086 & 13/61 & 0/4 & 3/31 \\
+3 & 0.276 & 0.262 & 0.024 & 0.088 & 12/62 & 0/6 & 4/41 \\
+4 & 0.239 & 0.221 & 0.026 & 0.080 & 13/64 & 1/10 & 2/46 \\
+5 & 0.133 & 0.126 & 0.036 & 0.076 & 10/58 & 2/11 & 2/25 \\
+6 & 0.148 & 0.136 & 0.046 & 0.087 & 6/66 & 1/8 & 4/29 \\
+7 & 0.274 & 0.267 & 0.038 & 0.077 & 10/65 & 1/12 & 2/32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{S4. Sensitivity on the verification dates shared with SARIMA}
+\phantomsection
+\label{sec:supp-common-support}
+
+The archived intersection uses exact station, origin, horizon and verification date keys from the historical prediction export. It contains 12{,}490 keys over 119 station--horizon cells, with 81--125 pairs per cell (median 106). The intersection also required a prediction from the historical STL+Ridge implementation. Only the four retained comparators are summarised below. Within each cell, all models are evaluated against the same observations and persistence values. The shared dates inherit SARIMA's sparse schedule. Source tables and coverage are available in the versioned \href{https://github.com/fedeg-umh-es/varret-pm10-paper/tree/paper-a-v1.1.0/outputs/p4_phase1/tables}{support sensitivity archive}.
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Code sources for the retained forecasting and post-evaluation procedures.}
-\label{tab:code-sources}
-\begin{tabular}{@{}p{0.29\linewidth}p{0.35\linewidth}p{0.28\linewidth}@{}}
+\caption{Descriptive results on identical verification dates shared with SARIMA. Each row summarises 119 station--horizon cells. Skill is relative to persistence, and $\alpha$ is the forecast-to-observed variance ratio.}
+\begin{tabular}{lrr}
 \toprule
-Procedure & Settings and support & Source \\
+Model & Median RMSE skill & Median $\alpha$ \\
 \midrule
-Direct origin schedule, lags and fitting
-& 2020--2024, origin step one observed date, calendar lags 0--6, at least 365 complete training examples, target date through origin
-& \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L47-L49}{Lags and history}, \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L145-L163}{eligibility}, \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L275-L286}{origin schedule} \\
-Direct model parameters and seasonal references
-& Ridge penalty 1 with standardisation, HGB 100 iterations, learning rate 0.05, 15 leaves and seed 42, weekly repeat and persistence
-& \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L95-L114}{Fitting and seasonal naive}, \PaperASource{4a49b08/src/models/seasonal_persistence.py\#L14-L25}{weekly repeat}, \PaperASource{4a49b08/scripts/01_generate_e1_rr_lags_only_predictions.py\#L161-L175}{persistence} \\
-SARIMA
-& $(1,0,1)(1,0,1)_7$, every 14th observed origin, at least 365 observed days, no deterministic trend, stationarity or invertibility constraints
-& \PaperASource{4a49b08/scripts/02_generate_sarima_predictions.py\#L57-L95}{Target and order}, \PaperASource{4a49b08/scripts/02_generate_sarima_predictions.py\#L168-L179}{origin step}, \PaperASource{4a49b08/src/models/sarima_model.py\#L27-L59}{estimation wrapper} \\
-Climatology
-& History reconstructed from persistence, origins from 2021, trailing 365 days and minimum 180 observations, current origin included
-& \PaperASource{2ae2955/scripts/16_climatology_baseline.py\#L44-L47}{Eligibility}, \PaperASource{2ae2955/scripts/16_climatology_baseline.py\#L74-L103}{history and rolling mean} \\
-Verification
-& Squared-loss differential, autocovariance lag through $h-1$, bilateral HLN, station-wise BH, strict exceedances
-& \PaperASource{4a49b08/scripts/05_dm_significance.py\#L17-L45}{DM and HLN}, \PaperASource{4a49b08/scripts/05_dm_significance.py\#L48-L59}{BH}, \PaperASource{4a49b08/scripts/03_exceedance_analysis.py\#L13-L28}{exceedance metrics} \\
+HGB (direct) & 0.193 & 0.181 \\
+Ridge (direct) & 0.212 & 0.090 \\
+SARIMA & 0.210 & 0.068 \\
+Seasonal naive & $-0.041$ & 1.021 \\
 \bottomrule
 \end{tabular}
 \end{table}
+

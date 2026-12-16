@@ -281,7 +281,7 @@ def plot_thresholds(sensitivity, package):
         ax.plot(data.threshold, 100 * data.collapse_rate, label=NAMES[model], color=COLORS[model],
                 marker=MARKERS[model], markersize=8 if model == "hgb_direct" else 4,
                 fillstyle="none" if model == "hgb_direct" else "full")
-    ax.set(xlabel=r"Collapse threshold for $\alpha$", ylabel="Cells below threshold (%)", ylim=(-5, 106))
+    ax.set(xlabel=r"Low-variance threshold for $\alpha$", ylabel="Cells below threshold (%)", ylim=(-5, 106))
     ax.set_xticks(sorted(sensitivity.threshold.unique()))
     ax.legend(ncol=2, loc="center right")
     export_figure(fig, package / "figure_threshold_sensitivity.pdf")

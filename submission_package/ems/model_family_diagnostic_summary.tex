@@ -1,19 +1,17 @@
-\begin{landscape}
-\begin{table}[p]
+\begin{table}[htbp]
 \centering
-\small
-\setlength{\tabcolsep}{5pt}
-\caption{Model-family diagnostic summary across 17 stations and seven horizons (119 cells per model). Collapse is defined as $\alpha<0.5$ and retained as $\alpha\geq 0.8$. Near-ideal cells require positive RMSE skill and $0.8\leq\alpha\leq1.2$. Diebold--Mariano (DM) counts use the revised within-station BH adjustment and the direction of the paired squared-loss difference versus persistence. SARIMA uses a distinct origin schedule. Median critical success index (CSI) and false alarm ratio (FAR) summarise defined cells across P75, P90 and the absolute threshold of 50\,\(\mu\)g\,m$^{-3}$. FAR is conditional on an alarm within the cell.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Model-family diagnostic summary across 17 stations and seven horizons (119 cells per model). Low marks the low-variance flag ($\alpha<0.5$) and Ret. marks retained variance ($\alpha\geq 0.8$). Near-ideal cells require positive RMSE skill and $0.8\leq\alpha\leq1.2$. Exploratory Diebold--Mariano (DM) counts use the four-comparator within-station BH adjustment and the direction of the paired squared-loss difference versus persistence. SARIMA uses a distinct origin schedule. Median critical success index (CSI) and false alarm ratio (FAR) summarise defined cells across P75, P90 and the absolute threshold of 50\,\(\mu\)g\,m$^{-3}$. DM+ and DM$-$ count cells below the nominal adjusted threshold of 0.05 in favour of the model and persistence, respectively. CSI and FAR columns report medians. FAR is conditional on an alarm within the cell.}
 \label{tab:four_model_diagnostic_summary}
-\begin{tabular}{llrrrrrrrrr}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-Model & Family & Med. Skill & Med. $\alpha$ & Collapse \% & Retained \% & Near-Ideal \% & Sig. Imp & Sig. Deg & Med. CSI & Med. FAR \\
+Model & Med. skill & Med. $\alpha$ & Low (\%) & Ret. (\%) & Near (\%) & DM+ & DM$-$ & CSI & FAR \\
 \midrule
-hgb\_direct & Direct ML & 0.205 & 0.151 & 99.2\% & 0.0\% & 0.0\% & 111 & 0 & 0.121 & 0.647 \\
-ridge\_direct & Direct ML & 0.219 & 0.087 & 99.2\% & 0.0\% & 0.0\% & 117 & 0 & 0.104 & 0.595 \\
-sarima & Statistical baseline & 0.208 & 0.095 & 92.4\% & 0.0\% & 0.0\% & 43 & 0 & 0.118 & 0.500 \\
-seasonal\_naive & Seasonal reference & -0.026 & 1.000 & 0.0\% & 98.3\% & 16.8\% & 5 & 33 & 0.111 & 0.822 \\
+HGB (direct) & 0.205 & 0.151 & 99.2\% & 0.0\% & 0.0\% & 111 & 0 & 0.121 & 0.647 \\
+Ridge (direct) & 0.219 & 0.087 & 99.2\% & 0.0\% & 0.0\% & 117 & 0 & 0.104 & 0.595 \\
+SARIMA & 0.208 & 0.095 & 92.4\% & 0.0\% & 0.0\% & 43 & 0 & 0.118 & 0.500 \\
+Seasonal naive & -0.026 & 1.000 & 0.0\% & 98.3\% & 16.8\% & 5 & 33 & 0.111 & 0.822 \\
 \bottomrule
 \end{tabular}
 \end{table}
-\end{landscape}
